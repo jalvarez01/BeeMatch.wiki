@@ -1,1 +1,1 @@
-Esta es la wiki de **BeeSync** para **Bee Consultoría y Negocios** 🐝
+Esta es la wiki de **BeeMatch** para **Bee Consultoría y Negocios** 🐝
