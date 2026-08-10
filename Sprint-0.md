@@ -30,15 +30,13 @@ La solución actuará como una herramienta de apoyo para la toma de decisiones d
 
 **2. Personas y roles del proyecto**
 
-| Nombre | Correo | Rol | Foto |
-|---------|---------|-----|------|
-| Viviana Arango Tabares | varangot1@eafit.edu.co | Frontend Developer | |
+| Nombre | Correo | Rol | 
+|---------|---------|-----|
+| Viviana Arango Tabares | varangot1@eafit.edu.co | Frontend Developer | 
 | Helen Valentina Sanabria Guevara| hvsanabrig@eafit.edu.co| UX| 
-<img width="1600" height="1200" alt="image" src="https://github.com/user-attachments/assets/c50a478c-74cc-443d-a911-5bfe3da4aa24" />
-|
-| nombre | correo | rol | |
-| nombre | correo | rol | |
-| nombre | correo | rol | |
+| nombre | correo | rol | 
+| nombre | correo | rol | 
+| nombre | correo | rol | 
 
 **3. Público objetivo y contexto**
 
