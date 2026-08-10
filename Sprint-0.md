@@ -152,11 +152,11 @@ Retorna:
 | Afinidad | Nivel de coincidencia entre los requisitos del cliente y las características de un candidato. |
 
 
-# **Sección 2: Determinación de Necesidades**
+### **Sección 2: Determinación de Necesidades**
  
-## 2.1 Requisitos funcionales
+#### 2.1 Requisitos funcionales
  
-### Técnica de elicitación utilizada
+##### Técnica de elicitación utilizada
  
 Se combinaron dos técnicas complementarias:
  
@@ -165,7 +165,7 @@ Se combinaron dos técnicas complementarias:
 - **Sesión interna de tormenta de ideas** con el equipo del proyecto para traducir los hallazgos de la entrevista en requisitos concretos.
 *Evidencia a adjuntar en la Wiki:* grabación o acta de la entrevista, fecha y participantes, capturas del repositorio de OneDrive revisado, y notas de la sesión de tormenta de ideas.
  
-### Tabla de requisitos funcionales
+##### Tabla de requisitos funcionales
  
 | ID | Requisito funcional |
 |----|----------------------|
@@ -180,7 +180,7 @@ Se combinaron dos técnicas complementarias:
 | RF09 | El sistema debe gestionar roles y permisos de usuario (reclutador, administrador). |
 | RF10 | El sistema debe mantener un historial de vacantes procesadas y búsquedas realizadas, disponible para consulta posterior. |
  
-## 2.2 Descripción del proceso de interacción
+#### 2.2 Descripción del proceso de interacción
  
 **Actor principal: Reclutador de Talento Humano**
  
@@ -204,7 +204,7 @@ flowchart TD
     F --> G[Contactar candidato]
 ```
  
-## 2.3 Análisis de la competencia
+#### 2.3 Análisis de la competencia
  
 | Aplicación | Empresa que la ofrece | Costo aproximado | Diferenciador de BeeMatch |
 |---|---|---|---|
