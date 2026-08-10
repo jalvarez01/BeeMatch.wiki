@@ -152,7 +152,7 @@ Retorna:
 | Afinidad | Nivel de coincidencia entre los requisitos del cliente y las características de un candidato. |
 
 
-### **Sección 2: Determinación de Necesidades**
+# **Sección 2: Determinación de Necesidades**
  
 ## 2.1 Requisitos funcionales
  
