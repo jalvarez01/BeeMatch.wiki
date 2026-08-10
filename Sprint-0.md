@@ -153,36 +153,65 @@ Retorna:
 
 
 ### **Sección 2: Determinación de Necesidades**
-<html>
-<body>
-<h2>2.1 Requisitos funcionales</h2>
-<h3>Técnica de elicitación utilizada</h3>
-<p>Se combinaron dos técnicas complementarias:</p>
-<ul>
-<li><strong>Entrevista semiestructurada</strong> con el equipo de Talento Humano de Bee Consultoría y Negocios, dueño actual del proceso de búsqueda de perfiles para <em>Staff Augmentation</em>.</li>
-<li><strong>Revisión documental / observación del proceso actual</strong>, analizando cómo se usa hoy el repositorio de hojas de vida en OneDrive para identificar candidatos.</li>
-<li><strong>Sesión interna de tormenta de ideas</strong> con el equipo del proyecto para traducir los hallazgos de la entrevista en requisitos concretos.</li>
-</ul>
-<p><em>Evidencia a adjuntar en la Wiki:</em> grabación o acta de la entrevista, fecha y participantes, capturas del repositorio de OneDrive revisado, y notas de la sesión de tormenta de ideas.</p>
-<h3>Tabla de requisitos funcionales</h3>
+ 
+## 2.1 Requisitos funcionales
+ 
+### Técnica de elicitación utilizada
+ 
+Se combinaron dos técnicas complementarias:
+ 
+- **Entrevista semiestructurada** con el equipo de Talento Humano de Bee Consultoría y Negocios, dueño actual del proceso de búsqueda de perfiles para *Staff Augmentation*.
+- **Revisión documental / observación del proceso actual**, analizando cómo se usa hoy el repositorio de hojas de vida en OneDrive para identificar candidatos.
+- **Sesión interna de tormenta de ideas** con el equipo del proyecto para traducir los hallazgos de la entrevista en requisitos concretos.
+*Evidencia a adjuntar en la Wiki:* grabación o acta de la entrevista, fecha y participantes, capturas del repositorio de OneDrive revisado, y notas de la sesión de tormenta de ideas.
+ 
+### Tabla de requisitos funcionales
+ 
+| ID | Requisito funcional |
+|----|----------------------|
+| RF01 | El sistema debe sincronizarse con el repositorio de hojas de vida existente en OneDrive, sin duplicar información ni migrarla a otra plataforma. |
+| RF02 | El sistema debe extraer y estructurar automáticamente (parsing) los datos relevantes de cada hoja de vida: experiencia, tecnologías, certificaciones y dominio de negocio. |
+| RF03 | El sistema debe permitir crear y editar el perfil de una vacante, indicando tecnologías requeridas y dominios del sector bancario (cores bancarios, canales digitales, medios de pago, integraciones financieras). |
+| RF04 | El sistema debe calcular un puntaje de afinidad (*match score*) entre cada hoja de vida y el perfil de la vacante. |
+| RF05 | El sistema debe generar un ranking de candidatos ordenado por puntaje de afinidad para cada vacante. |
+| RF06 | El sistema debe permitir al reclutador filtrar y refinar los resultados por tecnología, dominio, disponibilidad u otros criterios. |
+| RF07 | El sistema debe mostrar el detalle de un candidato y el desglose de por qué obtuvo su puntaje de afinidad. |
+| RF08 | El sistema debe permitir exportar o compartir la lista de candidatos preseleccionados. |
+| RF09 | El sistema debe gestionar roles y permisos de usuario (reclutador, administrador). |
+| RF10 | El sistema debe mantener un historial de vacantes procesadas y búsquedas realizadas, disponible para consulta posterior. |
+ 
+## 2.2 Descripción del proceso de interacción
+ 
+**Actor principal: Reclutador de Talento Humano**
+ 
+1. El área que necesita el perfil hace la solicitud de vacante al reclutador.
+2. El reclutador ingresa a BeeMatch y define el perfil requerido: tecnologías y dominios del sector bancario que debe cubrir el candidato.
+3. BeeMatch analiza automáticamente las hojas de vida disponibles en el repositorio de OneDrive.
+4. BeeMatch genera un ranking de candidatos ordenado por puntaje de afinidad frente al perfil solicitado.
+5. El reclutador revisa el ranking, ajusta filtros si es necesario y consulta el detalle de por qué cada candidato obtuvo su puntaje (la herramienta no reemplaza el criterio del reclutador, actúa como asistente).
+6. El reclutador exporta o marca la lista final de candidatos preseleccionados.
+7. El reclutador contacta a los candidatos seleccionados para continuar el proceso de selección.
+**Actor secundario: Administrador**
+Gestiona usuarios y permisos, y tiene visibilidad del historial de vacantes procesadas (RF09 y RF10), pero no participa en el flujo de búsqueda de candidatos descrito arriba.
+ 
+```mermaid
+flowchart TD
+    A[Solicitud de vacante] --> B[Definir perfil requerido<br/>Tecnologías y dominio bancario]
+    B --> C[BeeMatch analiza hojas de vida<br/>Repositorio en OneDrive]
+    C --> D[Generar ranking de candidatos<br/>Puntaje de afinidad por vacante]
+    D --> E[Reclutador revisa y filtra<br/>Ajusta filtros, ve detalle del match]
+    E --> F[Exportar candidatos<br/>Lista final de preseleccionados]
+    F --> G[Contactar candidato]
+```
+ 
+## 2.3 Análisis de la competencia
+ 
+| Aplicación | Empresa que la ofrece | Costo aproximado | Diferenciador de BeeMatch |
+|---|---|---|---|
+| **Manatal** | Manatal Inc. | Desde USD 15/usuario/mes (facturación anual) | Manatal ofrece matching de candidatos genérico para cualquier industria. BeeMatch está especializada en el dominio bancario (cores, canales digitales, medios de pago, integraciones financieras) y es desarrollo propio de Bee, sin costo de licenciamiento ni suscripción mensual. |
+| **iCIMS** | iCIMS Inc. | Aprox. USD 6–9 por empleado/mes | iCIMS está pensado para empresas grandes con alto volumen de contratación y requiere procesos de integración e implementación complejos. BeeMatch se conecta directamente al repositorio de OneDrive que Bee ya usa, sin migración de datos ni implementación externa. |
+| **Recruit CRM** | Recruit CRM | Desde aprox. USD 79/mes en el plan inicial (el matching completo de candidatos solo está disponible en planes Business/Enterprise) | Recruit CRM está diseñado para agencias de staffing en general, sin especialización por sector. BeeMatch está construida exclusivamente para las necesidades de *Staff Augmentation* de Bee en el sector financiero, con conocimiento del negocio incorporado.|
 
-ID | Requisito funcional
--- | --
-RF01 | El sistema debe sincronizarse con el repositorio de hojas de vida existente en OneDrive, sin duplicar información ni migrarla a otra plataforma.
-RF02 | El sistema debe extraer y estructurar automáticamente (parsing) los datos relevantes de cada hoja de vida: experiencia, tecnologías, certificaciones y dominio de negocio.
-RF03 | El sistema debe permitir crear y editar el perfil de una vacante, indicando tecnologías requeridas y dominios del sector bancario (cores bancarios, canales digitales, medios de pago, integraciones financieras).
-RF04 | El sistema debe calcular un puntaje de afinidad (match score) entre cada hoja de vida y el perfil de la vacante.
-RF05 | El sistema debe generar un ranking de candidatos ordenado por puntaje de afinidad para cada vacante.
-RF06 | El sistema debe permitir al reclutador filtrar y refinar los resultados por tecnología, dominio, disponibilidad u otros criterios.
-RF07 | El sistema debe mostrar el detalle de un candidato y el desglose de por qué obtuvo su puntaje de afinidad.
-RF08 | El sistema debe permitir exportar o compartir la lista de candidatos preseleccionados.
-RF09 | El sistema debe gestionar roles y permisos de usuario (reclutador, administrador).
-RF10 | El sistema debe mantener un historial de vacantes procesadas y búsquedas realizadas, disponible para consulta posterior.
-
-
-<p><strong>Nota:</strong> los precios son valores publicados por los proveedores a la fecha de esta consulta y pueden variar; se recomienda verificarlos directamente en los sitios oficiales antes de citarlos en la sustentación.</p></body></html><!--EndFragment-->
-</body>
-</html>
 
 ### **Sección 3: User Story Mapping y Backlog**
 _info aqui_
