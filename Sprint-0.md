@@ -220,4 +220,5 @@ _info aqui_
 _info aqui_
 
 ### **Diseño de Interfaces**
-_info aqui_
+
+[Prototipo interactivo](https://www.figma.com/proto/ylZ4Inhvv4Wub7HgE2BSqR/BeeMatch?node-id=1-3&t=fHXWw9gegjEqCVQt-1)
