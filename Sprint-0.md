@@ -227,4 +227,22 @@ _info aqui_
 
 ### **Diseño de Interfaces**
 
+#### **Login**
+<img width="800" height="580" alt="Screenshot 2026-08-10 at 1 11 37 PM" src="https://github.com/user-attachments/assets/cd5785c3-8485-47a4-9b13-3fae3f3ee7ca" />
+
+#### **Dashboard**
+<img width="800" height="580" alt="Screenshot 2026-08-10 at 1 12 23 PM" src="https://github.com/user-attachments/assets/a205b6fc-6274-40c2-aef5-e5df7a5ec36c" />
+
+#### **Nueva búsqueda**
+<img width="800" height="580" alt="Screenshot 2026-08-10 at 1 12 47 PM" src="https://github.com/user-attachments/assets/a59ca26b-9522-4767-ba1f-9da094751e67" />
+
+#### **Resultados**
+<img width="800" height="580" alt="Screenshot 2026-08-10 at 1 13 11 PM" src="https://github.com/user-attachments/assets/4d073cd7-41b3-4a31-bb52-646a13ad669f" />
+
+#### **Candidato**
+<img width="800" height="580" alt="Screenshot 2026-08-10 at 1 13 34 PM" src="https://github.com/user-attachments/assets/2afa871d-16eb-46cd-962e-1ff4df3853aa" />
+
+#### **Historial**
+<img width="800" height="580" alt="Screenshot 2026-08-10 at 1 13 55 PM" src="https://github.com/user-attachments/assets/5bfc54ef-d718-45cb-8da5-0525e4f3164f" />
+
 [Prototipo interactivo](https://www.figma.com/proto/ylZ4Inhvv4Wub7HgE2BSqR/BeeMatch?node-id=1-3&t=fHXWw9gegjEqCVQt-1)
