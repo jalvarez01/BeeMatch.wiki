@@ -153,7 +153,36 @@ Retorna:
 
 
 ### **Sección 2: Determinación de Necesidades**
-_info aqui_
+<html>
+<body>
+<h2>2.1 Requisitos funcionales</h2>
+<h3>Técnica de elicitación utilizada</h3>
+<p>Se combinaron dos técnicas complementarias:</p>
+<ul>
+<li><strong>Entrevista semiestructurada</strong> con el equipo de Talento Humano de Bee Consultoría y Negocios, dueño actual del proceso de búsqueda de perfiles para <em>Staff Augmentation</em>.</li>
+<li><strong>Revisión documental / observación del proceso actual</strong>, analizando cómo se usa hoy el repositorio de hojas de vida en OneDrive para identificar candidatos.</li>
+<li><strong>Sesión interna de tormenta de ideas</strong> con el equipo del proyecto para traducir los hallazgos de la entrevista en requisitos concretos.</li>
+</ul>
+<p><em>Evidencia a adjuntar en la Wiki:</em> grabación o acta de la entrevista, fecha y participantes, capturas del repositorio de OneDrive revisado, y notas de la sesión de tormenta de ideas.</p>
+<h3>Tabla de requisitos funcionales</h3>
+
+ID | Requisito funcional
+-- | --
+RF01 | El sistema debe sincronizarse con el repositorio de hojas de vida existente en OneDrive, sin duplicar información ni migrarla a otra plataforma.
+RF02 | El sistema debe extraer y estructurar automáticamente (parsing) los datos relevantes de cada hoja de vida: experiencia, tecnologías, certificaciones y dominio de negocio.
+RF03 | El sistema debe permitir crear y editar el perfil de una vacante, indicando tecnologías requeridas y dominios del sector bancario (cores bancarios, canales digitales, medios de pago, integraciones financieras).
+RF04 | El sistema debe calcular un puntaje de afinidad (match score) entre cada hoja de vida y el perfil de la vacante.
+RF05 | El sistema debe generar un ranking de candidatos ordenado por puntaje de afinidad para cada vacante.
+RF06 | El sistema debe permitir al reclutador filtrar y refinar los resultados por tecnología, dominio, disponibilidad u otros criterios.
+RF07 | El sistema debe mostrar el detalle de un candidato y el desglose de por qué obtuvo su puntaje de afinidad.
+RF08 | El sistema debe permitir exportar o compartir la lista de candidatos preseleccionados.
+RF09 | El sistema debe gestionar roles y permisos de usuario (reclutador, administrador).
+RF10 | El sistema debe mantener un historial de vacantes procesadas y búsquedas realizadas, disponible para consulta posterior.
+
+
+<p><strong>Nota:</strong> los precios son valores publicados por los proveedores a la fecha de esta consulta y pueden variar; se recomienda verificarlos directamente en los sitios oficiales antes de citarlos en la sustentación.</p></body></html><!--EndFragment-->
+</body>
+</html>
 
 ### **Sección 3: User Story Mapping y Backlog**
 _info aqui_
