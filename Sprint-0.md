@@ -214,7 +214,12 @@ flowchart TD
 
 
 ### **Sección 3: User Story Mapping y Backlog**
-_info aqui_
+El story mapping se puede ver junto al backlog en la misma seccion
+
+<img width="1856" height="296" alt="Story map - E1" src="https://github.com/user-attachments/assets/3109ed64-d62c-44f7-9749-dc274289a5c1" />
+<img width="1862" height="281" alt="Story map -E2" src="https://github.com/user-attachments/assets/7ed040a6-c0f3-41ec-abe0-10cf5cff2382" />
+<img width="1861" height="380" alt="Story map - E3" src="https://github.com/user-attachments/assets/9ab448ac-f6c4-43e0-a9f9-23e659b9bb86" />
+
 
 ### **Diseño de la Arquitectura**
 _info aqui_
