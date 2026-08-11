@@ -35,6 +35,8 @@ La solución actuará como una herramienta de apoyo para la toma de decisiones d
 | Viviana Arango Tabares | varangot1@eafit.edu.co | Frontend Developer | |
 | Helen Valentina Sanabria Guevara| hvsanabrig@eafit.edu.co| UX| |
 | Jeronimo Rodriguez Restrepo | jrodrigur3@eafit.edu.co | rol | |
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/8be4d12d-1e3a-473d-bf60-0b7b544219bd" />
+
 | Jose Manuel Barrientos Palacio | jmbarrienp@eafit.edu.co | Scrum Master | | 
 | nombre | correo | rol | |
 
