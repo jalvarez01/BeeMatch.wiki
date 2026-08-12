@@ -46,8 +46,6 @@ El MVP entrega el flujo crítico completo *de punta a punta*: **solicitud → an
 - **R1.** Ventana de desarrollo de un semestre con un equipo de 5 personas: se privilegia simplicidad arquitectónica sobre sofisticación.
 - **R2.** Los datos de las hojas de vida son datos personales: aplica la Ley 1581 de 2012 (Habeas Data, Colombia), lo que restringe el almacenamiento y la salida de información fuera de la infraestructura autorizada.
 
----
-
 #### **2. Dimensiones del sistema y requisitos no funcionales**
 
 ##### **2.1 Dimensionamiento**
@@ -156,8 +154,6 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF35 | Cobertura de pruebas automatizadas mínima del 60% en la lógica de dominio y del motor de matching. |
 
 **RNF prioritarios para el diseño arquitectónico:** RNF01/RNF02 (latencia y costo del análisis), RNF07/RNF11/RNF14 (seguridad y no duplicación de datos personales) y RNF26/RNF27/RNF28 (explicabilidad y ausencia de alucinaciones). Las decisiones de la sección 5 se justifican contra estos.
-
----
 
 #### **3. Modelado del dominio**
 
@@ -337,8 +333,6 @@ flowchart LR
     C1 -->|autoriza| C3
     C1 -->|autoriza| C4
 ```
-
----
 
 #### **4. Descripción de los componentes**
 
@@ -606,8 +600,6 @@ flowchart LR
     WRK -.-> KV
 ```
 
----
-
 #### **6. Justificación del diseño**
 
 Cada decisión se justifica contra el tipo de aplicación (herramienta interna, de bajo tráfico y alta exigencia de calidad del resultado) y contra los RNF prioritarios.
@@ -661,8 +653,6 @@ Cada decisión se justifica contra el tipo de aplicación (herramienta interna, 
 | Baja calidad del ranking en perfiles muy específicos | Pérdida de confianza del reclutador | Parámetros de recomendación configurables (HU-07), filtros de refinamiento (RF06), explicación visible que permite auditar el resultado |
 | Cambio de estructura de carpetas en OneDrive | Ruptura de la sincronización | Identificación de documentos por `id_onedrive` y no por ruta; la ruta es solo un dato de presentación |
 | Fuga de datos personales | Incumplimiento legal | Solo lectura, mínimo privilegio, cifrado en tránsito y reposo, secretos gestionados, bitácora de auditoría (RNF09–RNF14, RNF32) |
-
----
 
 #### **7. Trazabilidad requisitos ↔ componentes**
 
