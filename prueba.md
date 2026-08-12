@@ -1,9 +1,5 @@
 ### **Diseño de la Arquitectura — BeeMatch**
 
-Bee Consultoría y Negocios S.A.S. · Proyecto Integrador 2 · Sprint 0
-
----
-
 #### **1. Alcance**
 
 ##### **1.1 Solución completa planteada (visión)**
