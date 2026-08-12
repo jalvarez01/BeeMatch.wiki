@@ -152,7 +152,7 @@ Retorna:
 | Lenguaje natural | Forma de comunicación en la que el usuario escribe la necesidad del cliente de manera similar a como lo haría en una conversación. |
 | Afinidad | Nivel de coincidencia entre los requisitos del cliente y las características de un candidato. |
 
-
+# Sección 2: Determinación de necesidades
 ## 2.1 Requisitos funcionales
  
 ### Técnica de elicitación utilizada
