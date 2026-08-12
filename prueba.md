@@ -1,16 +1,16 @@
-# Diseño de la Arquitectura — BeeMatch
+### **Diseño de la Arquitectura — BeeMatch**
 
 Bee Consultoría y Negocios S.A.S. · Proyecto Integrador 2 · Sprint 0
 
 ---
 
-## 1. Alcance
+#### **1. Alcance**
 
-### 1.1 Solución completa planteada (visión)
+##### **1.1 Solución completa planteada (visión)**
 
 BeeMatch, en su versión completa, es un asistente inteligente interno que cubre el ciclo de preselección de talento para Staff Augmentation: sincronización continua con el repositorio de hojas de vida en OneDrive, extracción y estructuración automática de la información de cada CV, registro de solicitudes de vacante en lenguaje natural y mediante campos estructurados, cálculo de afinidad candidato–vacante con IA, ranking explicable, filtrado y refinamiento, preselección, exportación para el cliente, historial reutilizable, gestión de usuarios y roles, bitácora de auditoría y configuración de parámetros del motor de recomendación.
 
-### 1.2 Alcance del MVP (Sprints 1–3)
+##### **1.2 Alcance del MVP (Sprints 1–3)**
 
 El MVP entrega el flujo crítico completo *de punta a punta*: **solicitud → análisis de los CV reales de OneDrive → Top 5 explicado → preselección exportable**, sobre el repositorio real de ~200 hojas de vida.
 
@@ -29,7 +29,7 @@ El MVP entrega el flujo crítico completo *de punta a punta*: **solicitud → an
 | Historial de solicitudes, reutilización y edición con nueva ejecución | HU-13, HU-14, HU-15 |
 | Bitácora de actividad y configuración de parámetros de recomendación | HU-06, HU-07 |
 
-### 1.3 Fuera del alcance del MVP
+##### **1.3 Fuera del alcance del MVP**
 
 | Excluido | Justificación |
 |---|---|
@@ -42,7 +42,7 @@ El MVP entrega el flujo crítico completo *de punta a punta*: **solicitud → an
 | Analítica avanzada, tableros de métricas de reclutamiento | No hace parte del problema priorizado por el cliente. |
 | Comparación lado a lado de candidatos y scoring configurable por vacante | Se evaluará como incremento posterior al MVP. |
 
-### 1.4 Supuestos y restricciones
+##### **1.4 Supuestos y restricciones**
 
 - **S1.** Bee provee una cuenta de servicio / registro de aplicación en Microsoft Entra ID con permisos delegados de solo lectura sobre la carpeta de hojas de vida.
 - **S2.** El repositorio contiene aproximadamente 200–300 documentos en PDF y DOCX; se asume que la mayoría son documentos con texto seleccionable (no imágenes escaneadas).
@@ -52,9 +52,9 @@ El MVP entrega el flujo crítico completo *de punta a punta*: **solicitud → an
 
 ---
 
-## 2. Dimensiones del sistema y requisitos no funcionales
+#### **2. Dimensiones del sistema y requisitos no funcionales**
 
-### 2.1 Dimensionamiento
+##### **2.1 Dimensionamiento**
 
 Todas las cifras se derivan del contexto real levantado con el cliente: un área de Talento Humano pequeña, con un repositorio acotado y una frecuencia de solicitudes moderada. **BeeMatch es un sistema de bajo volumen y alta exigencia de calidad de resultado**, no un sistema de alto tráfico. Esta es la observación que gobierna todo el diseño.
 
@@ -75,7 +75,7 @@ Todas las cifras se derivan del contexto real levantado con el cliente: un área
 
 **Conclusión de dimensionamiento:** la carga transaccional es despreciable. El costo real del sistema está en (a) la latencia del análisis con IA y (b) el proceso de ingesta/indexación de documentos. Por eso la arquitectura no invierte en escalamiento horizontal, sino en **procesamiento asíncrono, indexación previa y control de costo de tokens**.
 
-### 2.2 Tiempos esperados
+##### **2.2 Tiempos esperados**
 
 | Escenario | Objetivo (p95) | Máximo aceptable |
 |---|---|---|
@@ -90,9 +90,9 @@ Todas las cifras se derivan del contexto real levantado con el cliente: un área
 
 Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del proceso (HU-22), de modo que una espera de hasta dos minutos sea tolerable para el usuario.
 
-### 2.3 Requisitos no funcionales
+##### **2.3 Requisitos no funcionales**
 
-#### Rendimiento y eficiencia
+###### **Rendimiento y eficiencia**
 | ID | Requisito |
 |---|---|
 | RNF01 | Toda búsqueda debe entregar el Top 5 de candidatos en un tiempo máximo de 2 minutos, con objetivo de 60 s en el percentil 95. |
@@ -100,13 +100,13 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF03 | El contenido de las hojas de vida debe extraerse e indexarse una sola vez por versión de documento, y reutilizarse en todas las búsquedas posteriores. |
 | RNF04 | Las operaciones de larga duración (ingesta, indexación, búsqueda) deben ejecutarse de forma asíncrona sin bloquear la interfaz. |
 
-#### Escalabilidad
+###### **Escalabilidad**
 | ID | Requisito |
 |---|---|
 | RNF05 | El sistema debe soportar un crecimiento hasta 1.000 hojas de vida sin cambios de arquitectura, únicamente con ajuste de recursos. |
 | RNF06 | Los componentes de procesamiento (*workers*) deben poder escalarse por número de instancias de forma independiente de la API web. |
 
-#### Seguridad
+###### **Seguridad**
 | ID | Requisito |
 |---|---|
 | RNF07 | La autenticación debe realizarse contra el directorio corporativo (Microsoft Entra ID) mediante OAuth 2.0 / OpenID Connect; BeeMatch no almacena contraseñas. |
@@ -116,7 +116,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF11 | El acceso a OneDrive debe otorgarse con el **mínimo privilegio**: solo lectura y limitado a la carpeta de hojas de vida. |
 | RNF12 | La sesión debe expirar por inactividad a los 30 minutos y permitir cierre de sesión explícito (HU-02). |
 
-#### Privacidad y cumplimiento
+###### **Privacidad y cumplimiento**
 | ID | Requisito |
 |---|---|
 | RNF13 | El tratamiento de datos personales de candidatos debe cumplir la Ley 1581 de 2012 y el Decreto 1074 de 2015 (Colombia): finalidad determinada, acceso restringido y trazabilidad. |
@@ -124,7 +124,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF15 | Los datos enviados al servicio de IA deben limitarse a lo estrictamente necesario para el análisis, y el proveedor debe operar bajo condiciones de no entrenamiento con los datos enviados. |
 | RNF16 | Debe existir un mecanismo para eliminar del índice un candidato a solicitud (derecho de supresión). |
 
-#### Confiabilidad y disponibilidad
+###### **Confiabilidad y disponibilidad**
 | ID | Requisito |
 |---|---|
 | RNF17 | Disponibilidad objetivo del 99% en horario laboral (L–V, 7:00–19:00 COT). No se requiere alta disponibilidad 24/7. |
@@ -132,7 +132,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF19 | Los documentos que no puedan procesarse (corruptos, protegidos, escaneados sin texto) deben registrarse y reportarse al usuario, sin abortar el proceso completo. |
 | RNF20 | La base de datos debe tener respaldo diario con retención mínima de 7 días. |
 
-#### Usabilidad y accesibilidad
+###### **Usabilidad y accesibilidad**
 | ID | Requisito |
 |---|---|
 | RNF21 | La aplicación debe estar íntegramente en español, con terminología del negocio de Bee. |
@@ -141,7 +141,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF24 | La interfaz debe ser responsive para resoluciones de 1280 px en adelante (uso principal en escritorio). |
 | RNF25 | Toda operación de más de 3 segundos debe mostrar retroalimentación de progreso (HU-22). |
 
-#### Transparencia y calidad del resultado de IA
+###### **Transparencia y calidad del resultado de IA**
 | ID | Requisito |
 |---|---|
 | RNF26 | Toda recomendación debe ser **explicable**: el sistema debe mostrar qué requisitos se encontraron y con qué evidencia del CV (HU-19). |
@@ -150,7 +150,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF29 | El motor de afinidad no debe usar como criterio variables sensibles (edad, género, nacionalidad, foto, estado civil) para evitar sesgo en la recomendación. |
 | RNF30 | BeeMatch es una herramienta de apoyo: la decisión final es del reclutador. El sistema no descarta candidatos automáticamente ni bloquea su consulta. |
 
-#### Mantenibilidad y operación
+###### **Mantenibilidad y operación**
 | ID | Requisito |
 |---|---|
 | RNF31 | El código debe versionarse en Git con ramas por historia de usuario y revisión por *pull request*. |
@@ -163,9 +163,9 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 
 ---
 
-## 3. Modelado del dominio
+#### **3. Modelado del dominio**
 
-### 3.1 Entidades principales
+##### **3.1 Entidades principales**
 
 | # | Entidad | Descripción | Atributos clave |
 |---|---|---|---|
@@ -187,7 +187,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | 16 | **ParametroRecomendacion** | Configuración del motor: pesos, umbrales, tamaño del Top-N, modelo de IA. | id, clave, valor, actualizado_por, fecha |
 | 17 | **RegistroBitacora** | Traza de auditoría de acciones relevantes. | id, usuario_id, accion, entidad, entidad_id, fecha, detalle |
 
-### 3.2 Reglas de dominio
+##### **3.2 Reglas de dominio**
 
 - **RD1.** Una `Solicitud` en estado `BORRADOR` puede editarse libremente; una `PROCESADA` conserva sus criterios históricos y una edición genera una **nueva** `Busqueda` (HU-15), preservando la trazabilidad.
 - **RD2.** Una `Busqueda` produce como máximo N `Recomendacion` (N configurable, por defecto 5) ordenadas por `puntaje_afinidad` descendente.
@@ -196,7 +196,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 - **RD5.** Una `HojaDeVida` se reindexa solo si cambia su `hash_contenido` o su `fecha_modificacion` en OneDrive.
 - **RD6.** El puntaje de afinidad es un valor entre 0 y 100 y es reproducible dentro de una misma `version_parametros` y modelo de IA.
 
-### 3.3 Diagrama entidad–relación
+##### **3.3 Diagrama entidad–relación**
 
 ```mermaid
 erDiagram
@@ -306,7 +306,7 @@ erDiagram
     }
 ```
 
-### 3.4 Contextos acotados
+##### **3.4 Contextos acotados**
 
 El dominio se organiza en cuatro contextos que también guían la modularización del código:
 
@@ -344,11 +344,11 @@ flowchart LR
 
 ---
 
-## 4. Descripción de los componentes
+#### **4. Descripción de los componentes**
 
 BeeMatch se implementa como un **monolito modular** (una sola aplicación backend organizada en módulos con fronteras claras) acompañado de **workers asíncronos** para el trabajo pesado. A continuación se describen los componentes y su tecnología.
 
-### 4.1 Capa de presentación
+##### **4.1 Capa de presentación**
 
 | # | Componente | Función | Tecnología |
 |---|---|---|---|
@@ -356,7 +356,7 @@ BeeMatch se implementa como un **monolito modular** (una sola aplicación backen
 | C2 | **Cliente de autenticación** | Inicia el flujo OIDC contra Microsoft Entra ID, gestiona el token y lo adjunta a cada petición. | MSAL.js (`@azure/msal-react`) |
 | C3 | **Módulo de exportación en cliente** | Genera la vista imprimible de la preselección y dispara la descarga del archivo generado por el backend. | React + `file-saver` |
 
-### 4.2 Capa de aplicación (Backend)
+##### **4.2 Capa de aplicación (Backend)**
 
 | # | Componente | Función | Tecnología |
 |---|---|---|---|
@@ -372,7 +372,7 @@ BeeMatch se implementa como un **monolito modular** (una sola aplicación backen
 | C13 | **Servicio de Bitácora y Auditoría** | Registra de forma transversal las acciones relevantes y expone su consulta al administrador. | SQLAlchemy event listeners, middleware de FastAPI |
 | C14 | **Módulo de Configuración** | Gestiona los parámetros del motor de recomendación (pesos por tipo de criterio, umbrales de nivel de afinidad, tamaño del Top-N, modelo de IA). | Tabla de parámetros + caché en memoria |
 
-### 4.3 Procesamiento asíncrono
+##### **4.3 Procesamiento asíncrono**
 
 | # | Componente | Función | Tecnología |
 |---|---|---|---|
@@ -381,7 +381,7 @@ BeeMatch se implementa como un **monolito modular** (una sola aplicación backen
 | C17 | **Worker de Búsqueda** | Ejecuta la búsqueda invocando a C10, publica el progreso (documentos analizados, etapa actual) y persiste la `Busqueda` con sus recomendaciones. | Python worker (RQ) |
 | C18 | **Planificador** | Dispara la sincronización incremental con OneDrive en un horario definido (por ejemplo, cada 6 horas y bajo demanda desde la interfaz). | `APScheduler` / cron del proveedor |
 
-### 4.4 Capa de datos
+##### **4.4 Capa de datos**
 
 | # | Componente | Función | Tecnología |
 |---|---|---|---|
@@ -391,7 +391,7 @@ BeeMatch se implementa como un **monolito modular** (una sola aplicación backen
 | C22 | **Caché** | Sesiones de trabajo, progreso de búsquedas y caché de *embeddings* de consultas repetidas. | Redis |
 | C23 | **Gestor de Secretos** | Custodia las credenciales de Graph API y las claves del servicio de IA. | Variables de entorno cifradas del proveedor / Azure Key Vault |
 
-### 4.5 Sistemas externos
+##### **4.5 Sistemas externos**
 
 | # | Sistema | Rol | Interfaz |
 |---|---|---|---|
@@ -399,7 +399,7 @@ BeeMatch se implementa como un **monolito modular** (una sola aplicación backen
 | E2 | **Microsoft Entra ID** | Proveedor de identidad corporativo. | OAuth 2.0 / OIDC |
 | E3 | **Servicio de IA (LLM + Embeddings)** | Genera los *embeddings* y produce el razonamiento explicable de coincidencias. | API REST HTTPS |
 
-### 4.6 Infraestructura y soporte
+##### **4.6 Infraestructura y soporte**
 
 | # | Componente | Función | Tecnología |
 |---|---|---|---|
@@ -410,9 +410,9 @@ BeeMatch se implementa como un **monolito modular** (una sola aplicación backen
 
 ---
 
-## 5. Diagrama de componentes del sistema
+#### **5. Diagrama de componentes del sistema**
 
-### 5.1 Vista general de la arquitectura
+##### **5.1 Vista general de la arquitectura**
 
 ```mermaid
 flowchart TB
@@ -503,7 +503,7 @@ flowchart TB
     C19 -.-> C21
 ```
 
-### 5.2 Flujo de ingesta e indexación (asíncrono, previo a la búsqueda)
+##### **5.2 Flujo de ingesta e indexación (asíncrono, previo a la búsqueda)**
 
 ```mermaid
 sequenceDiagram
@@ -538,7 +538,7 @@ sequenceDiagram
     end
 ```
 
-### 5.3 Flujo de búsqueda (camino crítico, HU-08 → HU-25)
+##### **5.3 Flujo de búsqueda (camino crítico, HU-08 → HU-25)**
 
 ```mermaid
 sequenceDiagram
@@ -574,7 +574,7 @@ sequenceDiagram
     FE->>API: POST /preselecciones → exportar PDF/XLSX
 ```
 
-### 5.4 Vista de despliegue
+##### **5.4 Vista de despliegue**
 
 ```mermaid
 flowchart LR
@@ -612,50 +612,50 @@ flowchart LR
 
 ---
 
-## 6. Justificación del diseño
+#### **6. Justificación del diseño**
 
 Cada decisión se justifica contra el tipo de aplicación (herramienta interna, de bajo tráfico y alta exigencia de calidad del resultado) y contra los RNF prioritarios.
 
-### 6.1 Monolito modular en lugar de microservicios
+##### **6.1 Monolito modular en lugar de microservicios**
 **Decisión:** un solo backend organizado en módulos, más workers separados.
 **Por qué:** el sistema tendrá menos de 10 usuarios concurrentes y menos de 0.05 req/s. Una arquitectura de microservicios introduciría latencia de red, complejidad de despliegue y necesidad de observabilidad distribuida sin ningún beneficio de escala, con un equipo de 5 personas y un semestre de tiempo (R1). La modularización por contextos acotados (sección 3.4) mantiene abierta la puerta a extraer un servicio si algún módulo lo justificara después.
 **Alternativa descartada:** microservicios por dominio — sobreingeniería para el dimensionamiento real.
 
-### 6.2 Indexación previa y búsqueda híbrida en lugar de enviar todo al LLM
+##### **6.2 Indexación previa y búsqueda híbrida en lugar de enviar todo al LLM**
 **Decisión:** los CV se procesan una sola vez y se indexan; cada búsqueda recupera primero (BM25 + vectorial) y solo razona con el LLM sobre ~20 finalistas.
 **Por qué (RNF01, RNF02, RNF03):** enviar 200 hojas de vida completas al LLM en cada búsqueda significaría del orden de 300.000 tokens por consulta, con latencia de varios minutos y un costo por búsqueda que haría inviable el uso diario. Con recuperación previa el costo baja a ~30.000 tokens y la latencia objetivo de 60 s se vuelve alcanzable. Además, indexar una sola vez (RNF03) evita reprocesar documentos que no cambian.
 **Por qué híbrida y no solo vectorial:** los perfiles técnicos se buscan por términos exactos ("Spring Boot", "Temenos T24", "ISO 8583") donde la búsqueda léxica es superior, mientras que la vectorial captura equivalencias semánticas ("core bancario" ≈ "sistema central financiero"). La fusión de ambos rankings (RRF) reduce los falsos negativos de cada método por separado.
 
-### 6.3 pgvector dentro de PostgreSQL en lugar de una base vectorial dedicada
+##### **6.3 pgvector dentro de PostgreSQL en lugar de una base vectorial dedicada**
 **Decisión:** el índice vectorial vive como extensión de la misma base relacional.
 **Por qué (RNF05, RNF31, RNF35):** con ~2.000 fragmentos y ~15 MB de vectores, una base vectorial dedicada (Pinecone, Weaviate, Qdrant) añadiría un servicio más que operar, otro costo y un problema de consistencia entre dos almacenes. pgvector con índice HNSW resuelve consultas de este tamaño en milisegundos y permite combinar en **una sola consulta SQL** el filtro relacional (años de experiencia, criterios obligatorios) con la similitud vectorial. Escala cómodamente hasta el objetivo de 1.000 CV.
 
-### 6.4 Procesamiento asíncrono con cola de trabajos
+##### **6.4 Procesamiento asíncrono con cola de trabajos**
 **Decisión:** ingesta y búsqueda se ejecutan en workers, no dentro de la petición HTTP.
 **Por qué (RNF04, RNF25, RNF17):** una búsqueda puede tardar hasta 2 minutos, muy por encima del *timeout* típico de un proxy HTTP. Ejecutarla en un worker permite responder de inmediato con un identificador, publicar el progreso que exige HU-22, sobrevivir a que el usuario recargue la página y reintentar automáticamente ante fallos transitorios del servicio de IA (RNF18). La ingesta inicial de 200 documentos, que toma decenas de minutos, sería directamente imposible de forma síncrona.
 
-### 6.5 Acceso de solo lectura a OneDrive y no duplicación de archivos
+##### **6.5 Acceso de solo lectura a OneDrive y no duplicación de archivos**
 **Decisión:** BeeMatch lee vía Microsoft Graph con permisos mínimos y persiste únicamente texto extraído, metadatos derivados y la referencia al documento.
 **Por qué (RF01, RNF11, RNF14, RNF16):** el requisito explícito del cliente es no duplicar ni migrar información. Mantener OneDrive como fuente única de verdad evita desincronización, reduce la superficie de exposición de datos personales bajo la Ley 1581 de 2012 y hace que el derecho de supresión se resuelva borrando el índice, sin rastros de archivos copiados. El uso de *delta queries* además hace que la sincronización incremental sea barata: solo se reprocesa lo que cambió (RD5).
 
-### 6.6 Autenticación federada con Microsoft Entra ID
+##### **6.6 Autenticación federada con Microsoft Entra ID**
 **Decisión:** SSO corporativo, sin gestión de contraseñas propia.
 **Por qué (RNF07, RNF08, RNF12):** Bee ya opera sobre Microsoft 365 — es el mismo directorio que gobierna el acceso a OneDrive. Federar significa que BeeMatch nunca almacena ni valida contraseñas, hereda las políticas de MFA y expiración de la organización, y la desvinculación de un empleado revoca el acceso automáticamente. Implementar autenticación propia sería a la vez más trabajo y menos seguro.
 
-### 6.7 Adaptador que aísla el servicio de IA
+##### **6.7 Adaptador que aísla el servicio de IA**
 **Decisión:** todo el contacto con el LLM pasa por un único componente (C11) con salida validada por esquema.
 **Por qué (RNF33, RNF28):** desacopla la lógica de negocio del proveedor, de modo que cambiar de modelo sea configuración y no refactorización (HU-07). La validación estricta del JSON de respuesta impide que una respuesta mal formada del modelo rompa la aplicación, y concentra en un solo punto el control de tokens, los reintentos con *backoff* y el registro de consumo (RNF34).
 
-### 6.8 Explicabilidad como propiedad arquitectónica, no como funcionalidad
+##### **6.8 Explicabilidad como propiedad arquitectónica, no como funcionalidad**
 **Decisión:** la entidad `Coincidencia` obliga a que cada requisito evaluado apunte al `FragmentoCV` que lo sustenta, y se distingue `NO_EVIDENCIADO` de "no lo tiene".
 **Por qué (RNF26, RNF27, RNF28, RNF30):** es el diferenciador del producto frente a Manatal, iCIMS y Recruit CRM, y es también la salvaguarda contra el mayor riesgo de un sistema de IA aplicado a reclutamiento: afirmar cosas que el documento no dice. Al anclar cada afirmación a un fragmento recuperado, la explicación deja de ser texto generado libremente y pasa a ser una lectura verificable del CV. El caso de prueba HU-19-CP2 —"Inglés B2 no evidenciado" en vez de "no habla inglés"— es exactamente el comportamiento que el modelo de dominio garantiza por construcción. Además, mantener al reclutador como decisor (RNF30) y excluir variables sensibles del scoring (RNF29) reduce el riesgo de sesgo.
 
-### 6.9 Stack tecnológico
+##### **6.9 Stack tecnológico**
 **Python + FastAPI en el backend:** es el ecosistema con mejor soporte para procesamiento de documentos (`pypdf`, `python-docx`), *embeddings* y orquestación de LLM; FastAPI aporta validación por esquema, asincronía nativa y documentación OpenAPI automática que facilita el trabajo paralelo con el frontend.
 **React + TypeScript en el frontend:** ecosistema maduro, tipado que reduce errores de integración con la API, y correspondencia directa con los mockups ya validados en el prototipo de Figma.
 **PostgreSQL:** una sola tecnología de datos cubre lo relacional, lo vectorial y lo léxico, lo que simplifica respaldos (RNF20), despliegue y curva de aprendizaje del equipo.
 
-### 6.10 Riesgos arquitectónicos y mitigación
+##### **6.10 Riesgos arquitectónicos y mitigación**
 
 | Riesgo | Impacto | Mitigación arquitectónica |
 |---|---|---|
@@ -668,7 +668,7 @@ Cada decisión se justifica contra el tipo de aplicación (herramienta interna, 
 
 ---
 
-## 7. Trazabilidad requisitos ↔ componentes
+#### **7. Trazabilidad requisitos ↔ componentes**
 
 | Requisito | Componentes que lo implementan |
 |---|---|
