@@ -36,7 +36,7 @@ La solución actuará como una herramienta de apoyo para la toma de decisiones d
 | Viviana Arango Tabares | varangot1@eafit.edu.co | Frontend Developer | <img width="100" height="60" alt="IMG_5208" src="https://github.com/user-attachments/assets/4f52c60e-d033-4443-9cc5-032fe45fa269" /> |
 | Helen Valentina Sanabria Guevara| hvsanabrig@eafit.edu.co| UX|<img width="110" height="75" alt="image" src="https://github.com/user-attachments/assets/8be4d12d-1e3a-473d-bf60-0b7b544219bd" /> |
 | Jeronimo Rodriguez Restrepo | jrodrigur3@eafit.edu.co | Tester | <img width="100" height="120" alt="WhatsApp Image 2026-08-11 at 9 46 18 PM" src="https://github.com/user-attachments/assets/5dd960aa-eb6f-47df-9c85-4ae12662a917" />|
-| Jose Manuel Barrientos Palacio | jmbarrienp@eafit.edu.co | Scrum Master | <img width="591" height="501" alt="image" src="https://github.com/user-attachments/assets/f018b377-a958-485a-9b68-e27bd397e75d" />| 
+| Jose Manuel Barrientos Palacio | jmbarrienp@eafit.edu.co | Scrum Master | <img width="830" height="650" alt="image" src="https://github.com/user-attachments/assets/197fb190-3a91-42d5-84c1-75c66b7152f1" />| 
 | Juan José Álvarez Ocampo | jjalvareo1@eafit.edu.co | Backend | <img width="100" height="110" alt="Screenshot 2026-08-11 at 8 20 49 PM" src="https://github.com/user-attachments/assets/c44da917-e2a3-4f55-aadf-0d129eb15765" />|
 
 **3. Público objetivo y contexto**
