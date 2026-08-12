@@ -37,7 +37,7 @@ La solución actuará como una herramienta de apoyo para la toma de decisiones d
 | Helen Valentina Sanabria Guevara| hvsanabrig@eafit.edu.co| UX|<img width="100" height="60" alt="image" src="https://github.com/user-attachments/assets/8be4d12d-1e3a-473d-bf60-0b7b544219bd" /> |
 | Jeronimo Rodriguez Restrepo | jrodrigur3@eafit.edu.co | rol | |
 | Jose Manuel Barrientos Palacio | jmbarrienp@eafit.edu.co | Scrum Master | | 
-| Juan José Álvarez Ocampo | jjalvareo1@eafit.edu.co | Backend | <img width="80" height="60" alt="Screenshot 2026-08-11 at 8 20 49 PM" src="https://github.com/user-attachments/assets/c44da917-e2a3-4f55-aadf-0d129eb15765" />|
+| Juan José Álvarez Ocampo | jjalvareo1@eafit.edu.co | Backend | <img width="100" height="60" alt="Screenshot 2026-08-11 at 8 20 49 PM" src="https://github.com/user-attachments/assets/c44da917-e2a3-4f55-aadf-0d129eb15765" />|
 
 **3. Público objetivo y contexto**
 
