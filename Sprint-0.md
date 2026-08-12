@@ -153,11 +153,9 @@ Retorna:
 | Afinidad | Nivel de coincidencia entre los requisitos del cliente y las características de un candidato. |
 
 
-### **Sección 2: Determinación de Necesidades**
+## 2.1 Requisitos funcionales
  
-#### 2.1 Requisitos funcionales
- 
-##### Técnica de elicitación utilizada
+### Técnica de elicitación utilizada
  
 Se combinaron dos técnicas complementarias:
  
@@ -166,53 +164,53 @@ Se combinaron dos técnicas complementarias:
 - **Sesión interna de tormenta de ideas** con el equipo del proyecto para traducir los hallazgos de la entrevista en requisitos concretos.
 *Evidencia a adjuntar en la Wiki:* grabación o acta de la entrevista, fecha y participantes, capturas del repositorio de OneDrive revisado, y notas de la sesión de tormenta de ideas.
  
-##### Tabla de requisitos funcionales
+### Tabla de requisitos funcionales
  
 | ID | Requisito funcional |
 |----|----------------------|
 | RF01 | El sistema debe sincronizarse con el repositorio de hojas de vida existente en OneDrive, sin duplicar información ni migrarla a otra plataforma. |
 | RF02 | El sistema debe extraer y estructurar automáticamente (parsing) los datos relevantes de cada hoja de vida: experiencia, tecnologías, certificaciones y dominio de negocio. |
-| RF03 | El sistema debe permitir crear y editar el perfil de una vacante, indicando tecnologías requeridas y dominios del sector bancario (cores bancarios, canales digitales, medios de pago, integraciones financieras). |
-| RF04 | El sistema debe calcular un puntaje de afinidad (*match score*) entre cada hoja de vida y el perfil de la vacante. |
-| RF05 | El sistema debe generar un ranking de candidatos ordenado por puntaje de afinidad para cada vacante. |
-| RF06 | El sistema debe permitir al reclutador filtrar y refinar los resultados por tecnología, dominio, disponibilidad u otros criterios. |
-| RF07 | El sistema debe mostrar el detalle de un candidato y el desglose de por qué obtuvo su puntaje de afinidad. |
+| RF03 | El sistema debe permitir ingresar la solicitud del cliente en lenguaje natural, y complementarla con criterios estructurados (rol, tecnologías, frameworks, años de experiencia y dominios del sector bancario: cores bancarios, canales digitales, medios de pago, integraciones financieras). |
+| RF04 | El sistema debe calcular un puntaje de afinidad (*match score*) entre cada hoja de vida y la solicitud del cliente. |
+| RF05 | El sistema debe generar un ranking de candidatos ordenado por puntaje de afinidad, mostrando los 5 perfiles más relevantes (top 5). |
+| RF06 | El sistema debe permitir al Coordinador de Talento Humano filtrar y refinar los resultados por tecnología, dominio, disponibilidad u otros criterios. |
+| RF07 | El sistema debe mostrar, por cada candidato, la explicación en lenguaje natural de las coincidencias encontradas y la ubicación de su hoja de vida dentro del repositorio de OneDrive. |
 | RF08 | El sistema debe permitir exportar o compartir la lista de candidatos preseleccionados. |
-| RF09 | El sistema debe gestionar roles y permisos de usuario (reclutador, administrador). |
-| RF10 | El sistema debe mantener un historial de vacantes procesadas y búsquedas realizadas, disponible para consulta posterior. |
+| RF09 | El sistema debe gestionar roles y permisos de usuario (Coordinador/Director de Talento Humano, Administrador). |
+| RF10 | El sistema debe mantener un historial de solicitudes procesadas y búsquedas realizadas, disponible para consulta posterior. |
  
-#### 2.2 Descripción del proceso de interacción
+## 2.2 Descripción del proceso de interacción
  
-**Actor principal: Reclutador de Talento Humano**
+**Actor principal: Coordinador/Director de Talento Humano** (usuario de BeeMatch)
  
-1. El área que necesita el perfil hace la solicitud de vacante al reclutador.
-2. El reclutador ingresa a BeeMatch y define el perfil requerido: tecnologías y dominios del sector bancario que debe cubrir el candidato.
-3. BeeMatch analiza automáticamente las hojas de vida disponibles en el repositorio de OneDrive.
-4. BeeMatch genera un ranking de candidatos ordenado por puntaje de afinidad frente al perfil solicitado.
-5. El reclutador revisa el ranking, ajusta filtros si es necesario y consulta el detalle de por qué cada candidato obtuvo su puntaje (la herramienta no reemplaza el criterio del reclutador, actúa como asistente).
-6. El reclutador exporta o marca la lista final de candidatos preseleccionados.
-7. El reclutador contacta a los candidatos seleccionados para continuar el proceso de selección.
-**Actor secundario: Administrador**
-Gestiona usuarios y permisos, y tiene visibilidad del historial de vacantes procesadas (RF09 y RF10), pero no participa en el flujo de búsqueda de candidatos descrito arriba.
+1. El Cliente de Bee solicita un recurso para un proyecto de Staff Augmentation, indicando cargo, tecnologías, frameworks y años de experiencia.
+2. El Coordinador de Talento Humano registra la solicitud en BeeMatch, en lenguaje natural y complementada con criterios estructurados.
+3. BeeMatch consulta las hojas de vida en el repositorio de OneDrive y envía la información al servicio de Inteligencia Artificial para su análisis.
+4. El servicio de IA calcula la afinidad de cada hoja de vida frente a la solicitud y BeeMatch genera el top 5 de candidatos recomendados, con la explicación de las coincidencias y la ubicación del CV en el repositorio.
+5. El Coordinador revisa los resultados, ajusta filtros si es necesario y consulta el detalle de cada candidato (BeeMatch apoya la decisión; el criterio final sigue siendo del Coordinador).
+6. El Coordinador exporta o marca la lista final de candidatos preseleccionados.
+7. El Coordinador comunica al Cliente los candidatos preseleccionados para continuar el proceso de selección.
+**Actor secundario: Administrador del sistema**
+Gestiona usuarios y permisos, y tiene visibilidad del historial de solicitudes procesadas (RF09 y RF10), pero no participa en el flujo de búsqueda de candidatos descrito arriba.
  
 ```mermaid
 flowchart TD
-    A[Solicitud de vacante] --> B[Definir perfil requerido<br/>Tecnologías y dominio bancario]
-    B --> C[BeeMatch analiza hojas de vida<br/>Repositorio en OneDrive]
-    C --> D[Generar ranking de candidatos<br/>Puntaje de afinidad por vacante]
-    D --> E[Reclutador revisa y filtra<br/>Ajusta filtros, ve detalle del match]
+    A[Cliente de Bee solicita perfil] --> B[Coordinador registra la solicitud<br/>Lenguaje natural + criterios]
+    B --> C[BeeMatch consulta CVs en OneDrive<br/>y envía a análisis de IA]
+    C --> D[IA calcula afinidad y genera<br/>Top 5 candidatos + explicación + ubicación]
+    D --> E[Coordinador revisa y filtra<br/>Consulta detalle de cada candidato]
     E --> F[Exportar candidatos<br/>Lista final de preseleccionados]
-    F --> G[Contactar candidato]
+    F --> G[Comunicar candidatos al Cliente]
 ```
  
-#### 2.3 Análisis de la competencia
+## 2.3 Análisis de la competencia
  
 | Aplicación | Empresa que la ofrece | Costo aproximado | Diferenciador de BeeMatch |
 |---|---|---|---|
 | **Manatal** | Manatal Inc. | Desde USD 15/usuario/mes (facturación anual) | Manatal ofrece matching de candidatos genérico para cualquier industria. BeeMatch está especializada en el dominio bancario (cores, canales digitales, medios de pago, integraciones financieras) y es desarrollo propio de Bee, sin costo de licenciamiento ni suscripción mensual. |
 | **iCIMS** | iCIMS Inc. | Aprox. USD 6–9 por empleado/mes | iCIMS está pensado para empresas grandes con alto volumen de contratación y requiere procesos de integración e implementación complejos. BeeMatch se conecta directamente al repositorio de OneDrive que Bee ya usa, sin migración de datos ni implementación externa. |
 | **Recruit CRM** | Recruit CRM | Desde aprox. USD 79/mes en el plan inicial (el matching completo de candidatos solo está disponible en planes Business/Enterprise) | Recruit CRM está diseñado para agencias de staffing en general, sin especialización por sector. BeeMatch está construida exclusivamente para las necesidades de *Staff Augmentation* de Bee en el sector financiero, con conocimiento del negocio incorporado.|
-
+ 
 
 ### **Sección 3: User Story Mapping y Backlog**
 El story mapping se puede ver junto al backlog en la misma seccion
