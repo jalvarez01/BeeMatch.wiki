@@ -221,7 +221,7 @@ El story mapping se puede ver junto al backlog en la misma seccion
 <img width="1861" height="200" alt="Story map - E3" src="https://github.com/user-attachments/assets/9ab448ac-f6c4-43e0-a9f9-23e659b9bb86" />
 
 
-### **Diseño de la Arquitectura — BeeMatch**
+### **Diseño de la Arquitectura**
 
 #### **1. Alcance**
 
