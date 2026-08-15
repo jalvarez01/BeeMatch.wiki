@@ -5,7 +5,26 @@
 
 _Reunión inicial para conocer la empresa y definir el problema al cual se dará una solución._
 
+# **Acuerdos con el cliente**
+ 
+**Cliente:** Bee Consultoría y Negocios S.A.S.
+**Contraparte:** Dyanna Tabares
+**Fecha del acuerdo:** 24/07/2026
+ 
+**Alcance acordado:** Todas las HU terminadas.
+ 
+**Compromisos del cliente:**
+- facilitar acceso al repositorio de hojas de vida o una muestra anonimizada
+- disponibilidad para sesiones de validación
 
+**Compromisos del equipo:**
+
+- entregas al final de cada sprint
+- confidencialidad sobre los datos de candidatos
+
+**Canal y frecuencia de comunicación:** Teams y WhatsApp
+ 
+**Manejo de datos personales:** Respetar la Ley 1581 de 2012 (hábeas data)
 
 ***
 
@@ -200,7 +219,7 @@ Retorna:
  
 ### Técnica de elicitación utilizada
  
-Se combinaron dos técnicas complementarias:
+Se combinaron tres técnicas complementarias:
  
 - **Entrevista semiestructurada** con el equipo de Talento Humano de Bee Consultoría y Negocios, dueño actual del proceso de búsqueda de perfiles para *Staff Augmentation*.
 - **Revisión documental / observación del proceso actual**, analizando cómo se usa hoy el repositorio de hojas de vida en OneDrive para identificar candidatos.
@@ -245,6 +264,31 @@ flowchart TD
     E --> F[Exportar candidatos<br/>Lista final de preseleccionados]
     F --> G[Comunicar candidatos al Cliente]
 ```
+
+#### Actor secundario: Administrador del sistema
+ 
+El Administrador no participa en el flujo de búsqueda de candidatos. Su interacción con el sistema cubre la configuración y el control de acceso:
+ 
+1. Gestiona las cuentas de usuario y asigna el rol correspondiente (RF09).
+2. Configura la conexión al repositorio de hojas de vida en OneDrive y puede ejecutar una sincronización bajo demanda.
+3. Consulta el estado del repositorio indexado: cuántas hojas de vida se procesaron y cuáles no pudieron leerse.
+4. Ajusta los parámetros del motor de recomendación.
+5. Consulta el historial de solicitudes procesadas y la bitácora de actividad (RF10).
+```mermaid
+flowchart TD
+    A[Administrador inicia sesión] --> B{¿Qué necesita hacer?}
+ 
+    B -->|Control de acceso| C[Crear usuario<br/>y asignar rol]
+    C --> D[El usuario ya puede<br/>ingresar a BeeMatch]
+ 
+    B -->|Repositorio| E[Configurar conexión<br/>a OneDrive]
+    E --> F[Ejecutar sincronización]
+    F --> G[Revisar estado:<br/>indexadas / no procesables]
+ 
+    B -->|Motor| H[Ajustar parámetros<br/>de recomendación]
+ 
+    B -->|Auditoría| I[Consultar historial<br/>y bitácora de actividad]
+```
  
 ## 2.3 Análisis de la competencia
  
@@ -256,7 +300,9 @@ flowchart TD
  
 
 ### **Sección 3: User Story Mapping y Backlog**
-El story mapping se puede ver junto al backlog en la misma seccion
+El story mapping se puede ver junto al backlog en la misma sección
+
+[Link al backlog](https://github.com/users/jalvarez01/projects/8/views/1)
 
 <img width="1758" height="27" alt="image" src="https://github.com/user-attachments/assets/7a6bcf7e-bff1-4e45-86d4-5d9c2b9051ca" />
 <img width="2500" height="200" alt="Story map - E1" src="https://github.com/user-attachments/assets/3109ed64-d62c-44f7-9749-dc274289a5c1" />
@@ -419,7 +465,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 | RNF34 | Debe existir *logging* estructurado y métricas básicas de latencia, errores y consumo de tokens. |
 | RNF35 | Cobertura de pruebas automatizadas mínima del 60% en la lógica de dominio y del motor de matching. |
 
-**RNF prioritarios para el diseño arquitectónico:** RNF01/RNF02 (latencia y costo del análisis), RNF07/RNF11/RNF14 (seguridad y no duplicación de datos personales) y RNF26/RNF27/RNF28 (explicabilidad y ausencia de alucinaciones). Las decisiones de la sección 5 se justifican contra estos.
+**RNF prioritarios para el diseño arquitectónico:** RNF01/RNF02 (latencia y costo del análisis), RNF07/RNF11/RNF14 (seguridad y no duplicación de datos personales) y RNF26/RNF27/RNF28 (explicabilidad y ausencia de alucinaciones). Las decisiones de la sección 6 se justifican contra estos.
 
 #### **3. Modelado del dominio**
 
