@@ -214,19 +214,19 @@ Retorna:
 | Lenguaje natural | Forma de comunicación en la que el usuario escribe la necesidad del cliente de manera similar a como lo haría en una conversación. |
 | Afinidad | Nivel de coincidencia entre los requisitos del cliente y las características de un candidato. |
 
-# Sección 2: Determinación de necesidades
-## 2.1 Requisitos funcionales
+### Sección 2: Determinación de necesidades
+#### 2.1 Requisitos funcionales
  
-### Técnica de elicitación utilizada
+##### Técnica de elicitación utilizada
  
 Se combinaron tres técnicas complementarias:
  
 - **Entrevista semiestructurada** con el equipo de Talento Humano de Bee Consultoría y Negocios, dueño actual del proceso de búsqueda de perfiles para *Staff Augmentation*.
 - **Revisión documental / observación del proceso actual**, analizando cómo se usa hoy el repositorio de hojas de vida en OneDrive para identificar candidatos.
 - **Sesión interna de tormenta de ideas** con el equipo del proyecto para traducir los hallazgos de la entrevista en requisitos concretos.
-*Evidencia a adjuntar en la Wiki:* grabación o acta de la entrevista, fecha y participantes, capturas del repositorio de OneDrive revisado, y notas de la sesión de tormenta de ideas.
+*Evidencia:* grabación o acta de la entrevista, fecha y participantes, capturas del repositorio de OneDrive revisado, y notas de la sesión de tormenta de ideas.
  
-### Tabla de requisitos funcionales
+##### Tabla de requisitos funcionales
  
 | ID | Requisito funcional |
 |----|----------------------|
@@ -241,7 +241,7 @@ Se combinaron tres técnicas complementarias:
 | RF09 | El sistema debe gestionar roles y permisos de usuario (Coordinador/Director de Talento Humano, Administrador). |
 | RF10 | El sistema debe mantener un historial de solicitudes procesadas y búsquedas realizadas, disponible para consulta posterior. |
  
-## 2.2 Descripción del proceso de interacción
+#### 2.2 Descripción del proceso de interacción
  
 **Actor principal: Coordinador/Director de Talento Humano** (usuario de BeeMatch)
  
@@ -265,7 +265,7 @@ flowchart TD
     F --> G[Comunicar candidatos al Cliente]
 ```
 
-#### Actor secundario: Administrador del sistema
+##### Actor secundario: Administrador del sistema
  
 El Administrador no participa en el flujo de búsqueda de candidatos. Su interacción con el sistema cubre la configuración y el control de acceso:
  
@@ -290,7 +290,7 @@ flowchart TD
     B -->|Auditoría| I[Consultar historial<br/>y bitácora de actividad]
 ```
  
-## 2.3 Análisis de la competencia
+#### 2.3 Análisis de la competencia
  
 | Aplicación | Empresa que la ofrece | Costo aproximado | Diferenciador de BeeMatch |
 |---|---|---|---|
@@ -299,7 +299,7 @@ flowchart TD
 | **Recruit CRM** | Recruit CRM | Desde aprox. USD 79/mes en el plan inicial (el matching completo de candidatos solo está disponible en planes Business/Enterprise) | Recruit CRM está diseñado para agencias de staffing en general, sin especialización por sector. BeeMatch está construida exclusivamente para las necesidades de *Staff Augmentation* de Bee en el sector financiero, con conocimiento del negocio incorporado.|
  
 
-### **Sección 3: User Story Mapping y Backlog**
+#### **Sección 3: User Story Mapping y Backlog**
 El story mapping se puede ver junto al backlog en la misma sección
 
 [Link al backlog](https://github.com/users/jalvarez01/projects/8/views/1)
@@ -468,7 +468,7 @@ Durante la ejecución de una búsqueda, la interfaz muestra progreso e hitos del
 
 **RNF prioritarios para el diseño arquitectónico:** RNF01/RNF02 (latencia y costo del análisis), RNF07/RNF11/RNF14 (seguridad y no duplicación de datos personales) y RNF26/RNF27/RNF28 (explicabilidad y ausencia de alucinaciones). Las decisiones de la sección 6 se justifican contra estos.
 
-#### **3. Modelado del dominio**
+###<# **3. Modelado del dominio**
 
 ##### **3.1 Entidades principales**
 
