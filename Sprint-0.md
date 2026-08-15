@@ -37,7 +37,7 @@ La solución actuará como una herramienta de apoyo para la toma de decisiones d
 | Helen Valentina Sanabria Guevara| hvsanabrig@eafit.edu.co| UX|<img width="110" height="75" alt="image" src="https://github.com/user-attachments/assets/8be4d12d-1e3a-473d-bf60-0b7b544219bd" /> |
 | Jeronimo Rodriguez Restrepo | jrodrigur3@eafit.edu.co | Tester | <img width="100" height="120" alt="WhatsApp Image 2026-08-11 at 9 46 18 PM" src="https://github.com/user-attachments/assets/5dd960aa-eb6f-47df-9c85-4ae12662a917" />|
 | Jose Manuel Barrientos Palacio | jmbarrienp@eafit.edu.co | Scrum Master | <img width="100" height="100" alt="image" src="https://github.com/user-attachments/assets/197fb190-3a91-42d5-84c1-75c66b7152f1" />| 
-| Juan José Álvarez Ocampo | jjalvareo1@eafit.edu.co | Backend | <img width="100" height="110" alt="Screenshot 2026-08-11 at 8 20 49 PM" src="https://github.com/user-attachments/assets/c44da917-e2a3-4f55-aadf-0d129eb15765" />|
+| Juan José Álvarez Ocampo | jjalvareo1@eafit.edu.co | Backend Developer | <img width="100" height="110" alt="Screenshot 2026-08-11 at 8 20 49 PM" src="https://github.com/user-attachments/assets/c44da917-e2a3-4f55-aadf-0d129eb15765" />|
 
 **3. Público objetivo y contexto**
 
@@ -50,6 +50,49 @@ No estará disponible para clientes externos ni candidatos.
 | Director(a) de Talento Humano | Usuario líder | Utilizar la aplicación para realizar búsquedas de candidatos y validar los resultados obtenidos. |
 | Coordinador(a) de Talento Humano | Usuario operativo | Ingresar las solicitudes de los clientes, consultar los candidatos recomendados y continuar el proceso de selección. |
 | Administrador del sistema | Administrador | Gestionar el acceso a la aplicación y realizar actividades de configuración y mantenimiento. |
+
+```mermaid
+flowchart TB
+    subgraph EXT[" "]
+        CLI["Cliente de Bee<br/><i>Entidad financiera</i>"]
+    end
+ 
+    subgraph USUARIOS["Usuarios internos · Talento Humano"]
+        DIR["Director(a) de<br/>Talento Humano"]
+        COORD["Coordinador(a) de<br/>Talento Humano"]
+        ADMIN["Administrador<br/>del sistema"]
+    end
+ 
+    BM(("BeeMatch<br/><b>Sistema propuesto</b>"))
+ 
+    subgraph SISTEMAS["Sistemas externos"]
+        OD[("OneDrive<br/>~200 hojas de vida")]
+        ENTRA["Microsoft Entra ID<br/>Directorio corporativo"]
+        IA["Servicio de<br/>Inteligencia Artificial"]
+    end
+ 
+    CLI -->|"Solicita perfil:<br/>rol, tecnologías, experiencia"| COORD
+ 
+    DIR -->|"Registra solicitudes<br/>y valida resultados"| BM
+    COORD -->|"Registra solicitudes<br/>y preselecciona"| BM
+    ADMIN -->|"Gestiona usuarios<br/>y configuración"| BM
+ 
+    BM -->|"Top 5 de candidatos,<br/>coincidencias y ubicación del CV"| COORD
+    BM -->|"Top 5 de candidatos"| DIR
+ 
+    BM <-->|"Lee hojas de vida<br/><i>solo lectura</i>"| OD
+    BM <-->|"Autentica usuarios<br/>OAuth 2.0 / OIDC"| ENTRA
+    BM <-->|"Envía perfil y CV,<br/>recibe recomendaciones"| IA
+ 
+    COORD -->|"Entrega candidatos<br/>preseleccionados"| CLI
+ 
+    style BM fill:#F5C842,stroke:#1C1C1E,stroke-width:2px
+    style EXT fill:none,stroke:none
+```
+
+**El cliente de Bee no usa la aplicación.** Su solicitud llega al Coordinador por los
+canales habituales y es el Coordinador quien la registra en BeeMatch. Por eso la
+solución es de uso interno exclusivo.
 
 * **Contexto:**
 
