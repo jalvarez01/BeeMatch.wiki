@@ -8,4 +8,4 @@ _Reunión de seguimiento para el sprint 1._
 
 ### 06/09/2026: Reunión del equipo de desarrollo de BeeMatch
 
-<img width="1600" height="700" alt="WhatsApp Image 2026-09-06 at 19 32 10" src="https://github.com/user-attachments/assets/fc368961-8958-4a31-b4e8-1deaca80ef1b" />
+<img width="1500" height="700" alt="WhatsApp Image 2026-09-06 at 19 32 10" src="https://github.com/user-attachments/assets/fc368961-8958-4a31-b4e8-1deaca80ef1b" />
