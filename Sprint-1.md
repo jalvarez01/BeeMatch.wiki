@@ -17,3 +17,13 @@ _Reunión de seguimiento para el sprint 1._
 <img width="1470" height="956" alt="Screenshot 2026-09-09 at 11 12 26 PM" src="https://github.com/user-attachments/assets/755fb266-4260-4768-ba45-5e9f5f99a582" />
 
 _Reunión para coordinar la conexión a OneDrive._ 
+
+**NOTA:** Cambio de proveedor del repositorio de hojas de vida
+
+Durante el Sprint 1 no fue posible establecer la conexión con el OneDrive de Bee: el acceso por API requiere que el administrador del tenant registre una aplicación en Microsoft Entra ID, y esa gestión no pudo completarse dentro de la ventana del sprint.
+
+Para no bloquear el desarrollo, se implementó Google Drive como origen de las hojas de vida usando un repositorio propio del equipo.
+
+El cambio no afectó la arquitectura. El origen del repositorio quedó detrás de una interfaz común (RepositorioDocumentos), con dos implementaciones intercambiables: Microsoft Graph y Google Drive. El administrador elige el proveedor desde la pantalla de configuración, y el resto del sistema —indexación, motor de matching y búsquedas— es indiferente a cuál esté activo.
+
+Cuando Bee habilite el acceso a su tenant, conectar OneDrive es cuestión de registrar las credenciales en la aplicación. No requiere cambios de código.
