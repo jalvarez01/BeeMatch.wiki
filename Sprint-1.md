@@ -28,6 +28,10 @@ El cambio no afectó la arquitectura. El origen del repositorio quedó detrás d
 
 Cuando Bee habilite el acceso a su tenant, conectar OneDrive es cuestión de registrar las credenciales en la aplicación. No requiere cambios de código.
 
+
+***
+
+
 # **Entregable: Sprint 1**
 
 ## **Caso de Negocio**
@@ -69,11 +73,45 @@ Breve descripción del negocio para el cual se está trabajando
 ## Casos de Prueba
 **Completar para cada HU**
 
+### **HU-16: Lectura y sincronización de hojas de vida desde Google Drive**
+
+| ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
+|---|---|---|---|---|---|---|
+| HU-16-CP1 | Sincronización de la carpeta configurada de Google Drive con hojas de vida válidas.| 1. Ingresar a BeeMatch con un usuario administrados.<br>2. Ir a Configuración.<br>3. Verificar que Google Drive esté configurado.<br>4. Presionar “Sincronizar ahora”. | El sistema consulta la carpeta configurada de Google Drive y registra las hojas de vida disponibles, sin reportar CVs no procesables. | Se detectaron 30 documentos; 30 quedaron pendientes, 0 indexados y 0 no procesables. | PASS | La sincronización del repositorio funcionó correctamente. |
+| HU-16-CP2 | Detección de una nueva hoja de vida agregada al repositorio. | 1. Verificar que existan 30 documentos.<br>2. Agregar `CV_Prueba_Nuevo_BeeMatch.docx` a la carpeta de Drive.<br>3. Ir a "Configuración" y presionar "Sincronizar ahora".<br>4. Revisar el total de documentos detectados. | La nueva hoja de vida se incluye automáticamente en la siguiente sincronización, sin intervención manual de BeeMatch. | El número de documentos aumentó de 30 a 31 después de la sincronización. | PASS | Se comprobó la detección automática de un nuevo documento DOCX. |
+| HU-16-CP3 | Sincronización del repositorio con un archivo de formato no soportado. | 1. Agregar `Prueba_Formato_No_Soportado.txt` a la carpeta de Drive.<br>2. Ejecutar la sincronización.<br>3. Revisar el estado del repositorio. | El archivo no soportado se registra como _no procesable_, no se envía al proceso de indexación y la sincronización continúa con los demás documentos. | BeeMatch detectó 32 documentos: 31 quedaron pendientes por procesar y 1 fue registrado como no procesable. | PASS | El archivo .txt fue omitido del procesamiento posterior y la sincronización continuó correctamente sin afectar los demás documentos. |
+
+#### **Trazabilidad de criterios de aceptación**
+
+| Criterio de Aceptación | Caso de Prueba | Evidencia |
+|---|---|---|
+| El sistema accede a los documentos de la carpeta corporativa configurada al ejecutar una búsqueda. | HU-16-CP1 | Evidencia CP1 |
+| Las hojas de vida nuevas agregadas a Google Drive se incluyen en la siguiente sincronización sin intervención manual. | HU-16-CP2 | Evidencia CP2 |
+| Los archivos con formato no soportado se omiten y se registran como no procesados sin detener el proceso. | HU-16-CP3 | Evidencia CP3 |
+
+#### **Evidencias**
+
+* **Evidencia CP1:**
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/47d6da67-2767-450f-b85f-db92d58ececb" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/f5a8c836-c7e5-42df-9d8f-b5ef84b5904e" />
+
+* **Evidencia CP2:**
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/1cf19e54-8eab-48a8-82e6-626046f024c2" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/7fa182a9-0fe3-48f2-b17a-7c6369378baa" />
+
+* **Evidencia CP3:**
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/5c1ec18e-99d0-4036-a216-4d91ee961434" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/9698be00-adf3-44a7-bedb-423a97a8946a" />
+
+
+***
+
+
 ## Calidad del Software
 
 ### **Estándares de Nombramiento**
 **Completar aqui**
 
 ### **Análisis estático de código**
-**Completar aqui**
+**Completar aqui - branching strategy**
 
