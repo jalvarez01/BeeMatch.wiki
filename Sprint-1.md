@@ -27,3 +27,53 @@ Para no bloquear el desarrollo, se implementó Google Drive como origen de las h
 El cambio no afectó la arquitectura. El origen del repositorio quedó detrás de una interfaz común (RepositorioDocumentos), con dos implementaciones intercambiables: Microsoft Graph y Google Drive. El administrador elige el proveedor desde la pantalla de configuración, y el resto del sistema —indexación, motor de matching y búsquedas— es indiferente a cuál esté activo.
 
 Cuando Bee habilite el acceso a su tenant, conectar OneDrive es cuestión de registrar las credenciales en la aplicación. No requiere cambios de código.
+
+# **Entregable: Sprint 1**
+
+## **Caso de Negocio**
+
+### **Sección 1: Descripción del Negocio**
+
+#### Descripción del negocio: 
+Breve descripción del negocio para el cual se está trabajando
+
+#### Misión y Visión:
+* Dirección para el negocio a largo plazo.
+* Coherencia con la solución propuesta.
+* Claridad con la propuesta de valor
+
+### **Sección 2: Análisis del Mercado**
+
+#### Investigación del mercado:
+* Profundidad y amplitud de la investigación.
+* ¿Se muestran fuentes fiables y actualizadas?
+
+#### Segmentación del mercado:
+* Claridad en la segmentación del mercado.
+* ¿Se identifican segmentos específicos y sus necesidades?
+
+#### Clientes Objetivo
+* Comprensión profunda de los clientes objetivo.
+* ¿Se muestran insights relevantes sobre sus comportamientos y preferencias?
+
+### **Sección 3: Producto o Servicio**
+
+#### Descripción del producto o servicio:
+* Claridad en la descripción de las características y funcionalidades.
+* ¿Se muestra cómo el producto / servicio resuelve el problema del cliente?
+
+#### Propuesta de valor:
+* Claridad en la propuesta de valor.
+* ¿Se destacan los beneficios clave para el cliente?
+
+## Casos de Prueba
+**Completar para cada HU**
+
+## Calidad del Software
+
+### **Estándares de Nombramiento**
+**Completar aqui**
+
+### **Análisis estático de código**
+**Completar aqui**
+
