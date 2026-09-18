@@ -14,7 +14,7 @@ _Reunión de seguimiento para el sprint 1._
 
 ### 09/09/2026: Reunión interna de equipo de desarrollo de BeeMatch
 
-<img width="1470" height="956" alt="Screenshot 2026-09-09 at 11 12 26 PM" src="https://github.com/user-attachments/assets/755fb266-4260-4768-ba45-5e9f5f99a582" />
+<img width="1200" height="500" alt="Screenshot 2026-09-09 at 11 12 26 PM" src="https://github.com/user-attachments/assets/755fb266-4260-4768-ba45-5e9f5f99a582" />
 
 _Reunión para coordinar la conexión a OneDrive._ 
 
