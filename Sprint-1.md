@@ -28,6 +28,11 @@ El cambio no afectó la arquitectura. El origen del repositorio quedó detrás d
 
 Cuando Bee habilite el acceso a su tenant, conectar OneDrive es cuestión de registrar las credenciales en la aplicación. No requiere cambios de código.
 
+### 20/09/2026: Reunión con cliente **Bee Consultoría & Negocios**
+
+<img width="1200" height="500" alt="WhatsApp Image 2026-09-20 at 16 27 21" src="https://github.com/user-attachments/assets/8769bb9d-b3c9-47a6-b7d3-03c5a3fdbcbf" />
+
+_Se presentaron los avances de desarrollo de la aplicación y se obtuvo el visto bueno del cliente._
 
 ***
 
