@@ -108,8 +108,65 @@ Breve descripción del negocio para el cual se está trabajando
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/5c1ec18e-99d0-4036-a216-4d91ee961434" />
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/9698be00-adf3-44a7-bedb-423a97a8946a" />
 
+### **HU-18: Obtención del Top 5 de candidatos recomendados**
+
+| ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
+|---|---|---|---|---|---|---|
+| HU-18-CP1 | Búsqueda en la que más de cinco candidatos superan el nivel mínimo de afinidad. | 1. Ingresar a BeeMatch con un usuario coordinador.<br>2. Ir a "Nueva búsqueda".<br>3. Escribir en la descripción `ingeniero de sistemas` y dejar los demás campos vacíos.<br>4. Presionar "Buscar candidatos con IA". | El sistema muestra como máximo cinco candidatos, ordenados de mayor a menor afinidad. | Se mostraron 5 candidatos en orden descendente de afinidad: 80 %, 75 %, 75 %, 70 % y 60 %. El primero fue Ariel Ortiz Beltrán. | PASS | Se comprobó que el listado no supera los cinco candidatos aunque más perfiles califiquen. |
+| HU-18-CP2 | Visualización de los datos de cada candidato recomendado. | 1. Ejecutar la búsqueda de HU-18-CP1.<br>2. Revisar cada tarjeta del listado de resultados. | Cada candidato presenta su nombre, el rol identificado, las tecnologías encontradas y los años de experiencia. | Las 5 tarjetas mostraron los cuatro datos. Ejemplo: "Ariel Ortiz Beltrán · Científico de datos · 5 años de experiencia", con sus tecnologías (Python, JavaScript, C#, Java, SQL, entre otras). | PASS | En la primera ejecución las tarjetas mostraban "null · null años de experiencia" y ninguna tecnología, porque no se extraía el perfil de las hojas de vida. Se reportó como bug y se corrigió con la extracción del perfil por IA durante la indexación. |
+| HU-18-CP3 | Búsqueda en la que menos de cinco candidatos superan el nivel mínimo de afinidad. | 1. Ir a "Nueva búsqueda".<br>2. Descripción: `desarrollador backend con .NET y SQL para el sector financiero`.<br>3. Rol: `Desarrollador Backend`. Experiencia mínima: `5+ años`.<br>4. Tecnologías: `.NET` y `SQL`.<br>5. Presionar "Buscar candidatos con IA". | Solo se muestran los candidatos que superan el 60 % de afinidad, aunque sean menos de cinco. | Se mostró 1 candidato: Yosdani Tabares Silverio (Backend Developer .Net Core, 11 años de experiencia), con 100 % de afinidad. | PASS | La búsqueda incluye experiencia mínima. Antes de la corrección, cualquier búsqueda con experiencia mínima devolvía cero candidatos porque los años no declarados descalificaban al candidato. |
+| HU-18-CP4 | Búsqueda en la que ningún candidato supera el nivel mínimo de afinidad. | 1. Ir a "Nueva búsqueda".<br>2. Descripción: `especialista en sistemas heredados para migracion de mainframe`.<br>3. Tecnologías: `COBOL` y `Mainframe`.<br>4. Presionar "Buscar candidatos con IA". | La búsqueda finaliza sin candidatos y muestra el mensaje "Ningún candidato superó el nivel mínimo de afinidad", sin mostrar un error. | La búsqueda finalizó con 0 candidatos y mostró el mensaje "Ningún candidato superó el nivel mínimo de afinidad", indicando que se analizaron 30 hojas de vida. No se presentó ningún error. | PASS | El sistema informa el resultado vacío y sugiere ampliar los criterios. |
+| HU-18-CP5 | Tiempo de entrega del resultado del análisis. | 1. Ejecutar la búsqueda de HU-18-CP1.<br>2. Medir el tiempo desde que se presiona "Buscar candidatos con IA" hasta que aparece el listado.<br>3. Consultar la duración registrada por el sistema en `GET /busquedas/{busqueda_id}`. | El resultado se entrega en menos de 2 minutos. | El sistema registró 30,5 s de análisis (`duracion_ms: 30468`). Medido en el navegador, desde "Buscar" hasta ver el listado: 37 s (CP1), 39 s (CP3) y 26 s (CP4). | PASS | En la primera ejecución la búsqueda no terminaba: cada búsqueda volvía a indexar las 30 hojas de vida (282 s) porque las fechas de Google Drive y de la base de datos no coincidían por la zona horaria. Tras la corrección, la sincronización previa tarda 1,9 s. |
+
+#### **Trazabilidad de criterios de aceptación**
+
+| Criterio de Aceptación | Caso de Prueba | Evidencia |
+|---|---|---|
+| El sistema muestra hasta cinco candidatos ordenados de mayor a menor afinidad. | HU-18-CP1 | Evidencia CP1 |
+| Cada resultado presenta el nombre del candidato, el rol identificado, las tecnologías encontradas y los años de experiencia. | HU-18-CP2 | Evidencia CP2 |
+| Si hay menos de cinco candidatos que superan el mínimo de afinidad se muestran únicamente los que califican. | HU-18-CP3, HU-18-CP4 | Evidencia CP3, Evidencia CP4 |
+| El resultado del análisis se entrega en menos de 2 minutos. | HU-18-CP5 | Evidencia CP5 |
+
+#### **Errores encontrados durante la ejecución**
+
+| Error | Caso de Prueba | Estado |
+|---|---|---|
+| Las tarjetas mostraban "null · null años de experiencia" y ninguna tecnología. | HU-18-CP2 | Corregido |
+| Las búsquedas con experiencia mínima devolvían cero candidatos. | HU-18-CP3 | Corregido |
+| La búsqueda no terminaba porque cada búsqueda reindexaba todo el repositorio. | HU-18-CP5 | Corregido |
+
+#### **Evidencias**
+
+* **Evidencia CP1:**
+<img width="600" height="350" alt="CP1_top5_ordenado" src="https://github.com/user-attachments/assets/efce4ea0-1e9a-484c-be46-7e626c06586a" />
+
+
+* **Evidencia CP2:**
+
+<img width="600" height="350" alt="CP2_datos_tarjeta_1" src="https://github.com/user-attachments/assets/3b171881-0a8a-4045-8562-b252171b935e" />
+
+<img width="600" height="350" alt="CP2_datos_tarjeta_2" src="https://github.com/user-attachments/assets/45655f69-4c67-4527-996b-b1ce9b399a88" />
+
+
+* **Evidencia CP3:**
+
+<img width="600" height="350" alt="CP3_menos_de_cinco" src="https://github.com/user-attachments/assets/4e945a66-ec94-4203-8ee6-c3ebfdfaa4a7" />
+
+
+* **Evidencia CP4:**
+
+<img width="600" height="350" alt="CP4_ninguno_califica" src="https://github.com/user-attachments/assets/2436cb51-1a49-463b-8de6-89d5f30dd8a6" />
+
+* **Evidencia CP5:**
+
+<img width="600" height="350" alt="CP5_duracion_api" src="https://github.com/user-attachments/assets/6e5d709d-a5b8-4fa1-9cb4-8e3d190fc952" />
+
 
 ***
+
+
+
+
 
 
 ## Calidad del Software
