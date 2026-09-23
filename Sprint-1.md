@@ -34,8 +34,13 @@ Cuando Bee habilite el acceso a su tenant, conectar OneDrive es cuestión de reg
 
 _Se presentaron los avances de desarrollo de la aplicación y se obtuvo el visto bueno del cliente._
 
-***
+### 22/09/2026: Reunión interna de equipo de desarrollo de BeeMatch
 
+<img width="3024" height="1964" alt="WhatsApp Image 2026-09-22 at 22 31 44" src="https://github.com/user-attachments/assets/48cea210-1b09-4a5a-87f5-0935ea49b4b4" />
+
+_Últimos ajustes antes de la última reunión con el cliente_
+
+***
 
 # **Entregable: Sprint 1**
 
