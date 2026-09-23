@@ -1,4 +1,4 @@
-# **Ceremonias**
+## **Ceremonias**
 
 ### 23/08/2026: Reunión del equipo de desarrollo de BeetMatch
 
@@ -44,30 +44,42 @@ _Últimos ajustes antes de la última reunión con el cliente_
 
 # **Entregable: Sprint 1**
 
-## **Caso de Negocio**
+## Caso de Negocio
 
-### **Sección 1: Descripción del Negocio**
+### Sección 1: Descripción del Negocio
 
-#### Descripción del negocio
+##}3# Descripción del negocio
  
-Bee Consultoría y Negocios S.A.S. es una empresa colombiana de tecnología que, entre
-sus líneas de negocio, ofrece servicios de **Staff Augmentation**: suministra talento
-técnico especializado a sus clientes, principalmente entidades del sector financiero,
-para complementar sus equipos de desarrollo de forma ágil y sin los costos de
-contratación directa.
+**BeeMatch** es un asistente inteligente de preselección de talento, desarrollado
+como producto interno de **Bee Consultoria & Negocios**, una firma de tecnología
+colombiana especializada en transformación digital, inteligencia de negocios e
+inteligencia artificial, con presencia en Colombia y equipo distribuido en
+Argentina, Bolivia y Venezuela.
  
-El área de Talento Humano de Bee gestiona un repositorio corporativo de
-aproximadamente 200 hojas de vida, organizado por perfiles profesionales. Hoy, cuando
-un cliente solicita un recurso con características específicas, el proceso de
-búsqueda es manual: el coordinador revisa individualmente las hojas de vida para
-validar rol, tecnologías, experiencia y, en algunos casos, conocimientos del sector
-bancario. Ese proceso toma entre 15 minutos y una hora por solicitud.
+Bee ofrece, entre sus siete líneas de servicio, **Staffing y Talento como Servicio
+(TaaS)**: suministrar profesionales altamente calificados a sus clientes —
+principalmente de banca, seguros y retail — bajo esquemas flexibles. El corazón de
+ese servicio es un proceso de búsqueda y selección de talento que hoy es manual: el
+área de Talento Humano administra un repositorio de aproximadamente 200 hojas de
+vida, y cuando un cliente solicita un recurso con características específicas, un
+coordinador revisa las hojas de vida una por una para validar rol, tecnologías,
+experiencia y conocimientos del sector. Ese proceso toma entre 15 minutos y una
+hora por solicitud.
  
-BeeMatch nace como un producto interno de Bee para resolver ese cuello de botella:
-un asistente que usa inteligencia artificial para analizar el repositorio y
-recomendar, en minutos, los candidatos con mayor afinidad frente a una solicitud.
+BeeMatch nace para resolver ese cuello de botella. Es una aplicación web de uso
+interno que permite describir el perfil solicitado en lenguaje natural, analiza con
+IA las hojas de vida del repositorio, y devuelve los cinco candidatos con mayor
+afinidad, con una explicación verificable de cada coincidencia y la ubicación del
+documento. BeeMatch no reemplaza al reclutador: le entrega en menos de dos minutos
+una preselección explicada, para que dedique su criterio a decidir en vez de a
+buscar.
+ 
+En términos de negocio, BeeMatch es un producto de tipo *software de apoyo a la
+decisión* (decision-support) para el mercado de IT Staffing, construido inicialmente
+para un cliente interno (Bee) pero con una arquitectura que no depende de la
+infraestructura específica de Bee.
 
-### Misión
+#### Misión
  
 Ser aliados comprometidos con nuestros clientes en la solución de sus retos tecnológicos y de negocios, privilegiando la inclusión social, la innovación y el trabajo colaborativo.
  
@@ -85,53 +97,162 @@ Ser el aliado estratégico preferido en Latinoamérica, reconocidos como referen
 * Desarrollo
 * Responsabilidad
 
-#### Propuesta de valor
+#### Coherencia con la propuesta de valor
  
-Para el área de Talento Humano de Bee, BeeMatch reduce de horas a minutos el tiempo
-de preselección, sin necesidad de migrar el repositorio existente de OneDrive/Google
-Drive ni de capacitación extensa, y con una explicación verificable de por qué cada
-candidato fue recomendado — no una caja negra.
+BeeMatch hereda y aplica, hacia adentro, el mismo principio que Bee declara en su
+portafolio para la IA aplicada a procesos: *"Automatizar no es reemplazar personas,
+es liberar su talento para transformar el futuro."* Esa frase es, en la práctica, la
+justificación de negocio de las decisiones de arquitectura de BeeMatch: el motor de
+matching prioriza precisión y explicabilidad sobre automatización total
+(RNF26–RNF30), y el reclutador conserva siempre la decisión final — BeeMatch
+recomienda, no descarta.
 
-#### Coherencia con la solución propuesta
- 
-Bee construye su marca sobre una metodología de cuatro fases —Estrategia & IA,
-Arraigo Tecnológico, Despliegue Ágil, Éxito Continuo— y sobre la idea explícita de
-que no cree en "soluciones genéricas". BeeMatch sigue ese mismo estándar hacia
-adentro: el motor de matching prioriza precisión y explicabilidad sobre
-automatización total, y el reclutador conserva la decisión final en
-todo momento — BeeMatch recomienda, no descarta. Es coherente con una empresa que le
-vende a sus clientes "calidad garantizada" e "IA Generativa aplicada" (como lo
-comunican en la sección de Kuaia): la misma exigencia de calidad se aplica al
-sistema que usan puertas adentro.
 
 ### **Sección 2: Análisis del Mercado**
 
-#### Investigación del mercado:
-* Profundidad y amplitud de la investigación.
-* ¿Se muestran fuentes fiables y actualizadas?
+#### Investigación de mercado
+ 
+BeeMatch opera en el mercado de **IT Staffing** (suministro de talento tecnológico),
+un sector global en crecimiento sostenido impulsado por la escasez de talento
+especializado y la transformación digital. Las cifras que enmarcan la oportunidad:
+ 
+| Indicador | Valor | Relevancia para BeeMatch |
+|---|---|---|
+| Tamaño del mercado mundial de IT Staffing (2026) | US$127,8 mil millones | Mercado grande y consolidado donde la eficiencia del proceso de selección es una ventaja competitiva |
+| Proyección 2031 | US$152,5 mil millones | Crecimiento sostenido: el problema que BeeMatch resuelve no es coyuntural |
+| CAGR 2026–2031 | 3,6% | Crecimiento estable del mercado base |
+| Contratación temporal y por contrato | 63,2% del mercado | Predomina el modelo flexible de talento — exactamente el modelo TaaS de Bee, donde la velocidad de preselección es crítica |
+| Perfiles de desarrollo de software | 37,1% del mercado | El segmento principal, y el foco de las hojas de vida que BeeMatch analiza |
+| CAGR de perfiles de IA generativa | 11,8% | El tipo de perfil de más rápido crecimiento, con vocabulario técnico nuevo que un matching por IA maneja mejor que una búsqueda por palabra clave |
+| Organizaciones en Colombia con dificultad para encontrar talento tecnológico | 61% | Confirma que el problema que ataca BeeMatch es real y local, no importado |
+| Empleadores en Colombia que planean contratar talento tecnológico en Q4 2026 | 65% | Demanda activa en el mercado inmediato de Bee |
+ 
+*Fuentes: Mordor Intelligence y Experis/ManpowerGroup Colombia, 2026.*
+ 
+La lectura de negocio para BeeMatch es directa: en un mercado donde el 63,2% de la
+contratación es flexible y el 61% de las organizaciones colombianas ya batalla para
+encontrar talento tecnológico, la ventaja competitiva de una firma de Staffing como
+Bee está en la **velocidad y precisión con que preselecciona**. Cada hora que un
+coordinador gasta revisando hojas de vida a mano es tiempo que no dedica a cerrar la
+vacante antes que la competencia. BeeMatch ataca precisamente ese punto.
 
-#### Segmentación del mercado:
-* Claridad en la segmentación del mercado.
-* ¿Se identifican segmentos específicos y sus necesidades?
-
-#### Clientes Objetivo
-* Comprensión profunda de los clientes objetivo.
-* ¿Se muestran insights relevantes sobre sus comportamientos y preferencias?
+#### Segmentación del mercado
+ 
+El mercado de una herramienta de preselección como BeeMatch se segmenta por el tipo
+de organización que necesita filtrar talento:
+ 
+| Segmento | Necesidad principal | ¿Lo atiende BeeMatch? |
+|---|---|---|
+| Firmas de Staffing especializadas en tecnología (como Bee) | Preseleccionar rápido sobre un repositorio propio, con criterio técnico y de dominio | **Sí — es el segmento primario, empezando por Bee** |
+| Firmas de Staffing generalistas | Matching de cualquier industria, alto volumen | Parcial: la arquitectura sirve, pero BeeMatch está optimizado para dominio técnico/bancario |
+| Departamentos internos de RRHH de grandes empresas | Contratación directa, no tercerizada | Fuera de foco actual |
+| Portales de empleo masivos | Millones de CV, autoservicio del candidato | Fuera de alcance (BeeMatch está dimensionado para ~200–1.000 CV) |
+ 
+Dentro del segmento primario, BeeMatch tiene un nicho especialmente defendible: el
+**Staffing para Core Bancario**. Bee ya opera un Centro de Competencias especializado
+en COBIS (Serverless y On Premise), con Staffing Especializado que suministra
+*"perfiles técnicos con experiencia validada en COBIS y otros cores bancarios"*. Ese
+vocabulario de dominio —cores bancarios, canales, medios de pago— es difícil de
+capturar con una búsqueda por palabra clave y es justo donde el matching semántico de
+BeeMatch aporta más valor frente a competidores genéricos (Manatal, iCIMS, Recruit
+CRM, documentados en el Sprint 0).
+ 
+#### Clientes objetivo
+ 
+El cliente objetivo de BeeMatch es el **área de Talento Humano de una firma de
+Staffing tecnológico**, y en concreto, para esta primera versión, el de Bee: la
+Directora de Talento Humano, los Coordinadores de Talento Humano y el Administrador
+del sistema. Los candidatos y los clientes finales de Bee no son usuarios de
+BeeMatch.
+ 
+Comportamientos y preferencias de ese cliente objetivo, según lo levantado en la
+entrevista del Sprint 0 con Dyanna Tabares (Directora de Talento Humano de Bee):
+ 
+- Prefieren describir el perfil que buscan en lenguaje natural, tal como se lo
+  comunica el cliente, antes que llenar formularios estructurados extensos.
+- Necesitan justificar su elección de candidatos frente al cliente final, por lo que
+  valoran una explicación verificable más que un puntaje sin contexto.
+- No quieren aprender una herramienta compleja: el proceso actual, aunque lento, es
+  simple. La adopción depende de que BeeMatch sea igual de simple, pero más rápido.
+- Manejan datos personales de candidatos y son sensibles al cumplimiento de la Ley
+  1581 de 2012 — punto que salió explícitamente en la reunión de acuerdos.
 
 ### **Sección 3: Producto o Servicio**
 
-#### Descripción del producto o servicio:
-* Claridad en la descripción de las características y funcionalidades.
-* ¿Se muestra cómo el producto / servicio resuelve el problema del cliente?
+#### Descripción del producto
+ 
+BeeMatch es un asistente inteligente de preselección de talento, de uso interno.
+Sus funcionalidades principales, según el backlog del proyecto:
+ 
+- Registro de la solicitud en lenguaje natural, complementado con criterios
+  estructurados (HU-08, HU-09)
+- Sincronización de solo lectura con el repositorio de hojas de vida — Google Drive
+  en esta versión, con OneDrive disponible por diseño (HU-05, HU-16)
+- Extracción y estructuración automática del contenido de cada CV (HU-17)
+- Cálculo de un puntaje de afinidad y generación del Top 5 de candidatos (HU-18)
+- Explicación en lenguaje natural de las coincidencias, distinguiendo entre "no
+  evidenciado" y "el candidato no lo tiene" (HU-19)
+- Historial, preselección y exportación para compartir (HU-13, HU-24, HU-25)
 
-#### Propuesta de valor:
-* Claridad en la propuesta de valor.
-* ¿Se destacan los beneficios clave para el cliente?
+#### Cómo resuelve el problema del cliente
+ 
+El problema del cliente (el área de Talento Humano de Bee) es que revisar ~200 hojas
+de vida a mano consume entre 15 minutos y una hora por solicitud y depende de la
+experiencia individual del reclutador. BeeMatch reduce ese tiempo a menos de dos
+minutos (RNF01) y estandariza el criterio de búsqueda, sin quitarle al reclutador la
+decisión final. Es el mismo patrón de negocio que Bee ya valida en su línea de
+Aseguramiento de Calidad con IA —acelerar con IA un proceso manual sin sacrificar
+rigor—, aplicado esta vez a la preselección de talento.
+ 
+#### Propuesta de valor
+ 
+- **Velocidad:** de hasta una hora a menos de dos minutos por búsqueda.
+- **Sin migración de datos:** BeeMatch lee el repositorio existente, no lo duplica
+  (RF01, RNF14) — no hay curva de adopción de una nueva plataforma de almacenamiento.
+- **Explicabilidad verificable:** cada recomendación señala el fragmento exacto del
+  CV que la sustenta, y nunca afirma que un candidato carece de una habilidad solo
+  porque el documento no la menciona (RNF26–RNF28).
+- **Especialización de dominio:** a diferencia de Manatal, iCIMS o Recruit CRM, el
+  motor entiende terminología del sector bancario (cores, canales digitales, medios
+  de pago), el nicho donde Bee ya compite con su Centro de Competencias.
+- **Independencia del origen:** el repositorio quedó detrás de una interfaz común, de
+  modo que cambiar de Google Drive a OneDrive (o al sistema de otro cliente futuro)
+  es configuración, no reescritura — lo que hace a BeeMatch ofrecible más allá de Bee.
 
-## Casos de Prueba
+### Casos de Prueba
 **Completar para cada HU**
 
-### **HU-16: Lectura y sincronización de hojas de vida desde Google Drive**
+#### **HU-05: Configuración de la conexión con el repositorio de hojas de vida**
+
+| ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
+|---|---|---|---|---|---|---|
+| HU-05-CP1 | Registro y validación de una conexión con credenciales válidas. | 1. Ingresar a BeeMatch con un usuario administrador.<br>2. Ir a "Configuración".<br>3. Seleccionar el proveedor Google Drive.<br>4. Cargar el archivo de credenciales de la cuenta de servicio y el ID de la carpeta.<br>5. Presionar "Probar conexión". | El sistema indica que la conexión fue exitosa y muestra la cantidad de hojas de vida detectadas en la carpeta configurada. | El sistema mostró "Conexión exitosa. Se detectaron 30 hojas de vida en la carpeta indicada." | PASS | Verificado contra un repositorio real de Google Drive, no simulado. |
+| HU-05-CP2 | Registro de una conexión con credenciales inválidas. | 1. Ir a "Configuración".<br>2. Ingresar un Client Secret incorrecto o una credencial revocada.<br>3. Presionar "Probar conexión". | El sistema muestra el motivo del error sin guardar la configuración, y la conexión previamente registrada (si existía) permanece intacta. | El sistema devolvió `guardado: false` con el mensaje "Credenciales inválidas" y el detalle específico del error de autenticación. La configuración anterior no se modificó. | PASS | Se verificó explícitamente que la configuración previa no se sobrescribe ante un fallo. |
+| HU-05-CP3 | Verificación de que las credenciales quedan cifradas. | 1. Registrar una conexión válida.<br>2. Consultar directamente la tabla de configuración en la base de datos. | El campo de credenciales no contiene el secreto en texto plano; la API tampoco lo devuelve en claro. | El campo `credenciales_cifradas` almacena un valor cifrado (Fernet/AES); la respuesta de la API muestra el secreto enmascarado (`••••••••••••`). | PASS | Se confirmó revisando la base de datos SQLite directamente con una consulta SQL. |
+| HU-05-CP4 | Actualización de la carpeta configurada sin reescribir el secreto. | 1. Con una conexión ya registrada, ir a "Configuración".<br>2. Cambiar únicamente el ID de la carpeta, dejando el campo de credenciales vacío.<br>3. Presionar "Guardar configuración". | El sistema reutiliza la credencial ya almacenada y actualiza solo la carpeta. | La configuración se actualizó con la nueva carpeta sin solicitar de nuevo las credenciales. | PASS | Confirma que el flujo no obliga a reintroducir el secreto para cambios menores. |
+
+#### Trazabilidad de criterios de aceptación
+ 
+| Criterio de Aceptación | Caso de Prueba | Evidencia |
+|---|---|---|
+| El administrador puede registrar las credenciales y la ruta de la carpeta de hojas de vida. | HU-05-CP1, HU-05-CP4 | Evidencia CP1, Evidencia CP4 |
+| Las credenciales se almacenan de forma cifrada. | HU-05-CP3 | Evidencia CP3 |
+| La opción "Probar conexión" indica si la conexión fue exitosa y cuántos documentos se detectaron. | HU-05-CP1 | Evidencia CP1 |
+| Si las credenciales son inválidas se muestra el motivo del error sin sobrescribir la configuración anterior. | HU-05-CP2 | Evidencia CP2 |
+| Las búsquedas de los usuarios utilizan la ruta configurada como origen de las hojas de vida. | Cubierto indirectamente por HU-16-CP1 y HU-18-CP1, que ya evidencian que la sincronización y las búsquedas usan la carpeta configurada. | — |
+ 
+#### Evidencias
+
+- **Evidencia CP1:** captura de "Probar conexión" mostrando el mensaje de éxito con
+  el conteo de 30 documentos.
+- **Evidencia CP2:** captura del mensaje de error con las credenciales inválidas
+  (tienes esto de cuando revocamos la llave por accidente).
+- **Evidencia CP3:** captura de la consulta SQL mostrando el campo cifrado, o del
+  JSON de respuesta con el secreto enmascarado.
+- **Evidencia CP4:** captura del formulario de configuración con el campo de
+  credenciales vacío y el guardado exitoso.
+
+#### **HU-16: Lectura y sincronización de hojas de vida desde Google Drive**
 
 | ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
 |---|---|---|---|---|---|---|
@@ -161,7 +282,7 @@ sistema que usan puertas adentro.
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/5c1ec18e-99d0-4036-a216-4d91ee961434" />
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/9698be00-adf3-44a7-bedb-423a97a8946a" />
 
-### **HU-18: Obtención del Top 5 de candidatos recomendados**
+#### **HU-18: Obtención del Top 5 de candidatos recomendados**
 
 | ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
 |---|---|---|---|---|---|---|
@@ -217,16 +338,79 @@ sistema que usan puertas adentro.
 
 ***
 
-
-
-
-
-
-## Calidad del Software
-
-### **Estándares de Nombramiento**
-**Completar aqui**
-
-### **Análisis estático de código**
-**Completar aqui - branching strategy**
-
+### Estándares de Nombramiento
+ 
+BeeMatch sigue dos convenciones oficiales, una por cada lenguaje del stack:
+ 
+**Backend (Python):** [PEP 8](https://peps.python.org/pep-0008/), la guía de estilo
+oficial de Python. En concreto:
+- `snake_case` para funciones, variables y módulos (`crear_usuario`, `hoja_de_vida_repo.py`)
+- `PascalCase` para clases (`SolicitudService`, `HojaDeVidaModel`)
+- `UPPER_SNAKE_CASE` para constantes (`TOP_N_RESULTADOS`, `ESTADO_PROCESADA`)
+- Sufijo `Model` para entidades ORM, `Repository` para repositorios, `Service` para
+  servicios de dominio — un patrón consistente que hace predecible dónde vive cada
+  responsabilidad (capas `api → domain/services → infrastructure`)
+**Frontend (TypeScript/React):** la convención oficial recomendada por la [guía de
+estilo de React](https://react.dev/learn/thinking-in-react) y el ecosistema
+TypeScript:
+- `PascalCase` para componentes y archivos de página (`Dashboard.tsx`, `NuevaBusqueda.tsx`)
+- `camelCase` para funciones, variables y hooks (`obtenerDashboard`, `useState`)
+- Un archivo por página bajo `pages/`, un archivo por endpoint agrupado bajo `api/`
+**Dominio del negocio:** los nombres de entidades, variables y mensajes de error
+están en español (`Solicitud`, `HojaDeVida`, `Coincidencia`, `NO_EVIDENCIADO`),
+porque el proyecto es para un cliente colombiano y el vocabulario del negocio —tal
+como lo usa Talento Humano de Bee— debe reflejarse en el código para que cualquier
+desarrollador nuevo entienda el dominio sin traducir mentalmente.
+ 
+**Justificación:** seguir PEP 8 y las convenciones de React en vez de inventar un
+estándar propio reduce la fricción para cualquiera que se una al proyecto con
+experiencia previa en estos lenguajes, y permite usar herramientas de análisis
+estático estándar de la comunidad sin configuración adicional.
+ 
+### Análisis Estático de Código
+ 
+**[VERIFICAR — instalar si aún no está hecho]** Backend con **Ruff**, frontend con
+**ESLint**. Si no están configurados todavía, esto es lo pendiente más urgente de
+este bloque:
+ 
+```bash
+# Backend
+pip install ruff
+ruff check backend/
+ruff format backend/    # formateador automático, corrige estilo sin intervención manual
+```
+ 
+```bash
+# Frontend (ya viene con create-vite + template react-ts)
+cd frontend
+npm run lint
+```
+ 
+**Por qué Ruff:** es el linter/formateador más rápido para Python (escrito en Rust),
+reemplaza en una sola herramienta lo que antes eran Flake8 + isort + Black, y aplica
+PEP 8 por defecto sin configuración adicional — coincide exactamente con el estándar
+de nombramiento ya elegido.
+ 
+**Por qué ESLint:** es el estándar de facto en el ecosistema React/TypeScript, viene
+preconfigurado por Vite con las reglas recomendadas para React + TS, y detecta tanto
+errores de estilo como problemas reales (hooks mal usados, dependencias faltantes en
+`useEffect`).
+ 
+**Corrección automática:** ambas herramientas soportan `--fix` (ESLint) o `format`
+(Ruff), por lo que gran parte de los errores de estilo se resuelven sin intervención
+manual — esto responde directamente al punto de la rúbrica sobre formateadores de
+código con corrección automática.
+ 
+### Branching Strategy
+ 
+BeeMatch usa una variante simple de **GitHub Flow**: una rama larga `main` (o
+`development` como integración) y una rama de trabajo por integrante
+(`juanjobranch`, `helenbranch`, `jerobranch`, `josebranch`, `vivibranch`), con merge
+hacia la rama principal cuando el trabajo está probado.
+ 
+**Por qué esta estrategia y no Git Flow completo:** Git Flow (con ramas `develop`,
+`release`, `hotfix` separadas) está pensado para proyectos con ciclos de release
+formales y múltiples versiones en producción simultáneamente. Un equipo de 5 personas
+entregando por sprint no tiene ese problema: una rama de integración y una rama por
+persona es suficiente para evitar que el trabajo de uno bloquee al de otro, sin la
+sobrecarga de proceso de Git Flow completo.
