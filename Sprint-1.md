@@ -230,6 +230,8 @@ rigor—, aplicado esta vez a la preselección de talento.
 | HU-05-CP2 | Registro de una conexión con credenciales inválidas. | 1. Ir a "Configuración".<br>2. Ingresar un Client Secret incorrecto o una credencial revocada.<br>3. Presionar "Probar conexión". | El sistema muestra el motivo del error sin guardar la configuración, y la conexión previamente registrada (si existía) permanece intacta. | El sistema devolvió `guardado: false` con el mensaje "Credenciales inválidas" y el detalle específico del error de autenticación. La configuración anterior no se modificó. | PASS | Se verificó explícitamente que la configuración previa no se sobrescribe ante un fallo. |
 | HU-05-CP3 | Verificación de que las credenciales quedan cifradas. | 1. Registrar una conexión válida.<br>2. Consultar directamente la tabla de configuración en la base de datos. | El campo de credenciales no contiene el secreto en texto plano; la API tampoco lo devuelve en claro. | El campo `credenciales_cifradas` almacena un valor cifrado (Fernet/AES); la respuesta de la API muestra el secreto enmascarado (`••••••••••••`). | PASS | Se confirmó revisando la base de datos SQLite directamente con una consulta SQL. |
 | HU-05-CP4 | Actualización de la carpeta configurada sin reescribir el secreto. | 1. Con una conexión ya registrada, ir a "Configuración".<br>2. Cambiar únicamente el ID de la carpeta, dejando el campo de credenciales vacío.<br>3. Presionar "Guardar configuración". | El sistema reutiliza la credencial ya almacenada y actualiza solo la carpeta. | La configuración se actualizó con la nueva carpeta sin solicitar de nuevo las credenciales. | PASS | Confirma que el flujo no obliga a reintroducir el secreto para cambios menores. |
+| HU-05-CP5 | Registro de una conexión cuyas credenciales son válidas pero la carpeta no existe o no fue compartida con la cuenta de servicio. | 1. Ir a "Configuración".<br>2. Cargar un archivo de credenciales válido.<br>3. Escribir el ID de una carpeta inexistente, o el de una carpeta que no se compartió con la cuenta de servicio.<br>4. Presionar "Probar conexión". | El sistema distingue el motivo —carpeta no encontrada frente a sin permiso de lectura— y lo explica en español, sin guardar la configuración ni alterar la anterior. | _Por ejecutar_ | — | Distinto de CP2: allí la credencial era inválida; aquí es correcta y lo que falla es la ruta o el permiso sobre ella. |
+| HU-05-CP6 | La carpeta configurada es la que realmente usan las búsquedas. | 1. Con la conexión registrada sobre la carpeta A, ejecutar una búsqueda y anotar cuántas hojas de vida se analizaron.<br>2. Ir a "Configuración" y cambiar el ID al de una carpeta B con contenido distinto.<br>3. Guardar y sincronizar.<br>4. Ejecutar la misma búsqueda. | La segunda búsqueda analiza las hojas de vida de la carpeta B y no las de la A: el origen de los datos es la ruta registrada, no una ruta fija en el código. | _Por ejecutar_ | — | Es la evidencia directa del criterio que hoy figura como cubierto indirectamente. |
 
 #### Trazabilidad de criterios de aceptación
  
@@ -237,9 +239,10 @@ rigor—, aplicado esta vez a la preselección de talento.
 |---|---|---|
 | El administrador puede registrar las credenciales y la ruta de la carpeta de hojas de vida. | HU-05-CP1, HU-05-CP4 | Evidencia CP1, Evidencia CP4 |
 | Las credenciales se almacenan de forma cifrada. | HU-05-CP3 | Evidencia CP3 |
-| La opción "Probar conexión" indica si la conexión fue exitosa y cuántos documentos se detectaron. | HU-05-CP1 | Evidencia CP1 |
+| La opción "Probar conexión" indica si la conexión fue exitosa y cuántos documentos se detectaron. | HU-05-CP1, HU-05-CP5 | Evidencia CP1, Evidencia CP5 |
 | Si las credenciales son inválidas se muestra el motivo del error sin sobrescribir la configuración anterior. | HU-05-CP2 | Evidencia CP2 |
-| Las búsquedas de los usuarios utilizan la ruta configurada como origen de las hojas de vida. | Cubierto indirectamente por HU-16-CP1 y HU-18-CP1, que ya evidencian que la sincronización y las búsquedas usan la carpeta configurada. | — |
+| Las búsquedas de los usuarios utilizan la ruta configurada como origen de las hojas de vida. | HU-05-CP6 | Evidencia CP6 |
+
  
 #### Evidencias
 
@@ -251,6 +254,10 @@ rigor—, aplicado esta vez a la preselección de talento.
   JSON de respuesta con el secreto enmascarado.
 - **Evidencia CP4:** captura del formulario de configuración con el campo de
   credenciales vacío y el guardado exitoso.
+- **Evidencia CP5:** captura del mensaje que distingue carpeta no encontrada de
+  carpeta sin permiso de lectura, con la configuración anterior intacta.
+- **Evidencia CP6:** capturas de las dos búsquedas, antes y después de cambiar la
+  carpeta, mostrando que cambian las hojas de vida analizadas.
 
 #### **HU-16: Lectura y sincronización de hojas de vida desde Google Drive**
 
@@ -368,45 +375,83 @@ experiencia previa en estos lenguajes, y permite usar herramientas de análisis
 estático estándar de la comunidad sin configuración adicional.
  
 ### Análisis Estático de Código
- 
-**[VERIFICAR — instalar si aún no está hecho]** Backend con **Ruff**, frontend con
-**ESLint**. Si no están configurados todavía, esto es lo pendiente más urgente de
-este bloque:
- 
+
+El proyecto usa **Ruff** en el backend y **ESLint** en el frontend. Ambos están
+instalados, configurados y en uso; su configuración está versionada en
+`ruff.toml` (raíz) y `frontend/eslint.config.js`.
+
 ```bash
 # Backend
-pip install ruff
-ruff check backend/
-ruff format backend/    # formateador automático, corrige estilo sin intervención manual
-```
- 
-```bash
-# Frontend (ya viene con create-vite + template react-ts)
+.venv/bin/ruff check .          # revisa
+.venv/bin/ruff check . --fix    # corrige lo que se puede corregir solo
+.venv/bin/ruff format .         # formatea
+
+# Frontend
 cd frontend
 npm run lint
+npm run lint -- --fix
 ```
- 
-**Por qué Ruff:** es el linter/formateador más rápido para Python (escrito en Rust),
-reemplaza en una sola herramienta lo que antes eran Flake8 + isort + Black, y aplica
-PEP 8 por defecto sin configuración adicional — coincide exactamente con el estándar
-de nombramiento ya elegido.
- 
-**Por qué ESLint:** es el estándar de facto en el ecosistema React/TypeScript, viene
-preconfigurado por Vite con las reglas recomendadas para React + TS, y detecta tanto
-errores de estilo como problemas reales (hooks mal usados, dependencias faltantes en
-`useEffect`).
- 
-**Corrección automática:** ambas herramientas soportan `--fix` (ESLint) o `format`
-(Ruff), por lo que gran parte de los errores de estilo se resuelven sin intervención
-manual — esto responde directamente al punto de la rúbrica sobre formateadores de
-código con corrección automática.
- 
+
+**Por qué Ruff:** es el linter y formateador más rápido para Python —está escrito
+en Rust— y reemplaza en una sola herramienta lo que antes eran Flake8, isort y
+Black. Aplica PEP 8 por defecto, que es justamente el estándar de nombramiento
+que el proyecto ya había adoptado.
+
+**Por qué ESLint:** es el estándar de facto en React y TypeScript. Detecta tanto
+errores de estilo como problemas reales: hooks mal usados, dependencias
+faltantes en `useEffect` y variables sin utilizar.
+
+#### Configuración adoptada y por qué
+
+Las reglas por defecto no sirven tal cual en este proyecto, así que la
+configuración documenta cada desviación:
+
+| Decisión | Motivo |
+|---|---|
+| Ancho de línea 110 en vez de 88 | El dominio está en español y los identificadores del negocio son largos (`reemplazar_habilidades`, `ESTADO_NO_PROCESABLE`). Con 88 habría que partir líneas que se leen mejor enteras. |
+| `Depends(...)` y `exigir_rol(...)` exentos de B008 | Llamar una función en el valor por defecto de un parámetro es **la** forma de inyectar dependencias en FastAPI, no el descuido que esa regla persigue. Sin esta excepción el linter marcaba 103 parámetros de los routers. |
+| Regla UP045 desactivada (`Optional[str]` → `str \| None`) | Las dos formas son correctas y el proyecto usa `Optional` de manera consistente. Reescribir 200 anotaciones no corrige ningún defecto. |
+| `react-hooks/set-state-in-effect` como aviso, no error | Todas las pantallas cargan sus datos con un `useEffect` que llama al API y guarda el resultado en el estado. Cambiarlo es rediseñar la capa de datos, no ajustar estilo. Queda visible como aviso. |
+
+#### Resultados de la primera ejecución
+
+**Backend (Ruff 0.16.8):** la primera corrida reportó **357 hallazgos**. Tras
+configurar las excepciones justificadas arriba quedaron **80 hallazgos reales**,
+de los cuales **41 se corrigieron automáticamente** con `ruff check --fix`
+—importaciones desordenadas o sin usar, `datetime.timezone.utc` en vez de
+`datetime.UTC`, archivos sin salto de línea final, `typing.Callable` en vez de
+`collections.abc.Callable`—. La suite de pruebas siguió pasando sin cambios
+después de la corrección automática.
+
+Quedan **39 hallazgos pendientes**, que exigen criterio humano y no se corrigen
+solos:
+
+| Regla | Cantidad | Qué señala |
+|---|---|---|
+| B904 | 21 | Relanzar una excepción dentro de un `except` sin `from`, lo que oculta la causa original en el rastreo. |
+| E501 | 12 | Líneas que superan los 110 caracteres. |
+| B905 | 6 | `zip()` sin `strict=`: si las dos listas tienen distinto largo, la más larga se recorta en silencio. |
+
+**Frontend (ESLint 10):** **0 errores y 2 avisos**, ambos de
+`react-hooks/set-state-in-effect`, en `Solicitudes.tsx` y `Resultados.tsx`.
+
+#### Corrección automática
+
+Ambas herramientas corrigen sin intervención manual: `ruff check --fix` y
+`ruff format` en el backend, `npm run lint -- --fix` en el frontend. La evidencia
+concreta son los **41 hallazgos que Ruff corrigió solo** en 23 archivos, sin
+romper ninguna de las 109 pruebas.
+
 ### Branching Strategy
  
-BeeMatch usa una variante simple de **GitHub Flow**: una rama larga `main` (o
-`development` como integración) y una rama de trabajo por integrante
-(`juanjobranch`, `helenbranch`, `jerobranch`, `josebranch`, `vivibranch`), con merge
-hacia la rama principal cuando el trabajo está probado.
+BeeMatch usa una variante simple de **GitHub Flow**: una rama de integración,
+`development`, y una rama de trabajo por integrante (`juanjobranch`,
+`helenbranch`, `jerobranch`, `josebranch`, `vivibranch`). Cada quien trabaja en la
+suya y la integra mediante **pull request** hacia `development` cuando el trabajo
+está probado; `main` guarda lo entregado al cierre de cada sprint.
+
+Durante el Sprint 1 se integraron por este camino los PR #32 a #41, uno por cada
+historia terminada.
  
 **Por qué esta estrategia y no Git Flow completo:** Git Flow (con ramas `develop`,
 `release`, `hotfix` separadas) está pensado para proyectos con ciclos de release
