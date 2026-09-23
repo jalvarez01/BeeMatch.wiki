@@ -2,7 +2,7 @@
 
 ### 23/08/2026: Reunión del equipo de desarrollo de BeetMatch
 
-<img width="1600" height="500" alt="WhatsApp Image 2026-08-23 at 8 10 40 PM" src="https://github.com/user-attachments/assets/62f58402-97d8-4a01-8878-c71eb4104e92" />
+<img width="1200" height="500" alt="WhatsApp Image 2026-08-23 at 8 10 40 PM" src="https://github.com/user-attachments/assets/62f58402-97d8-4a01-8878-c71eb4104e92" />
 
 _Reunión de seguimiento para el sprint 1._ 
 
@@ -36,7 +36,7 @@ _Se presentaron los avances de desarrollo de la aplicación y se obtuvo el visto
 
 ### 22/09/2026: Reunión interna de equipo de desarrollo de BeeMatch
 
-<img width="3024" height="1964" alt="WhatsApp Image 2026-09-22 at 22 31 44" src="https://github.com/user-attachments/assets/48cea210-1b09-4a5a-87f5-0935ea49b4b4" />
+<img width="1200" height="500" alt="WhatsApp Image 2026-09-22 at 22 31 44" src="https://github.com/user-attachments/assets/48cea210-1b09-4a5a-87f5-0935ea49b4b4" />
 
 _Últimos ajustes antes de la última reunión con el cliente_
 
