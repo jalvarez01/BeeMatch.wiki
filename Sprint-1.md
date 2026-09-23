@@ -43,13 +43,61 @@ _Se presentaron los avances de desarrollo de la aplicación y se obtuvo el visto
 
 ### **Sección 1: Descripción del Negocio**
 
-#### Descripción del negocio: 
-Breve descripción del negocio para el cual se está trabajando
+#### Descripción del negocio
+ 
+Bee Consultoría y Negocios S.A.S. es una empresa colombiana de tecnología que, entre
+sus líneas de negocio, ofrece servicios de **Staff Augmentation**: suministra talento
+técnico especializado a sus clientes, principalmente entidades del sector financiero,
+para complementar sus equipos de desarrollo de forma ágil y sin los costos de
+contratación directa.
+ 
+El área de Talento Humano de Bee gestiona un repositorio corporativo de
+aproximadamente 200 hojas de vida, organizado por perfiles profesionales. Hoy, cuando
+un cliente solicita un recurso con características específicas, el proceso de
+búsqueda es manual: el coordinador revisa individualmente las hojas de vida para
+validar rol, tecnologías, experiencia y, en algunos casos, conocimientos del sector
+bancario. Ese proceso toma entre 15 minutos y una hora por solicitud.
+ 
+BeeMatch nace como un producto interno de Bee para resolver ese cuello de botella:
+un asistente que usa inteligencia artificial para analizar el repositorio y
+recomendar, en minutos, los candidatos con mayor afinidad frente a una solicitud.
 
-#### Misión y Visión:
-* Dirección para el negocio a largo plazo.
-* Coherencia con la solución propuesta.
-* Claridad con la propuesta de valor
+### Misión
+ 
+Ser aliados comprometidos con nuestros clientes en la solución de sus retos tecnológicos y de negocios, privilegiando la inclusión social, la innovación y el trabajo colaborativo.
+ 
+#### Visión
+ 
+Ser el aliado estratégico preferido en Latinoamérica, reconocidos como referentes de la industria por el alto potencial de nuestro talento, la calidad del servicio y la mejor relación costo/beneficio.
+
+#### Valores de Bee
+
+* Excelencia
+* Innovación
+* Integridad
+* Transparencia
+* Colaboración
+* Desarrollo
+* Responsabilidad
+
+#### Propuesta de valor
+ 
+Para el área de Talento Humano de Bee, BeeMatch reduce de horas a minutos el tiempo
+de preselección, sin necesidad de migrar el repositorio existente de OneDrive/Google
+Drive ni de capacitación extensa, y con una explicación verificable de por qué cada
+candidato fue recomendado — no una caja negra.
+
+#### Coherencia con la solución propuesta
+ 
+Bee construye su marca sobre una metodología de cuatro fases —Estrategia & IA,
+Arraigo Tecnológico, Despliegue Ágil, Éxito Continuo— y sobre la idea explícita de
+que no cree en "soluciones genéricas". BeeMatch sigue ese mismo estándar hacia
+adentro: el motor de matching prioriza precisión y explicabilidad sobre
+automatización total, y el reclutador conserva la decisión final en
+todo momento — BeeMatch recomienda, no descarta. Es coherente con una empresa que le
+vende a sus clientes "calidad garantizada" e "IA Generativa aplicada" (como lo
+comunican en la sección de Kuaia): la misma exigencia de calidad se aplica al
+sistema que usan puertas adentro.
 
 ### **Sección 2: Análisis del Mercado**
 
