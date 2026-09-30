@@ -236,11 +236,11 @@ rigor—, aplicado esta vez a la preselección de talento.
 
 | Criterio de Aceptación | Caso de Prueba | Evidencia |
 |---|---|---|
-| El administrador puede registrar las credenciales y la ruta de la carpeta de hojas de vida. | HU-05-CP1, HU-05-CP3 | Evidencia CP1, Evidencia CP3 |
-| Las credenciales se almacenan de forma cifrada. | HU-05-CP2 | Evidencia CP2 |
-| La opción "Probar conexión" indica si la conexión fue exitosa y cuántos documentos se detectaron. | HU-05-CP1, HU-05-CP4 | Evidencia CP1, Evidencia CP4 |
-| Si las credenciales son inválidas se muestra el motivo del error sin sobrescribir la configuración anterior. | HU-05-CP1 | Evidencia CP1 |
-| Las búsquedas de los usuarios utilizan la ruta configurada como origen de las hojas de vida. | Sin caso asignado | — |
+| Dado un administrador en la pantalla de Configuración, cuando registra las credenciales y la ruta de la carpeta de hojas de vida y guarda la configuración, el sistema debe almacenar la conexión. | HU-05-CP1, HU-05-CP3 | Evidencia CP1, Evidencia CP3 |
+| Dado que se registró una conexión, cuando el sistema guarda las credenciales, debe almacenarlas de forma cifrada y no devolverlas en claro. | HU-05-CP2 | Evidencia CP2 |
+| Dado un administrador con una conexión por validar, cuando presiona "Probar conexión", el sistema debe indicar si la conexión fue exitosa y cuántos documentos se detectaron. | HU-05-CP1, HU-05-CP4 | Evidencia CP1, Evidencia CP4 |
+| Dado un administrador con credenciales inválidas, cuando presiona "Probar conexión", el sistema debe mostrar el motivo del error sin sobrescribir la configuración anterior. | HU-05-CP1 | Evidencia CP1 |
+| Dado un usuario con la conexión ya configurada, cuando ejecuta una búsqueda, el sistema debe usar la ruta configurada como origen de las hojas de vida. | Sin caso asignado | — |
 
 HU-05-CP5 (OpenAI) no cubre un criterio de aceptación; respalda RNF10.
 
