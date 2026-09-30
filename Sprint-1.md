@@ -246,17 +246,19 @@ HU-05-CP5 (OpenAI) no cubre un criterio de aceptación; respalda RNF10.
 
 #### Evidencias
 
-- **Evidencia CP1:** capturas de la consola de Google Cloud (Drive API habilitada, cuenta de
-  servicio `beematch-lector` y métricas de solicitudes), de "Probar conexión" con el mensaje de
-  éxito y el conteo de documentos, y del rechazo con la llave eliminada.
-- **Evidencia CP2:** captura de la consulta SQL mostrando el campo cifrado, o del
-  JSON de respuesta con el secreto enmascarado.
-- **Evidencia CP3:** captura del formulario de configuración con el campo de
-  credenciales vacío y el guardado exitoso.
-- **Evidencia CP4:** captura del mensaje que distingue carpeta no encontrada de
-  carpeta sin permiso de lectura, con la configuración anterior intacta.
-- **Evidencia CP5:** capturas del panel "Usage" de OpenAI antes y después de la búsqueda, y de
-  `git check-ignore .env` junto con el prefijo de la clave.
+- **Evidencia CP1:** 
+<img width="1327" height="1004" alt="image" src="https://github.com/user-attachments/assets/1fc67e13-df58-470b-beff-da24d9328e27" />
+
+- **Evidencia CP2:** 
+<img width="1624" height="960" alt="image" src="https://github.com/user-attachments/assets/c5f2642f-8f19-4e24-932a-804bda4cce35" />
+
+- **Evidencia CP3:** 
+<img width="1325" height="1002" alt="image" src="https://github.com/user-attachments/assets/bcc845ea-ef06-4e15-a0c2-0383b5c617aa" />
+
+- **Evidencia CP4:**
+
+- **Evidencia CP5:** 
+<img width="1319" height="999" alt="image" src="https://github.com/user-attachments/assets/8b87a702-df3b-4a9e-9070-9cfd04fbf052" />
 
 #### **HU-16: Lectura y sincronización de hojas de vida desde Google Drive**
 
