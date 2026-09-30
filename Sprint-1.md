@@ -226,38 +226,37 @@ rigor—, aplicado esta vez a la preselección de talento.
 
 | ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
 |---|---|---|---|---|---|---|
-| HU-05-CP1 | Registro y validación de una conexión con credenciales válidas. | 1. Ingresar a BeeMatch con un usuario administrador.<br>2. Ir a "Configuración".<br>3. Seleccionar el proveedor Google Drive.<br>4. Cargar el archivo de credenciales de la cuenta de servicio y el ID de la carpeta.<br>5. Presionar "Probar conexión". | El sistema indica que la conexión fue exitosa y muestra la cantidad de hojas de vida detectadas en la carpeta configurada. | El sistema mostró "Conexión exitosa. Se detectaron 30 hojas de vida en la carpeta indicada." | PASS | Verificado contra un repositorio real de Google Drive, no simulado. |
-| HU-05-CP2 | Registro de una conexión con credenciales inválidas. | 1. Ir a "Configuración".<br>2. Ingresar un Client Secret incorrecto o una credencial revocada.<br>3. Presionar "Probar conexión". | El sistema muestra el motivo del error sin guardar la configuración, y la conexión previamente registrada (si existía) permanece intacta. | El sistema devolvió `guardado: false` con el mensaje "Credenciales inválidas" y el detalle específico del error de autenticación. La configuración anterior no se modificó. | PASS | Se verificó explícitamente que la configuración previa no se sobrescribe ante un fallo. |
-| HU-05-CP3 | Verificación de que las credenciales quedan cifradas. | 1. Registrar una conexión válida.<br>2. Consultar directamente la tabla de configuración en la base de datos. | El campo de credenciales no contiene el secreto en texto plano; la API tampoco lo devuelve en claro. | El campo `credenciales_cifradas` almacena un valor cifrado (Fernet/AES); la respuesta de la API muestra el secreto enmascarado (`••••••••••••`). | PASS | Se confirmó revisando la base de datos SQLite directamente con una consulta SQL. |
-| HU-05-CP4 | Actualización de la carpeta configurada sin reescribir el secreto. | 1. Con una conexión ya registrada, ir a "Configuración".<br>2. Cambiar únicamente el ID de la carpeta, dejando el campo de credenciales vacío.<br>3. Presionar "Guardar configuración". | El sistema reutiliza la credencial ya almacenada y actualiza solo la carpeta. | La configuración se actualizó con la nueva carpeta sin solicitar de nuevo las credenciales. | PASS | Confirma que el flujo no obliga a reintroducir el secreto para cambios menores. |
-| HU-05-CP5 | Registro de una conexión cuyas credenciales son válidas pero la carpeta no existe o no fue compartida con la cuenta de servicio. | 1. Ir a "Configuración".<br>2. Cargar un archivo de credenciales válido.<br>3. Escribir el ID de una carpeta inexistente, o el de una carpeta que no se compartió con la cuenta de servicio.<br>4. Presionar "Probar conexión". | El sistema distingue el motivo —carpeta no encontrada frente a sin permiso de lectura— y lo explica en español, sin guardar la configuración ni alterar la anterior. | _Por ejecutar_ | — | Distinto de CP2: allí la credencial era inválida; aquí es correcta y lo que falla es la ruta o el permiso sobre ella. |
-| HU-05-CP6 | La carpeta configurada es la que realmente usan las búsquedas. | 1. Con la conexión registrada sobre la carpeta A, ejecutar una búsqueda y anotar cuántas hojas de vida se analizaron.<br>2. Ir a "Configuración" y cambiar el ID al de una carpeta B con contenido distinto.<br>3. Guardar y sincronizar.<br>4. Ejecutar la misma búsqueda. | La segunda búsqueda analiza las hojas de vida de la carpeta B y no las de la A: el origen de los datos es la ruta registrada, no una ruta fija en el código. | _Por ejecutar_ | — | Es la evidencia directa del criterio que hoy figura como cubierto indirectamente. |
+| HU-05-CP1 | Conexión con Google Drive mediante la API de Google, verificada desde la consola de Google Cloud, incluida una llave eliminada que debe rechazarse. | 1. Abrir la consola de Google Cloud (proyecto `beematch-508419`) y mostrar en "APIs y servicios" que la Google Drive API está habilitada.<br>2. En "IAM y administración → Cuentas de servicio", mostrar la cuenta `beematch-lector` y su llave activa.<br>3. Ingresar a BeeMatch como administrador, ir a "Configuración", seleccionar Google Drive y cargar el archivo de credenciales y el ID de la carpeta.<br>4. Presionar "Probar conexión".<br>5. Volver a la consola, a "APIs y servicios → Google Drive API → Métricas", y mostrar las solicitudes hechas por la cuenta de servicio.<br>6. En la consola, crear una llave de prueba para la cuenta y eliminarla; en BeeMatch intentar "Probar conexión" con el archivo de esa llave ya eliminada. | BeeMatch indica que la conexión fue exitosa y muestra la cantidad de hojas de vida detectadas; la consola de Google refleja las solicitudes de la cuenta de servicio a la Drive API. Con la llave eliminada, el sistema muestra el motivo del error sin guardar la configuración y la conexión previamente registrada permanece intacta. | _Por ejecutar_ | — | Une la conexión válida (criterios 1 y 3) con el rechazo de credenciales inválidas (criterio 4), esta vez comprobadas contra la consola de Google. El archivo `.json` de la llave de prueba se borra del equipo después de la captura. |
+| HU-05-CP2 | Verificación de que las credenciales quedan cifradas. | 1. Registrar una conexión válida.<br>2. Consultar directamente la tabla de configuración en la base de datos. | El campo de credenciales no contiene el secreto en texto plano; la API tampoco lo devuelve en claro. | El campo `credenciales_cifradas` almacena un valor cifrado (Fernet/AES); la respuesta de la API muestra el secreto enmascarado (`••••••••••••`). | PASS | Se confirmó revisando la base de datos SQLite directamente con una consulta SQL. |
+| HU-05-CP3 | Actualización de la carpeta configurada sin reescribir el secreto. | 1. Con una conexión ya registrada, ir a "Configuración".<br>2. Cambiar únicamente el ID de la carpeta, dejando el campo de credenciales vacío.<br>3. Presionar "Guardar configuración". | El sistema reutiliza la credencial ya almacenada y actualiza solo la carpeta. | La configuración se actualizó con la nueva carpeta sin solicitar de nuevo las credenciales. | PASS | Confirma que el flujo no obliga a reintroducir el secreto para cambios menores. |
+| HU-05-CP4 | Registro de una conexión cuyas credenciales son válidas pero la carpeta no existe o no fue compartida con la cuenta de servicio. | 1. Ir a "Configuración".<br>2. Cargar un archivo de credenciales válido.<br>3. Escribir el ID de una carpeta inexistente, o el de una carpeta que no se compartió con la cuenta de servicio.<br>4. Presionar "Probar conexión". | El sistema distingue el motivo —carpeta no encontrada frente a sin permiso de lectura— y lo explica en español, sin guardar la configuración ni alterar la anterior. | _Por ejecutar_ | — | Distinto de CP2: allí la credencial era inválida; aquí es correcta y lo que falla es la ruta o el permiso sobre ella. |
+| HU-05-CP5 | Conexión con el servicio de IA de OpenAI para generar los embeddings de las hojas de vida, con la clave fuera del código. | 1. Comprobar que `.env` está ignorado por Git (`git check-ignore .env`) y mostrar solo la longitud o el prefijo de `EMBEDDING_API_KEY`, nunca su valor.<br>2. En la plataforma de OpenAI, abrir "Usage" y anotar las solicitudes del modelo `text-embedding-3-small`.<br>3. En BeeMatch, ejecutar una búsqueda con la descripción `ingeniero de sistemas`.<br>4. Volver a "Usage" y comparar las solicitudes con las anotadas. | La búsqueda termina sin error, el consumo del modelo de embeddings aumenta en el panel de OpenAI y la clave no aparece en pantalla ni en el repositorio. | _Por ejecutar_ | — | No corresponde a un criterio de aceptación de HU-05; respalda RNF10 (claves fuera del código). El panel de OpenAI puede tardar unos minutos en reflejar el consumo. |
 
 #### Trazabilidad de criterios de aceptación
- 
+
 | Criterio de Aceptación | Caso de Prueba | Evidencia |
 |---|---|---|
-| El administrador puede registrar las credenciales y la ruta de la carpeta de hojas de vida. | HU-05-CP1, HU-05-CP4 | Evidencia CP1, Evidencia CP4 |
-| Las credenciales se almacenan de forma cifrada. | HU-05-CP3 | Evidencia CP3 |
-| La opción "Probar conexión" indica si la conexión fue exitosa y cuántos documentos se detectaron. | HU-05-CP1, HU-05-CP5 | Evidencia CP1, Evidencia CP5 |
-| Si las credenciales son inválidas se muestra el motivo del error sin sobrescribir la configuración anterior. | HU-05-CP2 | Evidencia CP2 |
-| Las búsquedas de los usuarios utilizan la ruta configurada como origen de las hojas de vida. | HU-05-CP6 | Evidencia CP6 |
+| El administrador puede registrar las credenciales y la ruta de la carpeta de hojas de vida. | HU-05-CP1, HU-05-CP3 | Evidencia CP1, Evidencia CP3 |
+| Las credenciales se almacenan de forma cifrada. | HU-05-CP2 | Evidencia CP2 |
+| La opción "Probar conexión" indica si la conexión fue exitosa y cuántos documentos se detectaron. | HU-05-CP1, HU-05-CP4 | Evidencia CP1, Evidencia CP4 |
+| Si las credenciales son inválidas se muestra el motivo del error sin sobrescribir la configuración anterior. | HU-05-CP1 | Evidencia CP1 |
+| Las búsquedas de los usuarios utilizan la ruta configurada como origen de las hojas de vida. | Sin caso asignado | — |
 
- 
+HU-05-CP5 (OpenAI) no cubre un criterio de aceptación; respalda RNF10.
+
 #### Evidencias
 
-- **Evidencia CP1:** captura de "Probar conexión" mostrando el mensaje de éxito con
-  el conteo de 30 documentos.
-- **Evidencia CP2:** captura del mensaje de error con las credenciales inválidas
-  (tienes esto de cuando revocamos la llave por accidente).
-- **Evidencia CP3:** captura de la consulta SQL mostrando el campo cifrado, o del
+- **Evidencia CP1:** capturas de la consola de Google Cloud (Drive API habilitada, cuenta de
+  servicio `beematch-lector` y métricas de solicitudes), de "Probar conexión" con el mensaje de
+  éxito y el conteo de documentos, y del rechazo con la llave eliminada.
+- **Evidencia CP2:** captura de la consulta SQL mostrando el campo cifrado, o del
   JSON de respuesta con el secreto enmascarado.
-- **Evidencia CP4:** captura del formulario de configuración con el campo de
+- **Evidencia CP3:** captura del formulario de configuración con el campo de
   credenciales vacío y el guardado exitoso.
-- **Evidencia CP5:** captura del mensaje que distingue carpeta no encontrada de
+- **Evidencia CP4:** captura del mensaje que distingue carpeta no encontrada de
   carpeta sin permiso de lectura, con la configuración anterior intacta.
-- **Evidencia CP6:** capturas de las dos búsquedas, antes y después de cambiar la
-  carpeta, mostrando que cambian las hojas de vida analizadas.
+- **Evidencia CP5:** capturas del panel "Usage" de OpenAI antes y después de la búsqueda, y de
+  `git check-ignore .env` junto con el prefijo de la clave.
 
 #### **HU-16: Lectura y sincronización de hojas de vida desde Google Drive**
 
