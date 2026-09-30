@@ -256,6 +256,8 @@ HU-05-CP5 (OpenAI) no cubre un criterio de aceptación; respalda RNF10.
 <img width="1325" height="1002" alt="image" src="https://github.com/user-attachments/assets/bcc845ea-ef06-4e15-a0c2-0383b5c617aa" />
 
 - **Evidencia CP4:**
+<img width="1322" height="1001" alt="image" src="https://github.com/user-attachments/assets/a59032e8-cc5e-4b9b-a690-780a070a9ad9" />
+
 
 - **Evidencia CP5:** 
 <img width="1319" height="999" alt="image" src="https://github.com/user-attachments/assets/8b87a702-df3b-4a9e-9070-9cfd04fbf052" />
