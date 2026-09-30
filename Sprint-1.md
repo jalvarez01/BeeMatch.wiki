@@ -254,11 +254,16 @@ HU-05-CP5 (OpenAI) no cubre un criterio de aceptación; respalda RNF10.
 - **Evidencia CP2:**
 <img width="1624" height="960" alt="image" src="https://github.com/user-attachments/assets/c5f2642f-8f19-4e24-932a-804bda4cce35" />
 
-- **Evidencia CP3:** _Pendiente de captura: formulario con el campo de credenciales vacío y el guardado exitoso._
+- **Evidencia CP3:** 
+<img width="1318" height="989" alt="image" src="https://github.com/user-attachments/assets/84e13259-d8ce-40bc-8c65-5974355ac226" />
 
-- **Evidencia CP4:** _Pendiente de captura: mensaje "Carpeta no encontrada." con la configuración anterior intacta._
+- **Evidencia CP4:**
+<img width="1326" height="953" alt="image" src="https://github.com/user-attachments/assets/3fc0210b-c47f-4a8e-b3ab-7e5814fc80e4" />
 
-- **Evidencia CP5:** _Pendiente de captura: panel "Usage" de OpenAI antes y después de la búsqueda, y `git check-ignore .env`._
+
+- **Evidencia CP5:** 
+<img width="1322" height="905" alt="image" src="https://github.com/user-attachments/assets/2e3894a9-a8ae-4d2e-878c-4b12bd5e3946" />
+
 
 
 #### **HU-16: Lectura y sincronización de hojas de vida desde Google Drive**
