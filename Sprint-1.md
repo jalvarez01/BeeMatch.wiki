@@ -219,8 +219,11 @@ rigor—, aplicado esta vez a la preselección de talento.
   modo que cambiar de Google Drive a OneDrive (o al sistema de otro cliente futuro)
   es configuración, no reescritura — lo que hace a BeeMatch ofrecible más allá de Bee.
 
+
+***
+
+
 ### Casos de Prueba
-**Completar para cada HU**
 
 #### **HU-05: Configuración de la conexión con el repositorio de hojas de vida**
 
@@ -247,22 +250,21 @@ HU-05-CP5 (OpenAI) no cubre un criterio de aceptación; respalda RNF10.
 #### Evidencias
 
 - **Evidencia CP1:**
-<img width="1322" height="1001" alt="image" src="https://github.com/user-attachments/assets/a59032e8-cc5e-4b9b-a690-780a070a9ad9" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/a59032e8-cc5e-4b9b-a690-780a070a9ad9" />
 
-<img width="1327" height="1004" alt="image" src="https://github.com/user-attachments/assets/1fc67e13-df58-470b-beff-da24d9328e27" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/1fc67e13-df58-470b-beff-da24d9328e27" />
 
 - **Evidencia CP2:**
-<img width="1624" height="960" alt="image" src="https://github.com/user-attachments/assets/c5f2642f-8f19-4e24-932a-804bda4cce35" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/c5f2642f-8f19-4e24-932a-804bda4cce35" />
 
 - **Evidencia CP3:** 
-<img width="1318" height="989" alt="image" src="https://github.com/user-attachments/assets/84e13259-d8ce-40bc-8c65-5974355ac226" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/84e13259-d8ce-40bc-8c65-5974355ac226" />
 
 - **Evidencia CP4:**
-<img width="1326" height="953" alt="image" src="https://github.com/user-attachments/assets/3fc0210b-c47f-4a8e-b3ab-7e5814fc80e4" />
-
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/3fc0210b-c47f-4a8e-b3ab-7e5814fc80e4" />
 
 - **Evidencia CP5:** 
-<img width="1322" height="905" alt="image" src="https://github.com/user-attachments/assets/2e3894a9-a8ae-4d2e-878c-4b12bd5e3946" />
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/2e3894a9-a8ae-4d2e-878c-4b12bd5e3946" />
 
 
 
