@@ -1,8 +1,10 @@
 ## **Ceremonias**
 
-### DD/MM/2026: Reunión del equipo de desarrollo de BeeMatch
+### 18/20/2026: Reunión del equipo de desarrollo de BeeMatch
 
-_Descripción de la reunión._
+<img width="1600" height="862" alt="WhatsApp Image 2026-10-18 at 11 17 44" src="https://github.com/user-attachments/assets/8f458c40-a74f-45be-83f1-5fa88a77163c" />
+
+_._
 
 ### DD/MM/2026: Reunión con cliente **Bee Consultoría & Negocios**
 
