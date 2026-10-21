@@ -2,9 +2,9 @@
 
 ### 18/20/2026: Reunión del equipo de desarrollo de BeeMatch
 
-<img width="1600" height="862" alt="WhatsApp Image 2026-10-18 at 11 17 44" src="https://github.com/user-attachments/assets/8f458c40-a74f-45be-83f1-5fa88a77163c" />
+<img width="1200" height="500" alt="WhatsApp Image 2026-10-18 at 11 17 44" src="https://github.com/user-attachments/assets/8f458c40-a74f-45be-83f1-5fa88a77163c" />
 
-_._
+_Reunión de seguimiento para el sprint 2._
 
 ### DD/MM/2026: Reunión con cliente **Bee Consultoría & Negocios**
 
