@@ -8,7 +8,7 @@ _Reunión de seguimiento para el sprint 2._
 
 ### 21/20/2026
 
-/2026: Reunión con cliente **Bee Consultoría & Negocios**
+Reunión con cliente **Bee Consultoría & Negocios**
 
 <img width="1200" height="500" alt="WhatsApp Image 2026-10-21 at 15 33 52" src="https://github.com/user-attachments/assets/e1d0016c-1fec-4290-8262-bc72b724e055" />
 
