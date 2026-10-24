@@ -38,52 +38,75 @@ _Segunda versión del Caso de Negocio. En este sprint se desarrollan las seccion
 
 #### Supuestos y fuentes
 
-| Id | Supuesto o dato | Valor | Fuente y fecha |
+Moneda: pesos colombianos (COP). Las cifras marcadas como **Estimación del equipo** son supuestos declarados con su base; no son costos facturados. Los precios y tarifas externos se consultaron el 23/10/2026.
+
+| Id | Supuesto o dato | Valor | Fuente y base |
 |---|---|---|---|
-| S1 | Tasa de cambio USD a COP | 3.163,76 COP por USD | TRM oficial del 21/10/2026 reportada por [Portafolio](https://www.portafolio.co/economia/finanzas/precio-del-dolar-hoy-en-colombia-la-divisa-inicia-cerca-de-3-160-este-21-de-octubre-504832). Consultada el 23/10/2026. La TRM de los días 22 y 23 no se encontró: [PENDIENTE: confirmar en la Superintendencia Financiera]. |
-| S2 | Precio de `gpt-4o-mini` (modelo configurado en `.env.example`, variable `LLM_MODELO`) | 0,15 USD por millón de tokens de entrada y 0,60 USD por millón de salida | [Precios de la API de OpenAI](https://developers.openai.com/api/docs/pricing), nivel Standard. Consultado el 23/10/2026. La página no muestra la fecha de publicación de los precios. |
-| S3 | Precio de `text-embedding-3-small` (modelo configurado en `.env.example`, variable `EMBEDDING_MODELO`) | 0,02 USD por millón de tokens | La misma página de precios de OpenAI. Consultado el 23/10/2026. |
-| S4 | Salario mínimo mensual legal vigente 2026 (referencia del costo de personal) | 1.750.905 COP | Decreto 1469 de 2025, según [Consultorsalud](https://consultorsalud.com/aumento-del-salario-minimo-en-colombia-2026/). Una sola fuente (Siempre al Día) indica que el Consejo de Estado suspendió provisionalmente ese decreto el 12/02/2026 y que el decreto 0159 de 2026 mantiene el mismo valor: [PENDIENTE: verificar en el Diario Oficial o en el Ministerio del Trabajo]. |
-| S5 | Duración transcurrida del proyecto | 3 meses | Del acuerdo con el cliente (24/07/2026, wiki del Sprint 0) al 23/10/2026. |
+| S1 | Tasa de cambio USD a COP | 3.163,76 COP por USD | TRM oficial del 21/10/2026 reportada por [Portafolio](https://www.portafolio.co/economia/finanzas/precio-del-dolar-hoy-en-colombia-la-divisa-inicia-cerca-de-3-160-este-21-de-octubre-504832). La TRM de los días 22 y 23 no se encontró: [PENDIENTE: confirmar en la Superintendencia Financiera]. |
+| S2 | Precio de `gpt-4o-mini` (modelo configurado en `.env.example`, variable `LLM_MODELO`) | 0,15 USD por millón de tokens de entrada y 0,60 USD por millón de salida | [Precios de la API de OpenAI](https://developers.openai.com/api/docs/pricing), nivel Standard. La página no muestra la fecha de publicación de los precios. |
+| S3 | Precio de `text-embedding-3-small` (variable `EMBEDDING_MODELO`) | 0,02 USD por millón de tokens | La misma página de precios de OpenAI. |
+| S4 | Salario mínimo mensual legal vigente 2026 (contraste) | 1.750.905 COP | Decreto 1469 de 2025, según [Consultorsalud](https://consultorsalud.com/aumento-del-salario-minimo-en-colombia-2026/). Una sola fuente (Siempre al Día) indica que el Consejo de Estado suspendió provisionalmente ese decreto el 12/02/2026 y que el decreto 0159 de 2026 mantiene el valor: [PENDIENTE: verificar en el Diario Oficial o en el Ministerio del Trabajo]. |
+| S5 | Duración transcurrida del proyecto | 13 semanas (3 meses) | Del acuerdo con el cliente (24/07/2026, wiki del Sprint 0) al 23/10/2026: 91 días. |
 | S6 | Tokens de IA por búsqueda | Promedio de 17.455 de entrada y 1.245 de salida | Medición real: tabla `busquedas` de la base de desarrollo, 18 búsquedas completadas con `gpt-4o-mini` (consulta SQL del 23/10/2026). |
-| S7 | Costo de la API de Google Drive | 0 COP | [Límites de uso de la Drive API](https://developers.google.com/workspace/drive/api/guides/limits): "All standard use of the Google Drive API is available at no additional cost". Hay un umbral de 400.000.000 unidades de cuota por día y por proyecto; los cobros por exceder la cuota están planeados para más adelante en 2026. Página actualizada el 11/09/2026 y consultada el 23/10/2026. |
+| S7 | Costo de la API de Google Drive | 0 COP | [Límites de uso de la Drive API](https://developers.google.com/workspace/drive/api/guides/limits): "All standard use of the Google Drive API is available at no additional cost". Umbral de 400.000.000 unidades de cuota por día y por proyecto; los cobros por exceder la cuota están planeados para más adelante en 2026. Página actualizada el 11/09/2026. |
+| S8 | Salario de referencia de un desarrollador junior en Colombia | 2.806.818 COP al mes | [Indeed Colombia, sueldos de desarrollador junior](https://co.indeed.com/career/junior-developer/salaries): promedio base de 45 sueldos publicados en los últimos 36 meses, actualizado el 28/09/2026. Se usa para los 5 roles porque no se encontró una referencia por rol (Estimación del equipo). |
+| S9 | Jornada laboral semanal | 42 horas (182 horas al mes: 42 × 52 ÷ 12) | [Ley 2101 de 2021](https://funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166506), expedida el 15/07/2021. El artículo 2 modifica el artículo 161 del Código Sustantivo del Trabajo y fija la jornada ordinaria máxima en 42 horas semanales; el artículo 3 la implementa de forma gradual (47 horas a los 2 años, 46 a los 3 y luego 2 horas menos cada año hasta llegar a 42), lo que sitúa las 42 horas a partir del 15/07/2026. Respaldo: las noticias de [Blu Radio](https://www.bluradio.com/nacion/desde-el-15-de-julio-la-jornada-laboral-en-colombia-sera-de-42-horas-asi-operara-el-cambio-pr30) y [Portafolio](https://www.portafolio.co/economia/empleo/jornada-laboral-de-42-horas-estos-trabajadores-no-tendran-reduccion-desde-el-15-de-julio-de-2026-en-colombia-498103) confirman el cambio en esa fecha. La ley rige para las relaciones del Código Sustantivo del Trabajo; aquí se usa solo para convertir un salario mensual en tarifa por hora. |
+| S10 | Tarifa por hora de un integrante | 15.422 COP | 2.806.818 (S8) ÷ 182 (S9). Cálculo del equipo. |
+| S11 | Dedicación de cada integrante | 10 horas por semana durante 13 semanas = 130 horas (650 horas el equipo) | **Estimación del equipo.** Supuesto declarado; no se midió con commits ni pull requests. |
+| S12 | Valor de referencia de un portátil | 4.049.900 COP | [Falabella Colombia](https://www.falabella.com.co/falabella-co/shop/lenovo-ideapad-5): "Portátil IdeaPad Slim 5 Intel Core i5 16GB 512GB". La página muestra ese precio con un 40% de descuento sobre 6.799.900 COP y no muestra fecha. Es un equipo de referencia, no los equipos reales de los integrantes. |
+| S13 | Depreciación de equipos de cómputo | 20% anual (5 años en línea recta) | Tabla supletoria del artículo 137 del Estatuto Tributario según [Accounter](https://accounter.co/normatividad/conceptos/dian-senala-depreciacion-total-ano-adquisicion-para-activos-fijos-cuyo-costo-adquisicion-sea-inferior-50-uvt-no-resulta-aplicable-en-la-actualidad). Las fuentes encontradas son de 2017: [PENDIENTE: verificar con un contador que sigue vigente]. |
+| S14 | Hosting de la aplicación (configuración de `docker-compose.yml`) | Ver tabla de infraestructura | [Precios de App Platform](https://www.digitalocean.com/pricing/app-platform) y [de bases de datos administradas](https://www.digitalocean.com/pricing/managed-databases) de DigitalOcean. Las páginas no muestran fecha de vigencia. La compatibilidad con pgvector está documentada en [DigitalOcean](https://docs.digitalocean.com/products/vector-databases/postgresql/how-to/enable-pgvector/). |
+| S15 | Dominio `.com.co` | 17,70 USD al año | [Dynadot](https://www.dynadot.com/es/dominio/com.co): 17,70 USD por registro, renovación o transferencia. |
+| S16 | Registro de software ante la Dirección Nacional de Derecho de Autor | 0 COP | La [portada de la DNDA](https://www.derechodeautor.gov.co/es) dice que "el registro de obras, fonogramas, actos y contratos en Colombia es gratuito". La página de registro de software no menciona ninguna tarifa. [PENDIENTE: confirmar con la DNDA, info@derechodeautor.gov.co, que aplica también al software]. |
+| S17 | Soporte y mantenimiento | 8 horas al mes | **Estimación del equipo.** Supuesto declarado, sin base externa. |
+| S18 | GitHub, Docker Desktop y desplazamientos | 0 COP | **Estimación del equipo.** Se usaron planes sin costo y no se registraron desplazamientos: las ceremonias del Sprint 2 están documentadas con capturas de WhatsApp. [PENDIENTE: el equipo debe confirmar que no pagó ninguna licencia ni transporte]. |
 
 #### Presupuesto Pre-Operación
 
-Las filas con **[PENDIENTE]** no tienen todavía una fuente verificable; no se rellenan con estimaciones.
-
-| RUBROS | UNIDAD | COSTO UNITARIO | CANTIDAD | SUBTOTAL |
+| RUBROS | UNIDAD | COSTO UNITARIO (COP) | CANTIDAD | SUBTOTAL (COP) |
 |---|---|---|---|---|
-| **PERSONAL** (5 integrantes: Backend, Frontend, UX, Scrum Master y Tester) | hora | [PENDIENTE: tarifa por hora acordada] | [PENDIENTE: horas reales de cada integrante] | [PENDIENTE] |
-| _Referencia de techo, no es el costo real:_ 5 integrantes a tiempo completo con el salario mínimo (S4) durante 3 meses (S5) | integrante-mes | 1.750.905 | 15 | 26.263.575 |
-| **EQUIPOS** (computadores personales de los integrantes) | equipo | [PENDIENTE: valor o política de depreciación] | 5 | [PENDIENTE] |
-| **LICENCIAS** | | | | |
-| API de OpenAI, consumo medido por el sistema: 314.184 tokens de entrada y 22.403 de salida en 18 búsquedas (S2, S1) | tokens | 0,15 USD y 0,60 USD por millón | 336.587 | 0,061 USD (≈ 192 COP) |
-| API de OpenAI, cota según el panel de uso de OpenAI (dato aportado por el equipo: 417.288 tokens y 52 solicitudes; incluye lo que el sistema no registra) | tokens | entre 0,15 y 0,60 USD por millón | 417.288 | entre 0,063 y 0,250 USD (≈ 198 a 792 COP) |
-| Google Cloud: API de Google Drive con cuenta de servicio de solo lectura (S7) | mes | 0 | 1 | 0 |
-| GitHub, Docker Desktop, Redis y PostgreSQL | licencia | [PENDIENTE: confirmar el plan y el costo de cada uno] | | [PENDIENTE] |
-| **ACTIVOS DIGITALES** (servidor, dominio, certificado) | mes | [PENDIENTE: cotización del proveedor de hosting] | [PENDIENTE] | [PENDIENTE] |
-| **TRANSPORTE** | viaje | [PENDIENTE: confirmar si hubo desplazamientos] | [PENDIENTE] | [PENDIENTE] |
-| **REGISTRO DE PROPIEDAD INTELECTUAL** | trámite | [PENDIENTE: cotización] | [PENDIENTE] | [PENDIENTE] |
+| **PERSONAL** (5 integrantes: Backend, Frontend, UX, Scrum Master y Tester) | | | | **10.024.300** |
+| Horas de desarrollo y gestión (S10, S11) | hora | 15.422 | 650 | 10.024.300 |
+| **EQUIPOS** | | | | **1.012.475** |
+| Depreciación de 5 portátiles de referencia de 4.049.900 COP al 20% anual, durante 3 meses (S12, S13) | equipo-mes | 67.498,33 | 15 | 1.012.475 |
+| **LICENCIAS** | | | | **792** |
+| API de OpenAI: cota alta de 417.288 tokens según el panel de uso (dato aportado por el equipo) cobrados todos como salida de `gpt-4o-mini` (S2): 0,2504 USD | USD | 3.163,76 | 0,2504 | 792 |
+| Google Cloud, API de Google Drive (S7); GitHub y Docker Desktop (S18) | licencia | 0 | 1 | 0 |
+| **ACTIVOS DIGITALES** | | | | **230.480** |
+| Ambiente de despliegue para las pruebas de usabilidad, 1 mes (ver "Infraestructura mensual") | mes | 174.481 | 1 | 174.481 |
+| Dominio `.com.co`, primer año: 17,70 USD (S15, S1) | año | 55.999 | 1 | 55.999 |
+| **TRANSPORTE** (S18) | viaje | 0 | 0 | 0 |
+| **REGISTRO DE PROPIEDAD INTELECTUAL** (S16) | trámite | 0 | 1 | 0 |
 | **PUBLICIDAD** (BeeMatch es de uso interno exclusivo del área de Talento Humano de Bee, wiki del Sprint 0, sección "Público objetivo") | n/a | 0 | 0 | 0 |
-| **TOTAL** | | | | [PENDIENTE: depende de las filas pendientes] |
+| **TOTAL** | | | | **11.268.047** |
 
-**Cálculo del consumo medido.** 314.184 tokens de entrada × 0,15 USD ÷ 1.000.000 = 0,0471 USD; 22.403 tokens de salida × 0,60 USD ÷ 1.000.000 = 0,0134 USD; total 0,0606 USD × 3.163,76 COP = 191,6 COP. La cota del panel va desde cobrar todos los tokens como entrada (417.288 × 0,15 ÷ 1.000.000 = 0,0626 USD) hasta cobrarlos todos como salida (0,2504 USD). La diferencia entre el panel y el sistema (417.288 − 336.587 = 80.701 tokens) corresponde a solicitudes que el sistema no registra en `busquedas`, como los embeddings: [PENDIENTE: desglose desde el panel de OpenAI y captura como evidencia].
+**Referencia de contraste.** Si los 5 integrantes hubieran trabajado a tiempo completo con el salario mínimo (S4) durante los 3 meses (S5), el costo de personal sería de 5 × 3 × 1.750.905 = 26.263.575 COP, frente a los 10.024.300 COP estimados con la dedicación de S11 y la tarifa de S10.
+
+**Cálculo del consumo de OpenAI medido por el sistema.** 314.184 tokens de entrada × 0,15 USD ÷ 1.000.000 = 0,0471 USD; 22.403 tokens de salida × 0,60 USD ÷ 1.000.000 = 0,0134 USD; total 0,0606 USD, es decir, 191,6 COP en las 18 búsquedas registradas. El panel de OpenAI (dato aportado por el equipo) reporta 417.288 tokens en 52 solicitudes: la cota baja es 0,0626 USD (todo como entrada) y la alta 0,2504 USD (todo como salida), que es la que entra al presupuesto. La diferencia entre el panel y el sistema (417.288 − 336.587 = 80.701 tokens) corresponde a solicitudes que el sistema no registra en `busquedas`, como los embeddings: [PENDIENTE: desglose desde el panel de OpenAI y captura como evidencia].
 
 #### Presupuesto de la Operación
 
-Los componentes que hay que alojar salen de `docker-compose.yml`: base de datos PostgreSQL con pgvector, Redis, API, worker y frontend.
+**Infraestructura mensual.** Los componentes que hay que alojar salen de `docker-compose.yml`: PostgreSQL con pgvector, Redis, API, worker y frontend. La configuración elegida es **Estimación del equipo** sobre los precios de DigitalOcean (S14); no se midió el consumo real de memoria de cada componente: [PENDIENTE: medirlo antes de contratar].
+
+| Componente | Plan elegido | USD al mes | Base |
+|---|---|---|---|
+| API (FastAPI) | App Platform, contenedor compartido fijo de 1 vCPU y 1 GiB | 10,00 | Precio de la página (S14). |
+| Worker de la cola (RQ) | App Platform, contenedor compartido fijo de 1 vCPU y 1 GiB | 10,00 | La página cobra cada componente como un contenedor. |
+| Frontend (React) | App Platform, contenedor compartido fijo de 1 vCPU y 512 MiB | 5,00 | Precio de la página (S14). |
+| PostgreSQL con pgvector | Base de datos administrada, 1 vCPU y 1 GiB, con 10 GiB de almacenamiento | 15,15 | Precio de la página (S14). |
+| Redis | Valkey administrado (compatible con Redis según la página), 1 vCPU, 1 GiB y 10 GiB | 15,00 | Precio de la página (S14). La compatibilidad de RQ con Valkey no se probó. |
+| Dominio personalizado y certificado TLS | Incluidos en App Platform ("Bring your custom domain", "Automatic HTTPS") | 0,00 | Página de App Platform (S14). |
+| **Total infraestructura** | | **55,15** | ≈ 174.481 COP al mes (× 3.163,76). |
 
 ##### Costos Fijos
 
-| Rubro | Valor mensual |
-|---|---|
-| Servidor de aplicación (API, worker y Redis) | [PENDIENTE: cotización de hosting] |
-| Base de datos PostgreSQL con pgvector | [PENDIENTE: cotización] |
-| Dominio y certificado TLS | [PENDIENTE: cotización] |
-| Google Cloud: API de Google Drive (S7) | 0 |
-| Soporte y mantenimiento | [PENDIENTE: horas mensuales acordadas con Bee y tarifa] |
-| **Total costos fijos** | [PENDIENTE] |
+| Rubro | Valor mensual (COP) | Base |
+|---|---|---|
+| Infraestructura: contenedores, PostgreSQL y Redis | 174.481 | 55,15 USD × 3.163,76 (S1, S14). |
+| Dominio `.com.co` (17,70 USD al año ÷ 12) | 4.667 | S15. |
+| Google Cloud: API de Google Drive | 0 | S7. |
+| Soporte y mantenimiento: 8 horas al mes × 15.422 | 123.376 | S10, S17 (Estimación del equipo). |
+| **Total costos fijos** | **302.524** | |
 
 ##### Costos Variables
 
@@ -91,10 +114,10 @@ Los componentes que hay que alojar salen de `docker-compose.yml`: base de datos 
 |---|---|---|
 | Búsqueda de candidatos con IA (`gpt-4o-mini`), caso promedio | ≈ 10,6 COP por búsqueda (0,00337 USD) | 17.455 tokens de entrada × 0,15 USD + 1.245 de salida × 0,60 USD, por millón (S6, S2); × 3.163,76 COP (S1). |
 | Búsqueda de candidatos con IA, caso máximo observado | ≈ 15,1 COP por búsqueda (0,00479 USD) | 18.742 tokens de entrada y 3.291 de salida (máximos de las 18 búsquedas). |
-| Vectorización de las hojas de vida (`text-embedding-3-small`) | [PENDIENTE: el sistema no registra los tokens de embeddings; medirlos antes de estimar] | Hay 140 fragmentos de 1.079 caracteres de promedio para 30 hojas de vida indexadas (consulta SQL). |
-| Consultas a Google Drive (S7) | 0 COP | Uso estándar sin costo adicional, por debajo del umbral diario de la fuente. |
+| Vectorización de las hojas de vida | Entre 5 y 153 COP por los 30 documentos indexados (≤ 5 COP por hoja de vida) | El sistema no registra los tokens de embeddings. Cota con los 80.701 tokens que el panel de OpenAI muestra de más que el sistema (S2, S3): 0,0016 USD (≈ 5 COP) si todos fueran embeddings y 0,0484 USD (≈ 153 COP) si todos fueran salida de chat. |
+| Consultas a Google Drive | 0 COP | S7: uso estándar sin costo adicional, por debajo del umbral diario de la fuente. |
 
-**Lo que dicen los datos.** El dimensionamiento de la arquitectura preveía unos 30.000 tokens de entrada por búsqueda (README, sección "Cómo funciona"); la medición real da 17.455 en promedio, es decir, cerca del 58% de lo previsto. Con ese consumo, 100 búsquedas cuestan unos 1.065 COP en IA: el costo variable de IA es pequeño frente a los costos fijos, que dependen de las cotizaciones pendientes. El número de solicitudes mensuales de Bee no se conoce: [PENDIENTE: pedirlo a Bee].
+**Lo que dicen los datos.** El dimensionamiento de la arquitectura preveía unos 30.000 tokens de entrada por búsqueda (README, sección "Cómo funciona"); la medición real da 17.455 en promedio, cerca del 58% de lo previsto. Con ese consumo, 100 búsquedas cuestan unos 1.065 COP en IA, mientras que los costos fijos son de 302.524 COP al mes: la infraestructura y el soporte pesan más de 99% del costo mensual. El volumen de solicitudes mensuales de Bee no se conoce: [PENDIENTE: pedirlo a Bee]. Con ese dato el costo mensual será 302.524 COP más unos 10,6 COP por cada búsqueda.
 
 **Tiempo de respuesta medido (RNF01).** En las 18 búsquedas completadas, la duración fue de 3,3 s como mínimo, 17,2 s en promedio, 14,3 s de mediana y 45,5 s como máximo (columna `duracion_ms`). El máximo está por debajo de los 60 s del objetivo y de los 2 minutos del límite de RNF01. Con 18 datos no se calcula el percentil 95 formal; las pruebas se hicieron con 30 hojas de vida, no con las ~200 del repositorio real.
 
@@ -624,13 +647,13 @@ Las historias están integradas en `development` y en `main` (el pull request #5
 - Ejecución de las pruebas de usabilidad con usuarios de Bee (planeadas en este sprint).
 - Verificación manual de los criterios de interfaz y sus capturas.
 - Pruebas automáticas del frontend y ejecución de las pruebas en cada pull request.
-- Cotizaciones de hosting, soporte y demás rubros del presupuesto.
+- Validar con Bee el volumen mensual de solicitudes y su política de datos personales, y confirmar los precios de hosting con una cotización formal del proveedor.
 
 #### Para el profesor
 
 | Área | Descripción |
 |---|---|
 | Desarrollo de Código | Demo de las funcionalidades del MVP desarrolladas en el Sprint 2: acceso con roles, búsqueda validada con progreso, resultados con afinidad, explicación y ubicación del CV, y manejo de errores. |
-| Caso de Negocio | Resumen de la actualización del caso de negocio: costo variable de IA medido en ≈ 10,6 COP por búsqueda (17.455 tokens de entrada en promedio, 18 búsquedas), presupuesto con las partidas aún pendientes de cotización, 13 riesgos con su matriz, RACI y mitigaciones. |
+| Caso de Negocio | Resumen de la actualización del caso de negocio: presupuesto pre-operación de 11.268.047 COP (estimación con fuentes citadas), costos fijos de operación de 302.524 COP al mes, costo variable de IA medido en ≈ 10,6 COP por búsqueda (17.455 tokens de entrada en promedio, 18 búsquedas), 13 riesgos con su matriz, RACI y mitigaciones. |
 | Protocolo Pruebas de Usabilidad | Resumen del protocolo planeado: 5 sesiones con personal de Talento Humano de Bee, 10 tareas basadas en las pantallas actuales, 8 hipótesis con métricas medibles (éxito, tiempo, errores y SUS). Se ejecuta en el Sprint 3. |
 | Pruebas Automáticas de Software | Resumen de la implementación de las pruebas automáticas y demo técnica: 304 pruebas (301 pasan), 79% de cobertura del backend, estrategia por funcionalidad, y las brechas reconocidas: sin pruebas del frontend ni E2E, y sin ejecución automática en pull requests. |
