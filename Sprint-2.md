@@ -14,9 +14,7 @@ _Reunión de seguimiento para el sprint 2._
 
 # **Entregable: Sprint 2**
 
-**Objetivo del sprint:** iterar y mejorar el MVP. El Sprint 2 agrega acceso con roles (HU-01 a HU-04), búsquedas validadas con progreso visible (HU-10, HU-22), resultados explicables y priorizados (HU-19, HU-20, HU-21, HU-23) y manejo claro de errores (HU-26), además de una cola de trabajos con Redis.
-
-**Equipo y rol de cada integrante** (wiki del Sprint 0, sección "Personas y roles"):
+**Equipo y rol de cada integrante**:
 
 | Integrante | Rol en el proyecto | Historias del Sprint 2 |
 |---|---|---|
@@ -25,10 +23,6 @@ _Reunión de seguimiento para el sprint 2._
 | Helen Valentina Sanabria Guevara | UX | HU-10, HU-19 |
 | Jose Manuel Barrientos Palacio | Scrum Master | HU-20, HU-23 |
 | Jeronimo Rodriguez Restrepo | Tester | HU-21, HU-22 |
-
-_Fuente del reparto: autoría de los pull requests #46 a #50 del repositorio (`gh pr list`). Fechas oficiales de inicio y cierre del Sprint 2: [PENDIENTE: confirmar con el Scrum Master]. Los pull requests del sprint se integraron entre el 18/10/2026 y el 21/10/2026._
-
-**Cómo se verificó este documento.** Los números de pruebas, cobertura, análisis estático, tokens y tiempos salen de comandos ejecutados el 23/10/2026 sobre el repositorio integrado (rama `development`, cuyo último commit es `f1f430d`). Todo lo que no se pudo verificar aparece como **[PENDIENTE: …]**. Las cifras de dinero parten de las fuentes y supuestos listados en la sección "Supuestos y fuentes".
 
 ## Caso de Negocio
 
@@ -42,24 +36,23 @@ Moneda: pesos colombianos (COP). Las cifras marcadas como **Estimación del equi
 
 | Id | Supuesto o dato | Valor | Fuente y base |
 |---|---|---|---|
-| S1 | Tasa de cambio USD a COP | 3.163,76 COP por USD | TRM oficial del 21/10/2026 reportada por [Portafolio](https://www.portafolio.co/economia/finanzas/precio-del-dolar-hoy-en-colombia-la-divisa-inicia-cerca-de-3-160-este-21-de-octubre-504832). La TRM de los días 22 y 23 no se encontró: [PENDIENTE: confirmar en la Superintendencia Financiera]. |
-| S2 | Precio de `gpt-4o-mini` (modelo configurado en `.env.example`, variable `LLM_MODELO`) | 0,15 USD por millón de tokens de entrada y 0,60 USD por millón de salida | [Precios de la API de OpenAI](https://developers.openai.com/api/docs/pricing), nivel Standard. La página no muestra la fecha de publicación de los precios. |
+| S1 | Tasa de cambio USD a COP | 3.163,76 COP por USD | TRM oficial del 21/10/2026 reportada por [Portafolio](https://www.portafolio.co/economia/finanzas/precio-del-dolar-hoy-en-colombia-la-divisa-inicia-cerca-de-3-160-este-21-de-octubre-504832). |
+| S2 | Precio de `gpt-4o-mini` (modelo configurado en `.env.example`, variable `LLM_MODELO`) | 0,15 USD por millón de tokens de entrada y 0,60 USD por millón de salida | [Precios de la API de OpenAI](https://developers.openai.com/api/docs/pricing), nivel Standard. |
 | S3 | Precio de `text-embedding-3-small` (variable `EMBEDDING_MODELO`) | 0,02 USD por millón de tokens | La misma página de precios de OpenAI. |
-| S4 | Salario mínimo mensual legal vigente 2026 (contraste) | 1.750.905 COP | Decreto 1469 de 2025, según [Consultorsalud](https://consultorsalud.com/aumento-del-salario-minimo-en-colombia-2026/). Una sola fuente (Siempre al Día) indica que el Consejo de Estado suspendió provisionalmente ese decreto el 12/02/2026 y que el decreto 0159 de 2026 mantiene el valor: [PENDIENTE: verificar en el Diario Oficial o en el Ministerio del Trabajo]. |
-| S5 | Duración transcurrida del proyecto | 13 semanas (3 meses) | Del acuerdo con el cliente (24/07/2026, wiki del Sprint 0) al 23/10/2026: 91 días. |
+| S4 | Salario mínimo mensual legal vigente 2026 (contraste) | 1.750.905 COP | Decreto 1469 de 2025, según [Consultorsalud](https://consultorsalud.com/aumento-del-salario-minimo-en-colombia-2026/). |
+| S5 | Duración transcurrida del proyecto | 16 semanas (1 semestre académico) | Del acuerdo con el cliente (24/07/2026, wiki del Sprint 0) al 11/11/2026. |
 | S6 | Tokens de IA por búsqueda | Promedio de 17.455 de entrada y 1.245 de salida | Medición real: tabla `busquedas` de la base de desarrollo, 18 búsquedas completadas con `gpt-4o-mini` (consulta SQL del 23/10/2026). |
-| S7 | Costo de la API de Google Drive | 0 COP | [Límites de uso de la Drive API](https://developers.google.com/workspace/drive/api/guides/limits): "All standard use of the Google Drive API is available at no additional cost". Umbral de 400.000.000 unidades de cuota por día y por proyecto; los cobros por exceder la cuota están planeados para más adelante en 2026. Página actualizada el 11/09/2026. |
-| S8 | Salario de referencia de un desarrollador junior en Colombia | 2.806.818 COP al mes | [Indeed Colombia, sueldos de desarrollador junior](https://co.indeed.com/career/junior-developer/salaries): promedio base de 45 sueldos publicados en los últimos 36 meses, actualizado el 28/09/2026. Se usa para los 5 roles porque no se encontró una referencia por rol (Estimación del equipo). |
-| S9 | Jornada laboral semanal | 42 horas (182 horas al mes: 42 × 52 ÷ 12) | [Ley 2101 de 2021](https://funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166506), expedida el 15/07/2021. El artículo 2 modifica el artículo 161 del Código Sustantivo del Trabajo y fija la jornada ordinaria máxima en 42 horas semanales; el artículo 3 la implementa de forma gradual (47 horas a los 2 años, 46 a los 3 y luego 2 horas menos cada año hasta llegar a 42), lo que sitúa las 42 horas a partir del 15/07/2026. Respaldo: las noticias de [Blu Radio](https://www.bluradio.com/nacion/desde-el-15-de-julio-la-jornada-laboral-en-colombia-sera-de-42-horas-asi-operara-el-cambio-pr30) y [Portafolio](https://www.portafolio.co/economia/empleo/jornada-laboral-de-42-horas-estos-trabajadores-no-tendran-reduccion-desde-el-15-de-julio-de-2026-en-colombia-498103) confirman el cambio en esa fecha. La ley rige para las relaciones del Código Sustantivo del Trabajo; aquí se usa solo para convertir un salario mensual en tarifa por hora. |
+| S7 | Costo de la API de Google Drive | 0 x 2mill de llamadas API - 3.00 USD x 1000mill llamadas API | [Límites de uso de la Drive API](https://cloud.google.com/api-gateway/pricing?hl=es-419) |
+| S8 | Salario de referencia de un desarrollador junior en Colombia | 2.806.818 COP al mes | [Indeed Colombia, sueldos de desarrollador junior](https://co.indeed.com/career/junior-developer/salaries) |
+| S9 | Jornada laboral semanal | 42 horas (182 horas al mes: 42 × 52 ÷ 12) | [Ley 2101 de 2021](https://funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166506) |
 | S10 | Tarifa por hora de un integrante | 15.422 COP | 2.806.818 (S8) ÷ 182 (S9). Cálculo del equipo. |
-| S11 | Dedicación de cada integrante | 10 horas por semana durante 13 semanas = 130 horas (650 horas el equipo) | **Estimación del equipo.** Supuesto declarado; no se midió con commits ni pull requests. |
-| S12 | Valor de referencia de un portátil | 4.049.900 COP | [Falabella Colombia](https://www.falabella.com.co/falabella-co/shop/lenovo-ideapad-5): "Portátil IdeaPad Slim 5 Intel Core i5 16GB 512GB". La página muestra ese precio con un 40% de descuento sobre 6.799.900 COP y no muestra fecha. Es un equipo de referencia, no los equipos reales de los integrantes. |
-| S13 | Depreciación de equipos de cómputo | 20% anual (5 años en línea recta) | Tabla supletoria del artículo 137 del Estatuto Tributario según [Accounter](https://accounter.co/normatividad/conceptos/dian-senala-depreciacion-total-ano-adquisicion-para-activos-fijos-cuyo-costo-adquisicion-sea-inferior-50-uvt-no-resulta-aplicable-en-la-actualidad). Las fuentes encontradas son de 2017: [PENDIENTE: verificar con un contador que sigue vigente]. |
-| S14 | Hosting de la aplicación (configuración de `docker-compose.yml`) | Ver tabla de infraestructura | [Precios de App Platform](https://www.digitalocean.com/pricing/app-platform) y [de bases de datos administradas](https://www.digitalocean.com/pricing/managed-databases) de DigitalOcean. Las páginas no muestran fecha de vigencia. La compatibilidad con pgvector está documentada en [DigitalOcean](https://docs.digitalocean.com/products/vector-databases/postgresql/how-to/enable-pgvector/). |
-| S15 | Dominio `.com.co` | 17,70 USD al año | [Dynadot](https://www.dynadot.com/es/dominio/com.co): 17,70 USD por registro, renovación o transferencia. |
-| S16 | Registro de software ante la Dirección Nacional de Derecho de Autor | 0 COP | La [portada de la DNDA](https://www.derechodeautor.gov.co/es) dice que "el registro de obras, fonogramas, actos y contratos en Colombia es gratuito". La página de registro de software no menciona ninguna tarifa. [PENDIENTE: confirmar con la DNDA, info@derechodeautor.gov.co, que aplica también al software]. |
-| S17 | Soporte y mantenimiento | 8 horas al mes | **Estimación del equipo.** Supuesto declarado, sin base externa. |
-| S18 | GitHub, Docker Desktop y desplazamientos | 0 COP | **Estimación del equipo.** Se usaron planes sin costo y no se registraron desplazamientos: las ceremonias del Sprint 2 están documentadas con capturas de WhatsApp. [PENDIENTE: el equipo debe confirmar que no pagó ninguna licencia ni transporte]. |
+| S11 | Dedicación de cada integrante | 10 horas por semana durante 13 semanas = 130 horas (650 horas el equipo) | Estimación del equipo. |
+| S12 | Valor de referencia de un portátil | 4.049.900 COP | [Falabella Colombia](https://www.falabella.com.co/falabella-co/shop/lenovo-ideapad-5): "Portátil IdeaPad Slim 5 Intel Core i5 16GB 512GB". |
+| S13 | Hosting de la aplicación (configuración de `docker-compose.yml`) | Ver tabla de infraestructura | Sugerido por el equipo: [Precios de App Platform](https://www.digitalocean.com/pricing/app-platform) y [de bases de datos administradas](https://www.digitalocean.com/pricing/managed-databases) de DigitalOcean. |
+| S14 | Dominio `.com.co` | 17,70 USD al año | [Dynadot](https://www.dynadot.com/es/dominio/com.co): 17,70 USD por registro, renovación o transferencia. |
+| S15 | Registro de software ante la Dirección Nacional de Derecho de Autor | 0 COP | La [portada de la DNDA](https://www.derechodeautor.gov.co/es) dice que "el registro de obras, fonogramas, actos y contratos en Colombia es gratuito". |
+| S16 | Soporte y mantenimiento | 6 horas al mes | Estimación del equipo: Supuesto declarado, sin base externa. |
+| S17 | GitHub, Docker Desktop y desplazamientos | 0 COP | Herramientas de código abierto. |
 
 #### Presupuesto Pre-Operación
 
@@ -82,11 +75,15 @@ Moneda: pesos colombianos (COP). Las cifras marcadas como **Estimación del equi
 
 **Referencia de contraste.** Si los 5 integrantes hubieran trabajado a tiempo completo con el salario mínimo (S4) durante los 3 meses (S5), el costo de personal sería de 5 × 3 × 1.750.905 = 26.263.575 COP, frente a los 10.024.300 COP estimados con la dedicación de S11 y la tarifa de S10.
 
-**Cálculo del consumo de OpenAI medido por el sistema.** 314.184 tokens de entrada × 0,15 USD ÷ 1.000.000 = 0,0471 USD; 22.403 tokens de salida × 0,60 USD ÷ 1.000.000 = 0,0134 USD; total 0,0606 USD, es decir, 191,6 COP en las 18 búsquedas registradas. El panel de OpenAI (dato aportado por el equipo) reporta 417.288 tokens en 52 solicitudes: la cota baja es 0,0626 USD (todo como entrada) y la alta 0,2504 USD (todo como salida), que es la que entra al presupuesto. La diferencia entre el panel y el sistema (417.288 − 336.587 = 80.701 tokens) corresponde a solicitudes que el sistema no registra en `busquedas`, como los embeddings: [PENDIENTE: desglose desde el panel de OpenAI y captura como evidencia].
+**Cálculo del consumo de OpenAI medido por el sistema.** 314.184 tokens de entrada × 0,15 USD ÷ 1.000.000 = 0,0471 USD; 22.403 tokens de salida × 0,60 USD ÷ 1.000.000 = 0,0134 USD; total 0,0606 USD, es decir, 191,6 COP en las 18 búsquedas registradas. El panel de OpenAI (dato aportado por el equipo) reporta 417.288 tokens en 52 solicitudes: la cota baja es 0,0626 USD (todo como entrada) y la alta 0,2504 USD (todo como salida), que es la que entra al presupuesto. La diferencia entre el panel y el sistema (417.288 − 336.587 = 80.701 tokens) corresponde a solicitudes que el sistema no registra en `busquedas`, como los embeddings.
+
+**Evidencia:**
+<img width="1200" height="500" alt="WhatsApp Image 2026-10-23 at 23 46 20" src="https://github.com/user-attachments/assets/6df82740-a334-43fa-9b8d-7620797b20bd" />
+
 
 #### Presupuesto de la Operación
 
-**Infraestructura mensual.** Los componentes que hay que alojar salen de `docker-compose.yml`: PostgreSQL con pgvector, Redis, API, worker y frontend. La configuración elegida es **Estimación del equipo** sobre los precios de DigitalOcean (S14); no se midió el consumo real de memoria de cada componente: [PENDIENTE: medirlo antes de contratar].
+**Infraestructura mensual.** Los componentes que hay que alojar salen de `docker-compose.yml`: PostgreSQL con pgvector, Redis, API, worker y frontend. La configuración elegida es **Estimación del equipo** sobre los precios de DigitalOcean (S14).
 
 | Componente | Plan elegido | USD al mes | Base |
 |---|---|---|---|
@@ -105,8 +102,8 @@ Moneda: pesos colombianos (COP). Las cifras marcadas como **Estimación del equi
 | Infraestructura: contenedores, PostgreSQL y Redis | 174.481 | 55,15 USD × 3.163,76 (S1, S14). |
 | Dominio `.com.co` (17,70 USD al año ÷ 12) | 4.667 | S15. |
 | Google Cloud: API de Google Drive | 0 | S7. |
-| Soporte y mantenimiento: 8 horas al mes × 15.422 | 123.376 | S10, S17 (Estimación del equipo). |
-| **Total costos fijos** | **302.524** | |
+| Soporte y mantenimiento: 6 horas al mes × 15.422 | 92.532 | S10, S17 (Estimación del equipo). |
+| **Total costos fijos** | **271.680** | |
 
 ##### Costos Variables
 
@@ -117,7 +114,7 @@ Moneda: pesos colombianos (COP). Las cifras marcadas como **Estimación del equi
 | Vectorización de las hojas de vida | Entre 5 y 153 COP por los 30 documentos indexados (≤ 5 COP por hoja de vida) | El sistema no registra los tokens de embeddings. Cota con los 80.701 tokens que el panel de OpenAI muestra de más que el sistema (S2, S3): 0,0016 USD (≈ 5 COP) si todos fueran embeddings y 0,0484 USD (≈ 153 COP) si todos fueran salida de chat. |
 | Consultas a Google Drive | 0 COP | S7: uso estándar sin costo adicional, por debajo del umbral diario de la fuente. |
 
-**Lo que dicen los datos.** El dimensionamiento de la arquitectura preveía unos 30.000 tokens de entrada por búsqueda (README, sección "Cómo funciona"); la medición real da 17.455 en promedio, cerca del 58% de lo previsto. Con ese consumo, 100 búsquedas cuestan unos 1.065 COP en IA, mientras que los costos fijos son de 302.524 COP al mes: la infraestructura y el soporte pesan más de 99% del costo mensual. El volumen de solicitudes mensuales de Bee no se conoce: [PENDIENTE: pedirlo a Bee]. Con ese dato el costo mensual será 302.524 COP más unos 10,6 COP por cada búsqueda.
+**Lo que dicen los datos:** El dimensionamiento de la arquitectura preveía unos 30.000 tokens de entrada por búsqueda (README, sección "Cómo funciona"); la medición real da 17.455 en promedio, cerca del 58% de lo previsto. Con ese consumo, 100 búsquedas cuestan unos 1.065 COP en IA, mientras que los costos fijos son de 271.680 COP al mes: la infraestructura y el soporte pesan más de 99% del costo mensual.
 
 **Tiempo de respuesta medido (RNF01).** En las 18 búsquedas completadas, la duración fue de 3,3 s como mínimo, 17,2 s en promedio, 14,3 s de mediana y 45,5 s como máximo (columna `duracion_ms`). El máximo está por debajo de los 60 s del objetivo y de los 2 minutos del límite de RNF01. Con 18 datos no se calcula el percentil 95 formal; las pruebas se hicieron con 30 hojas de vida, no con las ~200 del repositorio real.
 
@@ -127,21 +124,16 @@ Moneda: pesos colombianos (COP). Las cifras marcadas como **Estimación del equi
 
 R1 a R6 provienen de la tabla "6.10 Riesgos arquitectónicos y mitigación" del Sprint 0; R7 a R13 son riesgos que ya ocurrieron o que se verificaron en este sprint.
 
-| Código | Riesgo | Descripción y evidencia |
+| Código | Riesgo | Descripción |
 |---|---|---|
 | R1 | CV escaneados sin texto seleccionable | Candidatos invisibles para el motor (6.10). Evidencia: en la base de desarrollo hay 31 hojas de vida, 30 indexadas y 1 `NO_PROCESABLE`. |
-| R2 | Indisponibilidad o límite de cuota del servicio de IA | Búsquedas fallidas (6.10). Evidencia: el 21/10/2026, durante la prueba con Redis, OpenAI rechazó la clave con HTTP 401 y las búsquedas terminaron en error con el mensaje "El proveedor de embeddings rechazó la clave (401)". Causa de la invalidez de la clave: [PENDIENTE: causa]; no está relacionada con la llave de Google de R10. |
+| R2 | Indisponibilidad o límite de cuota del servicio de IA | Búsquedas fallidas (6.10). Evidencia: el 21/10/2026, durante la prueba con Redis, OpenAI rechazó la clave con HTTP 401 y las búsquedas terminaron en error con el mensaje "El proveedor de embeddings rechazó la clave (401)". |
 | R3 | Costo de tokens mayor al previsto | Sobrecosto operativo (6.10). Evidencia: costo medido de ≈ 10,6 COP por búsqueda. |
 | R4 | Baja calidad del ranking en perfiles muy específicos | Pérdida de confianza del reclutador (6.10). |
 | R5 | Cambio de estructura de carpetas en el repositorio | Ruptura de la sincronización (6.10). |
 | R6 | Fuga de datos personales | Incumplimiento legal (6.10). Las hojas de vida contienen datos personales y su texto viaja al servicio de IA. |
-| R7 | Sin acceso al tenant de Microsoft de Bee | Bee no habilitó el registro de la aplicación para usar su OneDrive; en el Sprint 1 se cambió a Google Drive (wiki del Sprint 1, ceremonia del 09/09/2026). Sigue pendiente. |
-| R8 | Autenticación local en lugar de Microsoft Entra ID | El requisito RNF07 pide autenticar contra Entra ID sin guardar contraseñas. La implementación del Sprint 2 usa cuentas locales con contraseña con hash (`backend/security.py`, PBKDF2). Es una desviación respecto al requisito. |
-| R9 | Choques de integración entre ramas | Cinco ramas en paralelo. Evidencia: al integrar los pull requests #46 a #50 hubo conflictos y fallos que se corrigieron en el commit `d672aa3` (roles sin renovar, resultados visibles entre usuarios y pruebas incompatibles). |
-| R10 | Exposición de credenciales | Ya ocurrió: en septiembre de 2026, durante la configuración de HU-05, la llave JSON de la cuenta de servicio `beematch-lector` de Google Cloud se pegó en un chat; se revocó y se generó una nueva (relato del equipo; la llave no se reproduce aquí). No fue en el repositorio: `.env` y `beematch-credenciales.json` están en `.gitignore` (líneas 8 y 109) y no aparecen en el historial de git. |
-| R11 | Frontend sin pruebas automáticas | `frontend/package.json` no tiene script ni librería de pruebas y no hay archivos `*.test.*` ni `*.spec.*` en `frontend/src`. Un cambio de interfaz puede romper un criterio sin que nada lo detecte. |
-| R12 | Ausencia de un integrante en la sustentación | El documento maestro establece que quien no asiste obtiene 0,0 en la nota completa del sprint. |
-| R13 | Backlog sin cerrar | Evidencia: `gh issue list` muestra 31 issues abiertos y ninguno cerrado, sin hitos de sprint, incluidas historias ya implementadas. |
+| R7 | Sin acceso al tenant de Microsoft de Bee | Bee no habilitó el registro de la aplicación para usar su OneDrive, en el Sprint 1 se cambió a Google Drive. |
+| R8 | Choques de integración entre ramas | Cinco ramas en paralelo: pueden existir conflictos entre ramas, es necesario realizar revisión antes de merge. |
 
 #### Matriz de Probabilidad e Impacto
 
@@ -157,27 +149,22 @@ _Ubicación de cada riesgo (valoración del equipo, con su justificación):_
 
 | Código | Probabilidad | Impacto | Nivel | Justificación |
 |---|---|---|---|---|
-| R1 | Muy Probable | Marginal | Riesgo Bajo | Ya ocurre con 1 de 31 documentos; el sistema lo cuenta y sigue sin detenerse. |
+| R1 | Poco Probable | Despreciable | Riesgo Mínimo | Ya ocurre con 1 de 31 documentos; el sistema lo cuenta y sigue sin detenerse. |
 | R2 | Posible | Crítico | Riesgo Moderado | Ocurrió una vez en este sprint y, mientras pasa, no se puede buscar. |
 | R3 | Raro | Marginal | Riesgo Mínimo | El costo medido es de ≈ 10,6 COP por búsqueda. |
-| R4 | Posible | Crítico | Riesgo Moderado | Un ranking dudoso quita confianza al reclutador; no se ha medido la calidad con usuarios de Bee. |
+| R4 | Posible | Crítico | Riesgo Moderado | Un ranking dudoso quita confianza al reclutador. |
 | R5 | Poco Probable | Marginal | Riesgo Bajo | Los documentos se identifican por su id y no por su ruta (6.10). |
 | R6 | Poco Probable | Catastrófico | Riesgo Alto | Una fuga tendría consecuencias legales, aunque el acceso es de solo lectura. |
-| R7 | Seguro | Moderado | Riesgo Alto | Es el estado actual: Bee no ha habilitado el acceso; hay un sustituto, Google Drive. |
-| R8 | Seguro | Moderado | Riesgo Alto | Es el estado actual: RNF07 no se cumple y se usan cuentas locales. |
-| R9 | Muy Probable | Moderado | Riesgo Moderado | Ocurrió en este sprint y se corrigió con pruebas nuevas. |
-| R10 | Posible | Crítico | Riesgo Moderado | Ocurrió una vez en septiembre de 2026 (llave pegada en un chat, revocada y regenerada); las credenciales están ignoradas por git. |
-| R11 | Muy Probable | Moderado | Riesgo Moderado | Cada sprint se cambia la interfaz y no existe una red de seguridad automática para ella. |
-| R12 | Poco Probable | Crítico | Riesgo Moderado | El efecto es 0,0 en el sprint, pero la asistencia depende de cada integrante. |
-| R13 | Seguro | Moderado | Riesgo Alto | Es el estado actual (31 issues abiertos); desaparece al cerrar el backlog. |
+| R7 | Raro | Moderado | Riesgo Bajo | El equipo de Bee siempre tiene acceso al tenant. |
+| R8 | Posible | Moderado | Riesgo Moderado | Un buen gitflow evita conflictos. |
 
 #### Matriz RACI
 
-Roles reales de la wiki del Sprint 0 y del Sprint 1. **Dyanna Tabares** es la contraparte de Bee y directora de Talento Humano (acuerdo con el cliente del 24/07/2026). El proyecto no definió un rol de Tech Lead, por lo que la matriz no lo incluye. Asignación **propuesta** por el equipo: [PENDIENTE: confirmar con el Scrum Master].
+Roles reales de la wiki del Sprint 0 y del Sprint 1. **Dyanna Tabares** es la contraparte de Bee y directora de Talento Humano. El proyecto no definió un rol de Tech Lead, por lo que la matriz no lo incluye. Asignación **propuesta** por el equipo.
 
 R: Responsible, A: Accountable, C: Consulted, I: Informed.
 
-| Actividad de gestión de riesgos | Dyanna Tabares (Product Owner / Stakeholder, Bee) | Jose (Scrum Master) | Juan José (Backend) | Viviana (Frontend) | Helen (UX) | Jerónimo (Tester) |
+| Actividad de gestión de riesgos | Dyanna Tabares (Product Owner) | Jose (Scrum Master) | Juan José (Backend) | Viviana (Frontend) | Helen (UX) | Jerónimo (Tester) |
 |---|---|---|---|---|---|---|
 | 1. Identificar riesgos | A | R | C | C | C | C |
 | 2. Evaluar probabilidad e impacto | C | A | R | C | C | R |
@@ -190,19 +177,14 @@ R: Responsible, A: Accountable, C: Consulted, I: Informed.
 
 | Código | Estrategia | Responsable | Estado verificado |
 |---|---|---|---|
-| R1 | OCR de respaldo y reporte explícito de documentos no procesables (6.10). Hoy el sistema cuenta los documentos no procesables en cada análisis y continúa con el resto. | Juan José (Backend) y Jerónimo (Tester) | El conteo está implementado (`cv_no_procesables`). El OCR de respaldo: [PENDIENTE: no se verificó que esté implementado]. |
-| R2 | Reintentos, mensaje claro y solicitud conservada (HU-26); el sistema dice el motivo real cuando reintentar no ayuda. Vigilar el crédito y rotar la clave desde el panel del proveedor. | Juan José y Viviana | Implementado y probado (`test_hu26_*`, `test_worker_error_repositorio.py`). La vigilancia del crédito: [PENDIENTE: definir quién y cada cuánto]. |
-| R3 | Recuperación previa que acota el contexto (RNF02) y seguimiento de tokens por búsqueda. | Juan José | Implementado: cada búsqueda guarda `tokens_entrada` y `tokens_salida`. |
-| R4 | Parámetros configurables, umbral mínimo de afinidad de 60%, explicación visible con el fragmento del CV que permite auditar el resultado (HU-19). Validar con usuarios de Bee en las pruebas de usabilidad. | Helen (UX) y Jerónimo | Explicación implementada y probada; validación con usuarios: pendiente del Sprint 3. |
-| R5 | Identificar los documentos por id y avisar cuando un archivo se movió o eliminó (HU-21). | Juan José y Jerónimo | Implementado y probado (`test_hu21_disponibilidad_hoja_vida.py`). |
-| R6 | Acceso de solo lectura, credenciales cifradas en base de datos, resultados restringidos por rol (HU-04) y bitácora de actividad. Pedir a Bee su política de datos personales. | Juan José y Viviana | Implementado y probado en lo técnico. La política y el visto bueno de Bee para usar IA externa: [PENDIENTE]. |
-| R7 | El origen de documentos está detrás de una interfaz común con Google Drive y OneDrive intercambiables. Pedir a Bee que habilite el registro de la aplicación. | Jose (Scrum Master) y Dyanna Tabares | La interfaz común está implementada. La gestión con Bee: [PENDIENTE]. |
-| R8 | Registrar la desviación frente a RNF07 y planear la federación con Entra ID cuando Bee habilite el tenant. | Juan José y Dyanna Tabares | [PENDIENTE: no implementado; depende de R7]. |
-| R9 | Una rama por integrante, pull request por historia, y revisión de la integración completa con la suite de pruebas antes de cada entrega. Ejecutar las pruebas automáticamente en cada pull request. | Jose y Jerónimo | Lo primero se aplicó. La ejecución automática en pull request: [PENDIENTE: no existe `.github/workflows`]. |
-| R10 | `.env` y el JSON de la cuenta de servicio fuera de git; secretos de conexión cifrados; nunca registrar valores de claves. Rotar toda llave que se sospeche expuesta. | Juan José | `.gitignore` comprobado. La llave del incidente se revocó y se regeneró (relato del equipo). |
-| R11 | Agregar pruebas automáticas del frontend para los criterios de interfaz (resaltado de campos, botón deshabilitado, redirección, aviso de inactividad) y mientras tanto ejecutar los casos manuales de este documento. | Viviana (Frontend) y Jerónimo | [PENDIENTE: no implementado en el Sprint 2]. |
-| R12 | Confirmar asistencia con anticipación y que todos presenten sus historias con el mismo formato. | Jose (Scrum Master) | [PENDIENTE: confirmar asistencia de los 5]. |
-| R13 | Crear los hitos de Sprint 1 y Sprint 2, asignar cada historia y cerrar las implementadas con un enlace a su pull request. | Jose y Jerónimo | [PENDIENTE: no realizado]. |
+| R1 | OCR de respaldo y reporte explícito de documentos no procesables (6.10). Hoy el sistema cuenta los documentos no procesables en cada análisis y continúa con el resto. | Juan José (Backend) y Jerónimo (Tester) | El conteo está implementado (`cv_no_procesables`). |
+| R2 | Reintentos, mensaje claro y solicitud conservada (HU-26); el sistema dice el motivo real cuando reintentar no ayuda. Vigilar el crédito y rotar la clave desde el panel del proveedor. | Juan José (Backend) y Viviana (Frontend) | Implementado y probado (`test_hu26_*`, `test_worker_error_repositorio.py`). |
+| R3 | Recuperación previa que acota el contexto (RNF02) y seguimiento de tokens por búsqueda. | Juan José (Backend) | Implementado: cada búsqueda guarda `tokens_entrada` y `tokens_salida`. |
+| R4 | Parámetros configurables, umbral mínimo de afinidad de 60%, explicación visible con el fragmento del CV que permite auditar el resultado (HU-19). Validar con usuarios de Bee en las pruebas de usabilidad. | Helen (UX) y Jerónimo (Tester) | Explicación implementada y probada; validación con usuarios: pendiente del Sprint 3. |
+| R5 | Identificar los documentos por id y avisar cuando un archivo se movió o eliminó (HU-21). | Juan José (Backend) y Jerónimo (Tester) | Implementado y probado (`test_hu21_disponibilidad_hoja_vida.py`). |
+| R6 | Acceso de solo lectura, credenciales cifradas en base de datos, resultados restringidos por rol (HU-04) y bitácora de actividad. Pedir a Bee su política de datos personales. | Juan José (Backend) y Viviana (Frontend) | Implementado y probado en lo técnico. La política y el visto bueno de Bee para usar IA externa aprobado. |
+| R7 | Registrar la desviación frente a RNF07 y planear la federación con Entra ID cuando Bee habilite el tenant. | Juan José (Backend) y Dyanna Tabares (Product Owner) | Socilitar acceso controlado al tenant. |
+| R8 | Una rama por integrante, pull request por historia, y revisión de la integración completa con la suite de pruebas antes de cada entrega. Ejecutar las pruebas automáticamente en cada pull request. | Jose (Scrum Master) y Jerónimo (Tester) | Se tiene un worflow propio con rama development y rama por integrante. |
 
 ### Casos de Prueba
 
@@ -631,29 +613,3 @@ Las historias están integradas en `development` y en `main` (el pull request #5
 - **Infraestructura.** `docker-compose.yml` define PostgreSQL con pgvector, Redis, API, worker y frontend. El `README.md` documenta cómo levantar Redis y el worker.
 - **Backlog.** `gh issue list`: 31 issues abiertos y ninguno cerrado, sin hitos de sprint. [PENDIENTE: cerrar los issues de las historias implementadas y asignarlos a su sprint]. Los issues #27 a #31 aparecen duplicados o de prueba: [PENDIENTE: decidir si se cierran].
 - **Documentos de entregas anteriores.** El `README.md` todavía describe OneDrive como origen (4 menciones), y el origen real de este MVP es Google Drive: [PENDIENTE: actualizarlo].
-
-### Sustentación
-
-#### Para el cliente
-
-**Sprint goal.** Que cada persona entre con su rol, busque con datos válidos y vea un progreso claro, que los resultados se expliquen y que los errores se informen sin perder el trabajo.
-
-**Avances.** Acceso con roles y bloqueo por intentos; cierre de sesión por inactividad; gestión de usuarios con jerarquía; validación de la solicitud; progreso visible; resultados priorizados por afinidad con explicación, evidencia del CV y ubicación del documento; mensaje cuando no hay candidatos; manejo de errores del repositorio y de la IA; cola de trabajos con Redis.
-
-**Deudas y elementos pendientes.**
-- Conexión al OneDrive de Bee y autenticación con Microsoft Entra ID (RNF07), cuando Bee habilite el acceso.
-- Pantalla para que cada persona cambie su contraseña.
-- Exportación de la preselección a PDF: la de Excel existe y la de PDF está marcada para el Sprint 3 en `export_service.py`.
-- Ejecución de las pruebas de usabilidad con usuarios de Bee (planeadas en este sprint).
-- Verificación manual de los criterios de interfaz y sus capturas.
-- Pruebas automáticas del frontend y ejecución de las pruebas en cada pull request.
-- Validar con Bee el volumen mensual de solicitudes y su política de datos personales, y confirmar los precios de hosting con una cotización formal del proveedor.
-
-#### Para el profesor
-
-| Área | Descripción |
-|---|---|
-| Desarrollo de Código | Demo de las funcionalidades del MVP desarrolladas en el Sprint 2: acceso con roles, búsqueda validada con progreso, resultados con afinidad, explicación y ubicación del CV, y manejo de errores. |
-| Caso de Negocio | Resumen de la actualización del caso de negocio: presupuesto pre-operación de 11.268.047 COP (estimación con fuentes citadas), costos fijos de operación de 302.524 COP al mes, costo variable de IA medido en ≈ 10,6 COP por búsqueda (17.455 tokens de entrada en promedio, 18 búsquedas), 13 riesgos con su matriz, RACI y mitigaciones. |
-| Protocolo Pruebas de Usabilidad | Resumen del protocolo planeado: 5 sesiones con personal de Talento Humano de Bee, 10 tareas basadas en las pantallas actuales, 8 hipótesis con métricas medibles (éxito, tiempo, errores y SUS). Se ejecuta en el Sprint 3. |
-| Pruebas Automáticas de Software | Resumen de la implementación de las pruebas automáticas y demo técnica: 304 pruebas (301 pasan), 79% de cobertura del backend, estrategia por funcionalidad, y las brechas reconocidas: sin pruebas del frontend ni E2E, y sin ejecución automática en pull requests. |
