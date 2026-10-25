@@ -247,6 +247,7 @@ R: Responsible, A: Accountable, C: Consulted, I: Informed.
 - **Evidencia CP1:** <img width="1470" height="956" alt="2-1" src="https://github.com/user-attachments/assets/5fdac2d6-b750-4d5c-8438-5f5a632d795f" />
 - **Evidencia CP3:** <img width="568" height="375" alt="2-2" src="https://github.com/user-attachments/assets/dabf7bb8-999c-4857-9ed1-711f986193ea" />
 - **Evidencia CP4:** <img width="1470" height="956" alt="2-3" src="https://github.com/user-attachments/assets/bca2f0cd-a141-46c4-9e57-07f87a94f10e" />
+
 #### **HU-03: Creación y gestión de usuarios**
 
 | ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
