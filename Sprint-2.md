@@ -477,7 +477,9 @@ HU-03-CP5 no cubre un criterio de aceptación.
 
 #### Evidencias
 
-- **Evidencia CP1:** [CAPTURA PENDIENTE: mensaje de repositorio no disponible]
+- **Evidencia CP1:**
+<img width="1200" height="600" alt="Screenshot 2026-10-24 at 10 03 30 PM" src="https://github.com/user-attachments/assets/244df626-0f3c-4f14-8599-09ec23a506ed" />
+
 - **Evidencia CP2:**
 <img width="1200" height="600" alt="HU-26-CP2" src="https://github.com/user-attachments/assets/265f7399-f86d-4f5e-ae4b-2536d5e25ec9" />
 
