@@ -12,12 +12,14 @@ _Reunión de seguimiento para el sprint 2._
 
 _Reunión de seguimiento para el sprint 2._
 
-### 24/10/2026: Reunión del equipo de desarrollo de BeeMatch
+### 23/10/2026: Reunión del equipo de desarrollo de BeeMatch
 
 <img width="1100" height="600" alt="Screenshot 2026-10-24 at 00 45 37" src="https://github.com/user-attachments/assets/f384a80e-a08b-4a76-9a57-e863c75ac678" />
 
+_Reunión de seguimiento para el sprint 2._
 
-_Reunión de finalización para el sprint 2._
+
+### 24/10/2026: _Reunión de finalización para el sprint 2._
 
 # **Entregable: Sprint 2**
 
