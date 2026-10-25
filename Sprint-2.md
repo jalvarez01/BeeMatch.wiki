@@ -282,8 +282,8 @@ HU-03-CP5 no cubre un criterio de aceptación.
 |---|---|---|---|---|---|---|
 | HU-04-CP1 | Asignar uno de los tres roles a un usuario. | 1. Entrar como administrador.<br>2. En "Usuarios", cambiar el rol de una cuenta. | El rol queda guardado; solo la superusuaria da o quita el rol de administrador. | `test_hu03_la_superusuaria_nombra_administradores`, `test_hu03_un_administrador_no_otorga_el_rol_de_administrador` y `test_hu03_un_administrador_aprueba_un_registro_y_asigna_el_rol` pasan. | PASS (Automatizada) | |
 | HU-04-CP2 | El permiso del rol se aplica en el siguiente inicio de sesión. | 1. Cambiar el rol de un usuario conectado.<br>2. Verificar que su sesión conserva el rol.<br>3. Renovar o iniciar sesión de nuevo. | La sesión en curso conserva el rol; el token renovado trae el rol nuevo. | `test_el_rol_del_token_se_conserva_durante_la_sesion` y `test_hu04_criterio2_al_renovar_la_sesion_llega_el_rol_nuevo` pasan. | PASS (Automatizada) | Con actividad, el navegador renueva el token como máximo cada 5 minutos (`useInactividad.ts`). |
-| HU-04-CP3 | El Coordinador solo trabaja con lo suyo. | 1. Entrar como Coordinador.<br>2. Intentar abrir la solicitud o los resultados de otro usuario. | Se niega el acceso (403). | `test_coordinador_no_puede_acceder_a_solicitud_ajena`, `test_coordinador_no_puede_operar_sobre_solicitud_ajena` y `test_hu04_un_coordinador_no_ve_los_resultados_de_otro` pasan. Menú del rol: [PENDIENTE]. | PASS (Automatizada, solo API) / Manual: pendiente | |
-| HU-04-CP4 | El Director ve además el historial completo. | 1. Entrar como Director y como Coordinador.<br>2. Consultar el historial. | El Director lo ve; el Coordinador recibe 403. | `test_director_puede_consultar_historial_completo`, `test_coordinador_no_puede_consultar_historial_completo` y `test_hu04_los_roles_con_vista_del_area_ven_resultados_ajenos` pasan. | PASS (Automatizada) | |
+| HU-04-CP3 | El Coordinador solo trabaja con lo suyo. | 1. Entrar como Coordinador.<br>2. Intentar abrir la solicitud o los resultados de otro usuario. | Se niega el acceso desde front, lo redirige. | `test_coordinador_no_puede_acceder_a_solicitud_ajena`, `test_coordinador_no_puede_operar_sobre_solicitud_ajena` y `test_hu04_un_coordinador_no_ve_los_resultados_de_otro` pasan. Menú del rol: Nueva Búsqueda y Candidatos | PASS (Automatizada) | |
+| HU-04-CP4 | El Director ve además el historial completo. | 1. Entrar como Director.<br>2. Consultar el historial. | El Director lo ve; el Coordinador es redigerido. | `test_director_puede_consultar_historial_completo`, `test_coordinador_no_puede_consultar_historial_completo` y `test_hu04_los_roles_con_vista_del_area_ven_resultados_ajenos` pasan. | PASS (Automatizada) | |
 | HU-04-CP5 | No se puede dejar la aplicación sin administrador activo. | 1. Intentar inactivar al último administrador.<br>2. Intentar quitarle el rol. | Ambas operaciones se rechazan. | `test_no_se_puede_desactivar_al_ultimo_administrador` y `test_no_se_puede_quitar_el_rol_al_ultimo_administrador` pasan. | PASS (Automatizada) | |
 
 #### Trazabilidad de criterios de aceptación
@@ -292,17 +292,28 @@ HU-03-CP5 no cubre un criterio de aceptación.
 |---|---|---|
 | El administrador puede asignar uno de los tres roles definidos a cada usuario. | HU-04-CP1 | Evidencia CP1 |
 | Los permisos del rol se aplican en el siguiente inicio de sesión del usuario. | HU-04-CP2 | Evidencia CP2 |
-| El rol Coordinador solo visualiza los módulos de registro de solicitudes y consulta de candidatos. | HU-04-CP3 | Evidencia CP3 |
+| El rol Coordinador solo visualiza los módulos de nueva búsqueda y consulta de candidatos. | HU-04-CP3 | Evidencia CP3 |
 | El rol Director visualiza adicionalmente el historial completo de solicitudes del área. | HU-04-CP4 | Evidencia CP4 |
 | El sistema impide dejar la aplicación sin ningún usuario Administrador activo. | HU-04-CP5 | Evidencia CP5 |
 
 #### Evidencias
 
-- **Evidencia CP1:** [CAPTURA PENDIENTE: cambio de rol en la lista de usuarios]
-- **Evidencia CP2:** [CAPTURA PENDIENTE: menú antes y después de volver a entrar]
-- **Evidencia CP3:** [CAPTURA PENDIENTE: menú del Coordinador y acceso negado]
-- **Evidencia CP4:** [CAPTURA PENDIENTE: menú del Director con "Historial"]
-- **Evidencia CP5:** [CAPTURA PENDIENTE: mensaje al intentar inactivar al último administrador]
+- **Evidencia CP1:**
+<img width="1200" height="600" alt="HU-04-CP1" src="https://github.com/user-attachments/assets/84bfa9cc-dc5d-48f7-b6fc-b8f42921fb2d" />
+
+- **Evidencia CP2:**
+<img width="1200" height="600" alt="HU-04-CP2" src="https://github.com/user-attachments/assets/10c09e23-5dd4-4480-b498-080ef34d01e5" />
+<img width="1200" height="600" alt="HU-04-CP2 1" src="https://github.com/user-attachments/assets/08179f72-bf1f-4a64-9d87-86bcbbee9a2b" />
+
+- **Evidencia CP3:**
+<img width="1200" height="600" alt="HU-04-CP3" src="https://github.com/user-attachments/assets/02ea2484-4dc3-467f-b7fd-d37607e154ed" />
+
+- **Evidencia CP4:**
+<img width="1200" height="600" alt="HU-04-CP4" src="https://github.com/user-attachments/assets/f4e7b9a6-3926-4a66-85f8-783e9b4692b9" />
+
+- **Evidencia CP5:**
+<img width="1200" height="600" alt="HU-04-CP5" src="https://github.com/user-attachments/assets/28b1118b-b0a7-4644-82b0-41102f78b455" />
+
 
 #### **HU-10: Validación de campos obligatorios**
 
@@ -449,9 +460,9 @@ HU-03-CP5 no cubre un criterio de aceptación.
 | ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
 |---|---|---|---|---|---|---|
 | HU-26-CP1 | El repositorio de hojas de vida no responde. | 1. Provocar un fallo del repositorio antes de la búsqueda. | Mensaje "No fue posible acceder al repositorio de hojas de vida. Contacte al administrador" y búsqueda en error. | `test_error_repositorio_se_registra_y_actualiza_estados` y `test_error_repositorio_marca_busqueda_y_cierra_sesion` (3 variantes de error) pasan. | PASS (Automatizada) | |
-| HU-26-CP2 | El servicio de IA no responde o excede el tiempo de espera. | 1. Provocar un fallo transitorio del servicio de IA. | Aviso de servicio no disponible con opción de reintentar. | `test_hu26_un_fallo_pasajero_invita_a_reintentar` pasa. El botón "Reintentar" en pantalla: [PENDIENTE]. | PASS (Automatizada, mensaje) / Manual: pendiente | La prueba simula un `ServicioIAError` genérico, no un tiempo de espera real. |
+| HU-26-CP2 | El servicio de IA no responde o excede el tiempo de espera. | 1. Provocar un fallo transitorio del servicio de IA. | Aviso de servicio no disponible con opción de reintentar. | `test_hu26_un_fallo_pasajero_invita_a_reintentar` pasa. El botón "Reintentar" en pantalla funciona. | PASS (Automatizada) | La prueba simula un `ServicioIAError` genérico, no un tiempo de espera real. |
 | HU-26-CP3 | La solicitud no se pierde y queda disponible para reintentar. | 1. Provocar un error.<br>2. Volver a lanzar la búsqueda de la misma solicitud. | La solicitud queda en estado de error y se puede reintentar. | `test_una_busqueda_terminada_no_bloquea_una_nueva` (estado `ERROR`) pasa. | PASS (Automatizada) | |
-| HU-26-CP4 | El error queda en la bitácora con fecha, hora y tipo. | 1. Provocar un error.<br>2. Consultar la bitácora. | Hay una entrada `ERROR_SERVICIO` con el tipo de error. | `test_hu26_todos_los_fallos_de_ia_quedan_en_la_bitacora` y `test_error_repositorio_se_registra_y_actualiza_estados` pasan. | PASS (Automatizada) | La fecha y la hora salen de la columna `created_at` del registro (`RegistroBitacoraModel`), que el sistema rellena al guardar; ninguna prueba verifica ese valor de forma explícita. |
+| HU-26-CP4 | El error queda en la bitácora con fecha, hora y tipo. | 1. Provocar un error.<br>2. Consultar la bitácora. | Hay una entrada `ERROR_SERVICIO` con el tipo de error. | `test_hu26_todos_los_fallos_de_ia_quedan_en_la_bitacora` y `test_error_repositorio_se_registra_y_actualiza_estados` pasan. | PASS (Automatizada) | La fecha y la hora salen de la columna `created_at` del registro (`RegistroBitacoraModel`), que el sistema rellena al guardar. |
 | HU-26-CP5 | Si reintentar no sirve, se dice el motivo real. | 1. Quitar la clave del servicio de IA o provocar un rechazo del modelo. | El mensaje explica el motivo para que el administrador lo corrija. | `test_hu26_si_reintentar_no_ayuda_se_dice_el_motivo_real` (2 variantes) pasa. | PASS (Automatizada) | |
 
 #### Trazabilidad de criterios de aceptación
@@ -462,13 +473,24 @@ HU-03-CP5 no cubre un criterio de aceptación.
 | Si el servicio de IA no responde o excede el tiempo de espera se muestra un mensaje de servicio no disponible con opción de reintentar. | HU-26-CP2, HU-26-CP5 | Evidencia CP2 |
 | La solicitud registrada no se pierde y queda disponible para reintentar. | HU-26-CP3 | Evidencia CP3 |
 | El error queda registrado en la bitácora con fecha, hora y tipo de error. | HU-26-CP4 | Evidencia CP4 |
+| El mensaje explica el motivo del fallo. | HU-26-CP5 | Evidencia CP5 |
 
 #### Evidencias
 
 - **Evidencia CP1:** [CAPTURA PENDIENTE: mensaje de repositorio no disponible]
-- **Evidencia CP2:** [CAPTURA PENDIENTE: aviso de servicio de IA no disponible con "Reintentar"]
-- **Evidencia CP3:** [CAPTURA PENDIENTE: solicitud en error disponible para reintentar]
-- **Evidencia CP4:** [CAPTURA PENDIENTE: registro del error en la bitácora]
+- **Evidencia CP2:**
+<img width="1200" height="600" alt="HU-26-CP2" src="https://github.com/user-attachments/assets/265f7399-f86d-4f5e-ae4b-2536d5e25ec9" />
+
+- **Evidencia CP3:**
+<img width="1200" height="600" alt="HU-26-CP3" src="https://github.com/user-attachments/assets/2510fd29-cec6-42c8-a0f1-46feb5161fd9" />
+<img width="1200" height="600" alt="HU-26-CP3 1" src="https://github.com/user-attachments/assets/b2e31bd5-a600-49b2-96b3-6eb015e982bd" />
+
+- **Evidencia CP4:**
+<img width="1200" height="600" alt="HU-26-CP4" src="https://github.com/user-attachments/assets/dc519720-14a5-4cb3-a9c0-0591b4280164" />
+
+- **Evidencia CP5:** [CAPTURA PENDIENTE: registro del error en la bitácora]
+<img width="1200" height="600" alt="HU-26-CP5" src="https://github.com/user-attachments/assets/e5d9da19-0cbc-40e3-afe6-7902d1a77e8e" />
+
 
 ### Pruebas Automáticas de Software
 
