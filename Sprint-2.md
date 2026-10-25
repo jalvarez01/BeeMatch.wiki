@@ -197,6 +197,59 @@ R: Responsible, A: Accountable, C: Consulted, I: Informed.
 
 **Cómo leer esta sección.** El resultado de los casos *Automatizada* corresponde a la ejecución de la suite el 23/10/2026: **304 pruebas recopiladas, 301 pasan, 0 fallan y 3 se omiten**. Los casos *Manual* no se han ejecutado todavía en el navegador: su resultado y evidencia están marcados como **[PENDIENTE]**. Las capturas se marcan como **[CAPTURA PENDIENTE]**.
 
+#### **HU-23: Mensaje cuando no se encuentran candidatos afines**
+
+| ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
+|---|---|---|---|---|---|---|
+| HU-23-CP1 | Búsqueda donde ningún candidato pasa el mínimo de afinidad. | 1. Entrar a Nueva búsqueda.<br>2. Escribir un perfil que no exista, por ejemplo "Piloto de aviones comerciales con licencia ATP y 20 años de experiencia".<br>3. Darle a Buscar candidatos con IA. | Sale el mensaje "No se encontraron candidatos afines al perfil solicitado". | Pasan `test_si_ningun_finalista_supera_el_umbral_la_solicitud_queda_sin_coincidencias` y `test_si_no_hay_ni_finalistas_la_solicitud_queda_sin_coincidencias`. En el navegador sale el mensaje. | PASS (Automatizada) / PASS (Manual) | Se probó cuando no queda ningún finalista y cuando hay finalistas pero ninguno pasa el umbral. |
+| HU-23-CP2 | El sistema sugiere cambiar los criterios. | 1. Hacer lo mismo del CP1.<br>2. Leer el texto debajo del mensaje.<br>3. Darle a "Ajustar criterios de búsqueda". | Aparece la sugerencia de flexibilizar los criterios y el botón lleva al formulario con los datos de la búsqueda. | En el navegador aparecen la sugerencia y el botón, y el botón abre el formulario con los datos cargados. | PASS (Manual) | Esto es solo de interfaz, por eso no tiene prueba automática. |
+| HU-23-CP3 | La solicitud queda en el historial como "Sin coincidencias". | 1. Hacer lo mismo del CP1.<br>2. Entrar a Historial.<br>3. Darle al filtro "Sin coincidencias".<br>4. Entrar a Inicio. | La solicitud aparece como "Sin coincidencias", el filtro la muestra y en Inicio se cuenta. | Pasan `test_el_historial_filtra_por_sin_coincidencias_y_permite_abrir_los_resultados` y `test_el_dashboard_cuenta_las_solicitudes_sin_coincidencias`. En el navegador sale la etiqueta en rojo en el historial y el contador en 1 en Inicio. | PASS (Automatizada) / PASS (Manual) | Se agregó el estado `SIN_COINCIDENCIAS`, porque antes estas búsquedas quedaban como "Procesada". |
+| HU-23-CP4 | Una búsqueda normal o un error de la IA no deben salir como "Sin coincidencias". | 1. Buscar un perfil que sí exista, por ejemplo "Desarrollador backend con Java".<br>2. Revisar el estado en el historial. | La búsqueda con candidatos queda como "Procesada" y si falla la IA queda como "Error". | Pasan `test_con_un_solo_candidato_afin_la_solicitud_queda_procesada` y `test_una_falla_del_servicio_de_ia_no_se_registra_como_sin_coincidencias`. En el navegador la búsqueda normal queda como "Procesada". | PASS (Automatizada) / PASS (Manual) | Antes un error de la IA se mostraba como "Sin coincidencias", eso se corrigió. |
+
+#### Trazabilidad de criterios de aceptación
+
+| Criterio de Aceptación | Caso de Prueba | Evidencia |
+|---|---|---|
+| Si ningún candidato supera el mínimo de afinidad se muestra el mensaje "No se encontraron candidatos afines al perfil solicitado". | HU-23-CP1 | Evidencia CP1 |
+| El sistema sugiere ajustar o flexibilizar los criterios de búsqueda. | HU-23-CP2 | Evidencia CP2 |
+| La solicitud queda registrada en el historial con estado Sin coincidencias. | HU-23-CP3, HU-23-CP4 | Evidencia CP3 |
+
+#### Evidencias
+
+- **Evidencia CP1 y CP2:** pantalla de resultados con el mensaje, la sugerencia y el botón para ajustar criterios.
+  
+<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/551c6fb4-affa-4152-ab9b-3887cfa1e6f0" />
+
+- **Evidencia CP3:** historial con el filtro "Sin coincidencias" y contador en Inicio.
+ <img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/c5d6e83b-a85b-4bf0-98c5-65353610c908" />
+  <img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/86c9771f-bce3-4ab2-abfa-09f0a400b383" />
+
+#### **HU-20: Visualización del nivel de afinidad del candidato**
+
+| ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
+|---|---|---|---|---|---|---|
+| HU-20-CP1 | Cada candidato muestra su afinidad en porcentaje. | 1. Buscar un perfil que tenga candidatos, por ejemplo "Desarrollador de software con experiencia en bases de datos".<br>2. Revisar la lista de resultados.<br>3. Entrar a "Ver detalle" de un candidato. | Cada candidato tiene su porcentaje entre 0% y 100%, en la lista y en el detalle. | Pasan `test_el_porcentaje_siempre_queda_entre_0_y_100` y `test_la_api_entrega_cada_candidato_con_porcentaje_y_nivel_ordenados`. En el navegador salen 85%, 80%, 75%, 50% y 40% en la lista, y 85% en el detalle. | PASS (Automatizada) / PASS (Manual) | Si la IA devuelve un valor raro, como 130 o -5, el sistema lo deja en 100 o en 0. |
+| HU-20-CP2 | Los candidatos salen de mayor a menor afinidad. | 1. Hacer lo mismo del CP1.<br>2. Revisar los porcentajes de arriba hacia abajo. | La lista va de mayor a menor porcentaje. | Pasan `test_el_reranker_ordena_de_mayor_a_menor_aunque_el_llm_responda_en_desorden` y `test_la_api_entrega_cada_candidato_con_porcentaje_y_nivel_ordenados`. En el navegador el orden es 85%, 80%, 75%, 50%, 40%. | PASS (Automatizada) / PASS (Manual) | En la prueba la IA responde desordenada a propósito, para comprobar que el sistema ordena por su cuenta. |
+| HU-20-CP3 | El porcentaje se distingue por color y etiqueta según el nivel. | 1. Hacer lo mismo del CP1 con candidatos de varios niveles.<br>2. Revisar el color del porcentaje y la etiqueta.<br>3. Revisar la leyenda debajo de "Candidatos recomendados". | Alta (85% o más) en verde, media (de 70% a menos de 85%) en amarillo y baja (menos de 70%) en naranja, con la leyenda de los rangos. | Pasan las 6 variantes de `test_cada_puntaje_cae_en_su_nivel` y `test_los_cortes_coinciden_con_la_leyenda_de_la_interfaz`. En el navegador el 85% sale en verde, el 80% y el 75% en amarillo, y el 50% y el 40% en naranja, con la leyenda visible. | PASS (Automatizada) / PASS (Manual) | El 70% exacto cuenta como media. Para ver candidatos de nivel bajo se bajó un momento el `UMBRAL_AFINIDAD_MINIMA`. |
+
+#### Trazabilidad de criterios de aceptación
+
+| Criterio de Aceptación | Caso de Prueba | Evidencia |
+|---|---|---|
+| Cada candidato del listado muestra un indicador de afinidad expresado en porcentaje. | HU-20-CP1 | Evidencia CP1 |
+| El listado se ordena de mayor a menor porcentaje de afinidad. | HU-20-CP2 | Evidencia CP2 |
+| El indicador se diferencia visualmente por color o etiqueta según sea afinidad alta, media o baja. | HU-20-CP3 | Evidencia CP3 |
+
+#### Evidencias
+
+- **Evidencia CP1, CP2 y CP3:** lista de resultados con el porcentaje de cada candidato, ordenada de mayor a menor y con los colores de cada nivel y la leyenda.
+  <img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/35fdd008-e6ef-40d5-8dca-ff62ddecf6b0" />
+- **Evidencia CP1 (detalle):** detalle de un candidato con su porcentaje y su nivel.
+  <img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/e7bc33f5-ff45-4597-86ff-4672c14c861b" />
+
+
+
+
 #### **HU-01: Inicio de sesión con credenciales corporativas**
 
 | ID de Caso | Escenario | Pasos de Prueba | Resultado Esperado | Resultado Obtenido | Estatus | Comentarios |
