@@ -2,19 +2,19 @@
 
 ### 18/10/2026: Reunión del equipo de desarrollo de BeeMatch
 
-<img width="1200" height="500" alt="WhatsApp Image 2026-10-18 at 11 17 44" src="https://github.com/user-attachments/assets/8f458c40-a74f-45be-83f1-5fa88a77163c" />
+<img width="1200" height="600" alt="WhatsApp Image 2026-10-18 at 11 17 44" src="https://github.com/user-attachments/assets/8f458c40-a74f-45be-83f1-5fa88a77163c" />
 
 _Reunión de seguimiento para el sprint 2._
 
 ### 21/10/2026: Reunión con cliente **Bee Consultoría & Negocios**
 
-<img width="1200" height="500" alt="WhatsApp Image 2026-10-21 at 15 33 52" src="https://github.com/user-attachments/assets/e1d0016c-1fec-4290-8262-bc72b724e055" />
+<img width="1200" height="600" alt="WhatsApp Image 2026-10-21 at 15 33 52" src="https://github.com/user-attachments/assets/e1d0016c-1fec-4290-8262-bc72b724e055" />
 
 _Reunión de seguimiento para el sprint 2._
 
 ### 24/10/2026: Reunión del equipo de desarrollo de BeeMatch
 
-<img width="1100" height="400" alt="Screenshot 2026-10-24 at 00 45 37" src="https://github.com/user-attachments/assets/f384a80e-a08b-4a76-9a57-e863c75ac678" />
+<img width="1100" height="600" alt="Screenshot 2026-10-24 at 00 45 37" src="https://github.com/user-attachments/assets/f384a80e-a08b-4a76-9a57-e863c75ac678" />
 
 
 _Reunión de finalización para el sprint 2._
@@ -85,7 +85,7 @@ Moneda: pesos colombianos (COP). Las cifras marcadas como **Estimación del equi
 **Cálculo del consumo de OpenAI medido por el sistema.** 314.184 tokens de entrada × 0,15 USD ÷ 1.000.000 = 0,0471 USD; 22.403 tokens de salida × 0,60 USD ÷ 1.000.000 = 0,0134 USD; total 0,0606 USD, es decir, 191,6 COP en las 18 búsquedas registradas. El panel de OpenAI (dato aportado por el equipo) reporta 417.288 tokens en 52 solicitudes: la cota baja es 0,0626 USD (todo como entrada) y la alta 0,2504 USD (todo como salida), que es la que entra al presupuesto. La diferencia entre el panel y el sistema (417.288 − 336.587 = 80.701 tokens) corresponde a solicitudes que el sistema no registra en `busquedas`, como los embeddings.
 
 **Evidencia:**
-<img width="1200" height="500" alt="WhatsApp Image 2026-10-23 at 23 46 20" src="https://github.com/user-attachments/assets/6df82740-a334-43fa-9b8d-7620797b20bd" />
+<img width="1200" height="600" alt="WhatsApp Image 2026-10-23 at 23 46 20" src="https://github.com/user-attachments/assets/6df82740-a334-43fa-9b8d-7620797b20bd" />
 
 
 #### Presupuesto de la Operación
@@ -271,10 +271,11 @@ R: Responsible, A: Accountable, C: Consulted, I: Informed.
 
 #### Evidencias
 
-- **Evidencia CP1:** [CAPTURA PENDIENTE: pantalla principal con el nombre y el rol]
-- **Evidencia CP2:** [CAPTURA PENDIENTE: mensaje "Usuario o contraseña incorrectos"]
-- **Evidencia CP3:** [CAPTURA PENDIENTE: aviso de bloqueo temporal]
-- **Evidencia CP4:** [CAPTURA PENDIENTE: redirección al inicio de sesión]
+- **Evidencia CP1:** <img width="1200" height="600" alt="1-1" src="https://github.com/user-attachments/assets/d54d4f6c-d1bb-4ee8-bcf5-01bb4459b696" />
+- **Evidencia CP2:** <img width="1200" height="600" alt="1-2" src="https://github.com/user-attachments/assets/07cccfe6-d321-4a0d-b933-a200a70171ac" />
+- **Evidencia CP3:* <img width="1200" height="600" alt="1-3" src="https://github.com/user-attachments/assets/a83cfe83-ca54-4a88-b4d5-7ffc5b5ec8ba" />
+- **Evidencia CP4:** <img width="1200" height="600" alt="1-4" src="https://github.com/user-attachments/assets/5495fa02-a040-4501-99cd-63f94c7eb482" />
+
 
 #### **HU-02: Cierre de sesión seguro**
 
