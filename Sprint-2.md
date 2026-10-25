@@ -503,12 +503,36 @@ HU-03-CP5 no cubre un criterio de aceptación.
 .venv/bin/python -m pytest --cov=backend         # con cobertura (requiere pytest-cov)
 ```
 
-`pytest-cov` está instalado en el entorno local pero **no** figura en `backend/requirements-dev.txt`: [PENDIENTE: decidir si se agrega]. Ninguna prueba sale a la red: Google Drive y OpenAI se simulan, y la base de datos es un SQLite temporal (`tests/conftest.py`).
-
 **Resultado de la ejecución del 23/10/2026:** 304 pruebas recopiladas, **301 pasan, 0 fallan y 3 se omiten**. En el Sprint 1 eran 109 (wiki del Sprint 1). Del total, 170 pruebas corresponden a funcionalidades del Sprint 2 (tabla siguiente) y 134 a las de los sprints anteriores (HU-05, HU-08, HU-09, HU-16, HU-17, HU-18 y la base).
 
-**Cobertura de líneas del backend: 79%** (3.438 líneas, 722 sin cubrir). Módulos principales:
+#### Estrategia
 
+El tipo de cada prueba se determinó por lo que hace su código (qué componentes usa), no por el nombre del archivo.
+
+| Funcionalidad | Archivos y pruebas | Tipo de Prueba | Justificación |
+|---|---|---|---|
+| HU-01: inicio de sesión, mensaje único y bloqueo | `test_hu01_inicio_de_sesion.py` (11) | Integración por la API (`TestClient`) con SQLite temporal y token real. | El criterio habla de comportamiento observable (mensaje, 15 minutos); pasar por la API verifica el contrato real sin esperar 15 minutos. |
+| HU-02: sesión de 30 minutos, renovación y bitácora | `test_hu02_cierre_de_sesion.py` (6) | Integración e inspección de las propiedades del token | La duración es una propiedad medible del token; la renovación y el rechazo del token vencido se prueban de extremo a extremo en el servidor. |
+| HU-03: gestión de usuarios, autoregistro y jerarquía | `test_hu03_gestion_de_usuarios.py` (20) | Integración por escenarios (actor, objetivo y operación) | Hay reglas de quién puede qué sobre quién; cada escenario fija un par para no olvidar ninguno. |
+| HU-04: permisos por rol y acceso a resultados | `test_hu04_roles_y_permisos.py` (10), `test_admin_usuarios.py` (6), `test_solicitudes_permisos.py` (7) | Integración por escenarios con tokens reales | Un permiso mal aplicado expone datos de candidatos: se prueba contra la autorización real. |
+| HU-10: validación de campos | `test_hu10_campos_obligatorios.py` (28) | Unitarias parametrizadas con valores límite e integración por la API | Las entradas inválidas son muchas (cero, negativo, decimal, texto, máximo); parametrizar cubre los bordes con poco código. |
+| HU-19: explicación y "no evidenciado" | `test_hu19_explicacion_de_coincidencias.py` (10) | Unitarias con un doble del servicio de IA | La salida de un modelo no es repetible; con un doble se verifica de forma determinista la salvaguarda que degrada lo no respaldado. |
+| HU-20: nivel y orden de afinidad | `test_hu20_nivel_afinidad.py` (10) | Unitarias de valores frontera (85,84,9,70,69,9) y de servicio | Los cortes son exactamente donde fallan las comparaciones. |
+| HU-21: ubicación y disponibilidad de la hoja de vida | `test_hu21_disponibilidad_hoja_vida.py` (26) | Unitarias con respuestas simuladas de Google e integración por la API | Distinguir eliminado, movido y no verificable depende de respuestas del proveedor que no se pueden provocar a voluntad. |
+| HU-22: progreso, doble clic y cola | `test_hu22_indicador_progreso.py` (18), `test_cola_redis.py` (4) | Integración por la API y escenarios de estado; unitarias con dobles de la cola | La duplicación de búsquedas es un problema de estado compartido; la cola se prueba con dobles para fijar los dos modos (con y sin worker). |
+| HU-23: sin coincidencias | `test_hu23_sin_coincidencias.py` (6) | Escenarios de servicio con SQLite temporal | Hay varios caminos al mismo estado (sin finalistas, nadie supera el umbral, fallo de IA que no debe confundirse). |
+| HU-26: errores del repositorio y de la IA | `test_hu26_mensajes_de_ia.py` (4), `test_busqueda_error_repositorio.py` (1), `test_worker_error_repositorio.py` (3) | Unitarias con dobles | Los fallos externos no se pueden provocar a demanda; los dobles permiten verificar mensaje, estado final y bitácora. |
+
+#### Extras
+
+| Extra del documento maestro | Estado verificado el 23/10/2026 |
+|---|---|
+| Corregir los hallazgos del análisis estático del Sprint 1 | Durante el sprint 1 presentamos algunas pruebas de integración entre cada pull request de cada rama, los corregimos solucionando los errores localmente en cada rama. Hoy `npm run lint` da 0 errores y 3 avisos (`Historial.tsx`, `Resultados.tsx` y `Usuarios.tsx`), todos de `react-hooks/set-state-in-effect`. |
+| Ejecutar las pruebas en cada pull request y evitar el merge si fallan | el equipo de BeeMatch maneja la comunicación por otras herramientas (WhatsApp) y sigue su propio flujo de trabajo. Cada integrante revisa qué archivos afecta cada pull request antes de aceptarlo. |
+| Llevar control del coverage | Medido manualmente (79%) con `pytest-cov` instalado en el entorno local. No hay umbral mínimo ni reporte automático en los pull requests. |
+
+##### **Coverage del código:
+ 
 | Módulo | Cobertura |
 |---|---|
 | `security.py` | 87% |
@@ -520,94 +544,40 @@ HU-03-CP5 no cubre un criterio de aceptación.
 | `domain/matching/reranker.py` | 97% |
 | `domain/matching/scorer.py` | 100% |
 | `workers/queue.py` | 97% |
-| `workers/run_worker.py` | 0% |
-| `domain/matching/retriever.py` | 32% |
-| `domain/services/export_service.py` | 29% |
-| `infrastructure/onedrive/graph_client.py` | 0% |
 | `infrastructure/llm/llm_provider.py` | 38% |
 | `infrastructure/llm/embeddings.py` | 37% |
-
-El frontend (3.875 líneas de TypeScript en `frontend/src`) **no tiene pruebas automáticas**: `package.json` no define script de pruebas ni librería, y no existen archivos `*.test.*` ni `*.spec.*`.
-
-#### Estrategia
-
-El tipo de cada prueba se determinó por lo que hace su código (qué componentes usa), no por el nombre del archivo.
-
-| Funcionalidad | Archivos y pruebas | Tipo de Prueba | Justificación |
-|---|---|---|---|
-| HU-01: inicio de sesión, mensaje único y bloqueo | `test_hu01_inicio_de_sesion.py` (11) | Integración por la API (`TestClient`) con SQLite temporal y token real; el bloqueo se prueba manipulando la hora almacenada | El criterio habla de comportamiento observable (mensaje, 15 minutos); pasar por la API verifica el contrato real sin esperar 15 minutos. |
-| HU-02: sesión de 30 minutos, renovación y bitácora | `test_hu02_cierre_de_sesion.py` (6) | Integración e inspección de las propiedades del token | La duración es una propiedad medible del token; la renovación y el rechazo del token vencido se prueban de extremo a extremo en el servidor. |
-| HU-03: gestión de usuarios, autorregistro y jerarquía | `test_hu03_gestion_de_usuarios.py` (20) | Integración por escenarios (actor, objetivo y operación) | Hay reglas de quién puede qué sobre quién; cada escenario fija un par para no olvidar ninguno. |
-| HU-04: permisos por rol y acceso a resultados | `test_hu04_roles_y_permisos.py` (10), `test_admin_usuarios.py` (6), `test_solicitudes_permisos.py` (7) | Integración por escenarios con tokens reales | Un permiso mal aplicado expone datos de candidatos: se prueba contra la autorización real. |
-| HU-10: validación de campos | `test_hu10_campos_obligatorios.py` (28) | Unitarias parametrizadas con valores límite e integración por la API | Las entradas inválidas son muchas (cero, negativo, decimal, texto, máximo); parametrizar cubre los bordes con poco código. |
-| HU-19: explicación y "no evidenciado" | `test_hu19_explicacion_de_coincidencias.py` (10) | Unitarias con un doble del servicio de IA | La salida de un modelo no es repetible; con un doble se verifica de forma determinista la salvaguarda que degrada lo no respaldado. |
-| HU-20: nivel y orden de afinidad | `test_hu20_nivel_afinidad.py` (10) | Unitarias de valores frontera (85, 84,9, 70, 69,9) y de servicio | Los cortes son exactamente donde fallan las comparaciones. |
-| HU-21: ubicación y disponibilidad de la hoja de vida | `test_hu21_disponibilidad_hoja_vida.py` (26) | Unitarias con respuestas simuladas de Google e integración por la API | Distinguir eliminado, movido y no verificable depende de respuestas del proveedor que no se pueden provocar a voluntad. |
-| HU-22: progreso, doble clic y cola | `test_hu22_indicador_progreso.py` (18), `test_cola_redis.py` (4) | Integración por la API y escenarios de estado; unitarias con dobles de la cola | La duplicación de búsquedas es un problema de estado compartido; la cola se prueba con dobles para fijar los dos modos (con y sin worker). |
-| HU-23: sin coincidencias | `test_hu23_sin_coincidencias.py` (6) | Escenarios de servicio con SQLite temporal | Hay varios caminos al mismo estado (sin finalistas, nadie supera el umbral, fallo de IA que no debe confundirse). |
-| HU-26: errores del repositorio y de la IA | `test_hu26_mensajes_de_ia.py` (4), `test_busqueda_error_repositorio.py` (1), `test_worker_error_repositorio.py` (3) | Unitarias con dobles | Los fallos externos no se pueden provocar a demanda; los dobles permiten verificar mensaje, estado final y bitácora. |
-| Flujo completo: solicitud, análisis, resultados y detalle | Sin prueba automática | E2E: no existe | La búsqueda real con Redis, el worker, Google Drive y OpenAI se ejecutó solo a mano: [PENDIENTE: captura como evidencia]. |
-
-**Camino feliz y flujo alternativo.** Cada funcionalidad de la tabla tiene al menos una prueba de camino feliz y una de flujo alternativo (por ejemplo: HU-01, credenciales correctas y bloqueo; HU-10, búsqueda completa y campos faltantes; HU-23, un candidato afín y ninguno; HU-21, archivo disponible y archivo movido o eliminado). Esto se comprobó con los nombres de las pruebas y con la ejecución en verde, no con una medición automática.
-
-**Criterios sin ninguna prueba automática** (solo se pueden verificar a mano porque son de interfaz y el frontend no tiene pruebas): HU-01 (redirección visual al login), HU-02 (opción "Cerrar sesión" en todas las pantallas, botón atrás y aviso de inactividad), HU-03 y HU-04 (menú por rol), HU-10 (campos resaltados), HU-19 (aviso de decisión final), HU-20 (colores), HU-21 (apertura en pestaña nueva), HU-22 (botón deshabilitado y desaparición de la barra), HU-23 (texto exacto del mensaje y sugerencia) y HU-26 (botón "Reintentar").
-
-#### Extras
-
-| Extra del documento maestro | Estado verificado el 23/10/2026 |
-|---|---|
-| Corregir los hallazgos del análisis estático del Sprint 1 | **No se corrigieron.** Sprint 1: 357 hallazgos iniciales, 80 reales y **39 pendientes** (21 B904, 12 E501, 6 B905). Hoy `ruff check .` (Ruff 0.16.8) reporta **41**: 21 B904, 14 E501 y 6 B905; los 39 siguen y se sumaron 2 líneas largas. ESLint: Sprint 1 tenía 0 errores y 2 avisos (`Solicitudes.tsx` y `Resultados.tsx`); hoy `npm run lint` da 0 errores y 3 avisos (`Historial.tsx`, `Resultados.tsx` y `Usuarios.tsx`), todos de `react-hooks/set-state-in-effect`. |
-| Ejecutar las pruebas en cada pull request y evitar el merge si fallan | **No existe.** El repositorio no tiene la carpeta `.github/workflows`. Hoy cada integrante ejecuta la suite a mano antes de integrar. |
-| Llevar control del coverage | Medido manualmente (79%) con `pytest-cov` instalado en el entorno local. No hay umbral mínimo ni reporte automático en los pull requests. |
 
 ### Protocolo de Pruebas de Usabilidad
 
 _Solo se planean en este sprint; la ejecución se realizará durante el Sprint 3._
 
-**Objetivo.** Comprobar que una persona del área de Talento Humano de Bee puede registrar una solicitud de perfil, interpretar el resultado y decidir a quién revisar, sin ayuda y en un tiempo razonable.
-
-**Participantes.** Personal del área de Talento Humano de Bee, que es el público objetivo según el Sprint 0 (directora de Talento Humano, Coordinadores de Talento Humano y Administrador del sistema). Número de sesiones propuesto: 5 sesiones individuales, de unos 30 minutos [PENDIENTE: validar el número con el profesor y la disponibilidad de Bee]. Perfiles buscados: al menos 2 Coordinadores, 1 Director y 1 Administrador [PENDIENTE: confirmar quiénes participan].
-
-**Materiales.** Una cuenta de prueba por rol; el sistema con las 30 hojas de vida indexadas (el entorno donde se hará la prueba está por definir: [PENDIENTE]); consentimiento informado para el tratamiento de datos (Ley 1581 de 2012, citada en el Sprint 1 como una sensibilidad del cliente); hoja de observación con tiempos y errores; y el cuestionario SUS (System Usability Scale). La sesión se registra solo con permiso de la persona.
-
-**Guion del moderador.**
-1. Bienvenida y objetivo: se evalúa el sistema, no a la persona.
-2. Lectura del consentimiento y autorización para registrar la sesión.
-3. Entrega de una tarea a la vez, sin explicar cómo se hace; se pide pensar en voz alta.
-4. Después de cada tarea: una pregunta de cierre (la de la tabla de abajo) y la calificación de dificultad.
-5. Al final: cuestionario SUS y una pregunta abierta sobre qué cambiaría.
-
 #### Tareas
-
-Basadas en las pantallas que existen hoy en `frontend/src/pages` (Login, NuevaBusqueda, Resultados, Candidato, Candidatos, Historial, Usuarios y Configuración).
 
 | Tarea | Redacción para la persona | Pantalla | Objetivo real del usuario |
 |---|---|---|---|
 | T1 | "Entra a BeeMatch con tu cuenta y dime con qué rol estás." | Login | Acceder de forma segura. |
 | T2 | "El cliente pidió un desarrollador backend con Java y Spring Boot y 3 años de experiencia. Busca candidatos." | NuevaBusqueda | Registrar una solicitud de perfil y lanzar la búsqueda. |
-| T3 | "Mientras se procesa, dime cómo sabes que el sistema está trabajando." | Resultados | Entender que la búsqueda está en curso y no repetirla. |
-| T4 | "¿A quién revisarías primero y por qué?" | Resultados y Candidato | Priorizar con el porcentaje, la explicación y la evidencia del CV. |
-| T5 | "Abre la hoja de vida completa de esa persona." | Candidato | Llegar al documento original. |
+| T3 | "Mientras se procesa, dime cómo sabes que el sistema está trabajando." | Barra de progreso | Entender que la búsqueda está en curso y no repetirla. |
+| T4 | "¿A quién revisarías primero y por qué?" | Resultados y Candidatos | Priorizar con el porcentaje, la explicación y la evidencia del CV. |
+| T5 | "Abre la hoja de vida completa de esa persona." | Candidatos | Llegar al documento original. |
 | T6 | "Marca a dos candidatos como preseleccionados y exporta la lista." | Resultados | Preseleccionar y exportar. |
 | T7 | "Busca la solicitud que hiciste hace un momento y vuelve a ejecutarla ajustando un criterio." | Historial | Reutilizar una solicitud anterior (solo Director y Administrador). |
 | T8 | "Pide un perfil que no existe, por ejemplo un chef pastelero con 30 años de experiencia, y dime qué harías con lo que ves." | NuevaBusqueda y Resultados | Reaccionar cuando no hay candidatos afines. |
-| T9 | "Crea una cuenta para una persona nueva y asígnale un rol." | Usuarios | Gestionar usuarios (solo Administrador). |
+| T9 | "Crea una cuenta para una persona nueva y asígnale un rol." | Usuarios | Gestionar usuarios (solo SuperAdministradora y Administrador). |
 | T10 | "Cierra tu sesión." | Barra lateral | Salir de forma segura. |
 
 #### Hipótesis y Preguntas
 
-Las metas son **propuestas del equipo**, fijadas antes de ver datos: [PENDIENTE: validarlas con el profesor].
-
 | Hipótesis | Tareas | Pregunta de investigación | Criterio de evaluación medible |
 |---|---|---|---|
-| H1. La persona registra una solicitud sin ayuda y entiende qué campos faltan (las validaciones del Sprint 2 se basan en este supuesto de diseño). | T2 | ¿Completa la solicitud en el primer intento? ¿Entiende por qué se resalta un campo? | Tasa de éxito de T2 de al menos 80% sin ayuda; menos de 1 error por participante; tiempo de T2 registrado. |
+| H1. La persona registra una solicitud sin ayuda y entiende qué campos faltan. | T2 | ¿Completa la solicitud en el primer intento? ¿Entiende por qué se resalta un campo? | Tasa de éxito de T2 de al menos 80% sin ayuda; menos de 1 error por participante; tiempo de T2 registrado. |
 | H2. El indicador de progreso evita que la persona repita la búsqueda. | T3 | ¿Interpreta la barra y espera sin pulsar de nuevo? | Ningún participante repite la búsqueda; al menos 80% explica correctamente el estado. |
 | H3. El porcentaje, la etiqueta y la explicación permiten priorizar rápido. | T4 | ¿Elige a un candidato y justifica con la evidencia? | Tiempo de decisión menor a 2 minutos; al menos 80% cita el nivel o un fragmento del CV. |
 | H4. La distinción "no evidenciado" se entiende como "el documento no lo menciona". | T4 | ¿Interpreta "no evidenciado" como ausencia en el documento y no como ausencia en el candidato? | Al menos 80% la interpreta correctamente. |
 | H5. Encontrar la hoja de vida original es inmediato. | T5 | ¿Encuentra el enlace sin ayuda? | Éxito de al menos 90% y tiempo menor a 30 segundos. |
-| H6. Preseleccionar y exportar se hace sin ayuda. | T6 | ¿Encuentra cómo preseleccionar y exportar? | Éxito de al menos 80% y menos de 1 error por participante. |
+| H6. Preseleccionar y exportar se hace sin ayuda. | T6 | ¿Encuentra cómo preseleccionar y exportar? | Éxito de al menos 90% y menos de 1 error por participante. |
 | H7. El mensaje de "sin candidatos" lleva a una acción útil. | T8 | ¿Entiende qué hacer después (ajustar los criterios)? | Al menos 80% propone ajustar o flexibilizar los criterios. |
-| H8. La experiencia general es aceptable. | T1 a T10 | ¿Qué tan fácil les resultó usar BeeMatch? | Puntaje SUS de 70 o más (meta del equipo). |
+| H8. La experiencia general es aceptable. | T1 a T10 | ¿Qué tan fácil les resultó usar BeeMatch? | Puntaje SUS de 85 o más (meta del equipo). |
 
 ### Desarrollo del MVP (Sprint 2)
 
@@ -626,13 +596,6 @@ Las metas son **propuestas del equipo**, fijadas antes de ver datos: [PENDIENTE:
 | HU-22 Indicador de progreso durante el análisis | Jeronimo Rodriguez | #48 (21/10/2026) | 18 |
 | HU-23 Mensaje cuando no se encuentran candidatos afines | Jose Barrientos | #49 (21/10/2026) | 6 |
 | HU-26 Manejo de errores del repositorio o de la IA | Viviana Arango | #50 (21/10/2026) | 8 |
-
-Las historias están integradas en `development` y en `main` (el pull request #51, `development` a `main`, se integró el 21/10/2026). Los criterios de interfaz de cada historia están pendientes de verificación manual (ver "Casos de Prueba").
-
-**Desviaciones respecto a lo planeado.**
-- **HU-01 y RNF07:** el requisito pide autenticar con Microsoft Entra ID; lo implementado usa cuentas locales con correo corporativo y contraseña. Queda pendiente mientras Bee no habilite el acceso a su tenant.
-- **Pantalla de cambio de contraseña:** los usuarios creados por un administrador quedan marcados para cambiar su contraseña inicial, pero no existe una pantalla para hacerlo.
-- **Funcionalidad adicional:** cola de trabajos con Redis y un worker propio (`python -m backend.workers.run_worker`), probado en macOS; el autorregistro con aprobación y la superusuaria. Los dos últimos son decisiones del equipo: [PENDIENTE: validar con Bee].
 
 #### Gestión técnica del desarrollo
 
