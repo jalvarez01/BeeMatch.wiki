@@ -21,6 +21,12 @@ _Reunión de finalización para el sprint 2._
 
 # **Entregable: Sprint 2**
 
+_Reunión final para el sprint 2._
+
+<img width="1200" height="600" alt="Screenshot 2026-10-25 at 00 41 27" src="https://github.com/user-attachments/assets/4993b28c-bcca-4b7a-9a44-91d191c44da8" />
+
+
+
 **Equipo y rol de cada integrante**:
 
 | Integrante | Rol en el proyecto | Historias del Sprint 2 |
@@ -244,9 +250,9 @@ R: Responsible, A: Accountable, C: Consulted, I: Informed.
 
 #### Evidencias
 
-- **Evidencia CP1:** <img width="1470" height="956" alt="2-1" src="https://github.com/user-attachments/assets/5fdac2d6-b750-4d5c-8438-5f5a632d795f" />
-- **Evidencia CP3:** <img width="568" height="375" alt="2-2" src="https://github.com/user-attachments/assets/dabf7bb8-999c-4857-9ed1-711f986193ea" />
-- **Evidencia CP4:** <img width="1470" height="956" alt="2-3" src="https://github.com/user-attachments/assets/bca2f0cd-a141-46c4-9e57-07f87a94f10e" />
+- **Evidencia CP1:** <img width="1200" height="600" alt="2-1" src="https://github.com/user-attachments/assets/5fdac2d6-b750-4d5c-8438-5f5a632d795f" />
+- **Evidencia CP3:** <img width="1200" height="600" alt="2-2" src="https://github.com/user-attachments/assets/dabf7bb8-999c-4857-9ed1-711f986193ea" />
+- **Evidencia CP4:** <img width="1200" height="600" alt="2-3" src="https://github.com/user-attachments/assets/bca2f0cd-a141-46c4-9e57-07f87a94f10e" />
 
 #### **HU-03: Creación y gestión de usuarios**
 
@@ -272,11 +278,12 @@ HU-03-CP5 no cubre un criterio de aceptación.
 
 #### Evidencias
 
-- **Evidencia CP1:** <img width="1470" height="956" alt="3-1" src="https://github.com/user-attachments/assets/1d338be5-5dfe-4384-95ac-13b739e70b71" />
-- **Evidencia CP2:** <img width="1470" height="956" alt="3-2" src="https://github.com/user-attachments/assets/e6ec03d7-8ee4-4658-9330-854d8610e040" />
-- **Evidencia CP3:** <img width="1470" height="956" alt="3-3" src="https://github.com/user-attachments/assets/6b329141-65ab-41a6-b62f-bd7ee7f5767a" />
+- **Evidencia CP1:** <img width="1200" height="600" alt="3-1" src="https://github.com/user-attachments/assets/1d338be5-5dfe-4384-95ac-13b739e70b71" />
+- **Evidencia CP2:** <img width="1200" height="600" alt="3-2" src="https://github.com/user-attachments/assets/e6ec03d7-8ee4-4658-9330-854d8610e040" />
+- **Evidencia CP3:** <img width="1200" height="600" alt="3-3" src="https://github.com/user-attachments/assets/6b329141-65ab-41a6-b62f-bd7ee7f5767a" />
 <img width="567" height="373" alt="3-31" src="https://github.com/user-attachments/assets/3b0c3401-f558-4e44-a070-8bbde7c80914" />
-- **Evidencia CP4:** <img width="1470" height="956" alt="3-4" src="https://github.com/user-attachments/assets/67607fc0-d9e2-47f4-8ffc-6af2bc72636a" />
+
+- **Evidencia CP4:** <img width="1200" height="600" alt="3-4" src="https://github.com/user-attachments/assets/67607fc0-d9e2-47f4-8ffc-6af2bc72636a" />
 
 #### **HU-04: Asignación de roles y permisos**
 
