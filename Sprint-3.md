@@ -1,4 +1,4 @@
-## Entrega Sprint 3
+## Entregable: Sprint 3
 
 ## Tercera versión (final) del Caso de Negocio
 
