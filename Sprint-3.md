@@ -157,7 +157,6 @@ El flujo completo es el que define el valor del producto: el proceso manual toma
 - **Participantes:** Dyanna (contraparte del cliente en Bee) y Octavio. Son usuarios reales del área, el público objetivo definido en el Sprint 0.
 - **Facilitadora:** Viviana Arango.
 
-> **Límite que hay que decir en la sustentación.** Con 2 participantes, un "porcentaje" solo puede ser 0%, 50% o 100%. Por eso los resultados se reportan como **conteos y tiempos** (por ejemplo "2 de 2 completaron T5") y los porcentajes se calculan sobre tiempos y tareas, no sobre personas. Con 5 participantes se detectan cerca del 85% de los problemas de usabilidad (Nielsen).
 
 #### 1.3 Qué se mide
 
@@ -424,15 +423,10 @@ Como resultado de las pruebas, se concluye que **BeeMatch cuenta con una interfa
 
 ---
 
-### 3. Hallazgos, ajustes y alcance
+### 3. Hallazgos y ajustes
 
 **Hallazgo.** La superadministradora tuvo una dificultad al cambiar el rol de un usuario en la pantalla de gestión de usuarios (T9): intentó desplegar las opciones con doble clic. Por la regla de la sección 1.7 (una duda en 1 participante) se clasifica como de gravedad **media**: se anota y se prioriza para el Sprint 4.
 
-**Alcance y límites de la prueba.**
-
-- Participaron 2 personas de Bee, ambas con perfil administrativo (superadministradora y administrador), no coordinadores que usarían la aplicación a diario.
-- Cada sesión completa duró entre 10 y 15 minutos, con la conversación incluida. No se midió el tiempo por tarea; las medidas principales fueron la observación por tarea y el cuestionario SUS.
-- Con 2 participantes los resultados se leen como conteos, no como porcentajes de personas.
 
 ---
 
@@ -468,6 +462,8 @@ El manual de usuario no tiene por qué ser un documento escrito: puede ser tambi
 4. La primera vez, el sistema te pide **cambiar la contraseña inicial** que te dio la superadministradora. Desde ese momento solo tú la conoces: ella no puede verla. Puedes cambiarla cuando quieras con el enlace **Cambiar contraseña**, arriba a la derecha.
 5. Después de **5 intentos fallidos** la cuenta se bloquea 15 minutos.
 
+![Pantalla de inicio de sesión](images/manual-login.png)
+
 
 ### 2. Cómo se consigue una cuenta
 
@@ -477,6 +473,8 @@ No hay registro propio: **la superadministradora crea las cuentas**. Si aún no 
 2. Entras con esa contraseña y el sistema te obliga a cambiarla por una propia.
 3. Si dejas de trabajar con el sistema, ella puede **inactivar** tu cuenta (no entras, pero se conserva todo) o **borrar** tu perfil. Al borrarlo, tus solicitudes se conservan en el historial con tu nombre y la marca "cuenta eliminada".
 
+![Cambio de contraseña en el primer ingreso](images/manual-cambiar-password.png)
+
 
 ### 3. Registrar una solicitud y buscar candidatos
 
@@ -485,6 +483,8 @@ No hay registro propio: **la superadministradora crea las cuentas**. Si aún no 
 3. Agrega los criterios (tecnologías, frameworks, idiomas, conocimientos del sector): escribe cada uno y pulsa **Enter** o coma para que quede como una etiqueta.
 4. En **Detalles de la solicitud** puedes escribir el resto del perfil con tus propias palabras.
 5. Pulsa **Buscar candidatos con IA**. Si prefieres seguir después, pulsa **Guardar borrador**.
+
+![Formulario de nueva búsqueda](images/manual-nueva-busqueda.png)
 
 
 ### 4. Esperar el análisis
@@ -520,6 +520,8 @@ En cada candidato hay un enlace a su **hoja de vida original** en el repositorio
 2. Abre una solicitud para ver sus ejecuciones y sus resultados.
 3. Pulsa **Duplicar** para crear una solicitud nueva a partir de una anterior, o ajusta los criterios y pulsa **Confirmar y volver a buscar** para ejecutarla otra vez.
 
+![Historial de solicitudes](images/manual-historial.png)
+
 
 ### 9. Candidatos
 
@@ -529,6 +531,10 @@ La pantalla **Candidatos** lista las hojas de vida indexadas y su estado (indexa
 
 - **Usuarios:** crear usuarios con una contraseña inicial, cambiar su rol, inactivarlos y borrar su perfil (el historial se conserva).
 - **Clientes (solo la superadministradora):** registrar, renombrar y borrar clientes. Un cliente con solicitudes no se puede borrar.
+
+![Pantalla de clientes](images/manual-clientes.png)
+
+![Pantalla de usuarios](images/manual-usuarios.png)
 - **Bitácora:** consulta de la actividad del sistema (quién hizo qué y cuándo).
 - **Configuración:** conexión con el repositorio de hojas de vida (Google Drive), sincronización bajo demanda y parámetros de la recomendación, como el umbral mínimo de afinidad.
 
@@ -658,9 +664,6 @@ flowchart LR
 | HU-12 Registro del cliente asociado a la solicitud | Jeronimo Rodriguez | #55 (10/11/2026) |
 | HU-15 Edición de solicitud y nueva ejecución de búsqueda | Jeronimo Rodriguez y Helen Sanabria | #55 (10/11/2026) y #64 (11/11/2026) |
 | HU-09 Registro de solicitud con campos estructurados | Helen Sanabria | #64 (11/11/2026) |
-| HU-08 Registro de solicitud en lenguaje natural | Ver código | Hay pruebas (`test_hu08_descripcion_en_lenguaje_natural.py`) |
-| HU-13 Consulta del historial de solicitudes | Ver código | La pantalla Historial existe |
-| HU-17 Extracción de contenido de archivos PDF y Word | Ver código | Hay pruebas (`test_extraccion_documentos.py`) |
 
 Además del código de las historias, este sprint incluyó trabajo de **infraestructura y calidad** que no estaba en una historia de usuario y que hizo posible el despliegue:
 
@@ -678,7 +681,6 @@ Además del código de las historias, este sprint incluyó trabajo de **infraest
 
 **Un error real encontrado al desplegar (para la sustentación).** En producción, una búsqueda terminaba en error al 80%. El registro de PostgreSQL mostró `value too long for type character varying(36)`: el modelo de IA devolvía como identificador de evidencia un texto largo inventado, algo que SQLite (usado en desarrollo) no valida y PostgreSQL sí. Se corrigió exigiendo que cada evidencia apunte a un fragmento realmente entregado al modelo para ese candidato, se agregó el *traceback* a los registros y se hizo que la bitácora no se pierda cuando la transacción falla (PR #65, 11 pruebas nuevas).
 
-La tabla se armó con los pull requests integrados y con el estado de los issues, no con un documento de planeación.
 
 #### Gestión técnica del desarrollo
 
@@ -688,8 +690,6 @@ La tabla se armó con los pull requests integrados y con el estado de los issues
 - **Calidad.** 545 pruebas automáticas, 83% de cobertura del backend, Ruff y ESLint, integración continua en cada pull request.
 - **Revisión.** El pull request #64 (Helen) se revisó contra el criterio de aceptación de HU-09 y HU-15 con pruebas automáticas y una prueba en el navegador antes de integrarse.
 - **Infraestructura.** `docker-compose.yml` (desarrollo) y `docker-compose.prod.yml` (producción), con scripts de despliegue en `scripts/aws/`.
-- **Backlog.** Hoy hay 4 de 31 issues cerrados (HU-11, HU-14, HU-24 y HU-25); los issues #27 a #31 son duplicados o de prueba.
-- **Documentos de entregas anteriores.** El `README.md` aún describe OneDrive como origen de las hojas de vida cuando el origen real es Google Drive.
 
 #### Pruebas automáticas de software
 
