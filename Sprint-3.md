@@ -449,8 +449,8 @@ El manual de usuario no tiene por qué ser un documento escrito: puede ser tambi
 
 | Rol | Qué ve en el menú lateral | Para qué sirve |
 |---|---|---|
-| **Coordinador** | Nueva búsqueda, Candidatos | Registrar solicitudes de clientes, ver los candidatos recomendados y preseleccionar. |
-| **Director** | Nueva búsqueda, Candidatos, Historial | Lo mismo que el Coordinador, y además consultar y reutilizar solicitudes anteriores. |
+| **Coordinador** | Nueva búsqueda, Candidatos, Historial | Registrar solicitudes de clientes, ver los candidatos recomendados y preseleccionar. En el Historial ve únicamente las solicitudes que él mismo registró. |
+| **Director** | Nueva búsqueda, Candidatos, Historial | Lo mismo que el Coordinador, y además consultar el historial de todo el equipo. |
 | **Administrador** | Inicio, Nueva búsqueda, Solicitudes, Usuarios, Bitácora, Candidatos, Historial | Todo lo anterior, más gestionar usuarios, ver la actividad y configurar el sistema. |
 | **Superadministradora** | El mismo menú del Administrador | Además crea las cuentas, registra los clientes y es la única que da el rol de Administrador. |
 
@@ -514,9 +514,10 @@ En cada candidato hay un enlace a su **hoja de vida original** en el repositorio
 2. Pulsa **Exportar Excel** o **Exportar PDF**. Debes seleccionar al menos un candidato.
 
 
-### 8. Historial y nueva ejecución (Director y Administrador)
+### 8. Historial y nueva ejecución
 
-1. Entra a **Historial** para ver las solicitudes anteriores. Puedes filtrar por cliente.
+1. Entra a **Historial** para ver las solicitudes anteriores, con su fecha, quién las registró, el cliente, el perfil y el estado. El Coordinador ve solo las suyas; el Director y los administradores ven las de todo el equipo.
+   Puedes filtrar por **cliente**, por **usuario** (el nombre de quien la registró; no disponible para el Coordinador), por **rango de fechas** (**Desde** y **Hasta**) y por estado.
 2. Abre una solicitud para ver sus ejecuciones y sus resultados.
 3. Pulsa **Duplicar** para crear una solicitud nueva a partir de una anterior, o ajusta los criterios y pulsa **Confirmar y volver a buscar** para ejecutarla otra vez.
 
