@@ -8,31 +8,6 @@
 | Jose Manuel Barrientos Palacio | Scrum Master | HU-24 y HU-25 (#54, 06/11/2026) |
 | Jeronimo Rodriguez Restrepo | Tester | HU-12 y HU-15 (#55, 10/11/2026) |
 
-### Entregables
-
-- [x] Producto Software con la funcionalidad comprometida para el Sprint 3. (Ver "Desarrollo de código".)
-- [ ] Actualización de los documentos de las entregas pasadas (solo si se considera necesario).
-- [ ] Backlog al día (¡Es necesario ir cerrando los Sprints!).
-- [ ] Evidencias de las ceremonias.
-- [x] Versión final del Caso de Negocios. Sección 6 redactada abajo.
-- [ ] Casos de Prueba diseñados y ejecutados para el Sprint 3.
-- [x] Pruebas Automáticas de Software. 545 pruebas pasan, 83% de cobertura del backend.
-- [x] Resultados de las Pruebas de Usabilidad. Dos sesiones con personas de Bee, con SUS de 97,5 y 100.
-- [x] Manual de Usuario.
-- [x] Despliegue de la Aplicación en una nube pública. Funcionando en AWS.
-- [ ] Sustentación (hay sustentación para los clientes y para los profesores).
-
-### Peso en la nota
-
-| Entregable | Peso en la nota |
-|---|---|
-| Caso de Negocio | 10 |
-| Resultados Pruebas de Usabilidad | 20 |
-| Manual de Usuario | 20 |
-| Despliegue de la Aplicación | 10 |
-| Desarrollo Producto Final | 20 |
-| Presentación | 20 |
-
 ---
 
 ## Tercera versión (final) del Caso de Negocio
