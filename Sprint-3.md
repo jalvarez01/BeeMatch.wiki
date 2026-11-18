@@ -1,33 +1,3 @@
-## **Ceremonias**
-
-Las ceremonias y reuniones de los sprints anteriores, con sus evidencias, están en las páginas del [Sprint 1](Sprint-1) y del [Sprint 2](Sprint-2). Las sesiones de pruebas de usabilidad de este sprint, con la participación de la contraparte del cliente, y sus capturas de pantalla están en la sección *Resultados Pruebas de Usabilidad*.
-
-
----
-
-# Proyecto Integrador 2
-## Documento maestro – Sprint 3
-
-### Notas importantes
-
-- Por cada sprint es necesario tener un repositorio de las ceremonias hechas al interior del equipo, con sus respectivas evidencias (grabaciones, fotos, actas de reuniones). Estas evidencias tendrán un peso en la rúbrica de evaluación.
-- En este documento se enuncian los contenidos de cada entrega, pero no serán documentos en Word, sino que serán secciones dentro de una Wiki (o su elemento homólogo en la herramienta de gestión del proyecto que se esté trabajando).
-- En cada entrega hay una presentación, y cada presentación tiene contenidos asociados.
-- La sustentación de cada entrega es de carácter obligatorio. **Ojo:** si un integrante no asiste a la sustentación, tendrá 0.0 en la nota completa del sprint.
-- Este documento estará disponible en Interactiva y en Teams.
-
-> Las cifras de este documento salen de comandos ejecutados sobre el repositorio (`pytest`, `git`, `gh`) el 13/11/2026.
-
----
-
-## Entrega Sprint 3
-
-A continuación, encontrarán todos los ítems evaluables para el Sprint 3.
-
-Recuerden que todo esto debe diligenciarse en la plataforma de gestión de proyectos que se esté utilizando. **NO se recibe un documento por aparte; SOLO SE REVISA LA HERRAMIENTA DE GESTIÓN DE PROYECTOS.**
-
-En este Sprint nos centramos en concluir y pulir la implementación del producto. **SE ESPERAN AVANCES MENORES A NIVEL DE DESARROLLO.**
-
 ### Equipo y rol de cada integrante
 
 | Integrante | Rol en el proyecto | Historias del Sprint 3 (pull request, fecha de integración) |
